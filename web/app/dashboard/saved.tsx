@@ -44,7 +44,7 @@ export function SavedPanel({
                         Houses, professionals and materials you bookmarked.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {total} saved
                 </span>
             </div>
@@ -81,7 +81,7 @@ export function SavedPanel({
                         return (
                             <section key={group.type} data-native-section={group.type}>
                                 <div className="flex items-baseline justify-between gap-3 mb-3">
-                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                         {group.label} · {rows.length}
                                     </h2>
                                     <Link
@@ -103,7 +103,7 @@ export function SavedPanel({
                                                 {image ? (
                                                     <CoverImage src={image} alt="" className="h-32" />
                                                 ) : (
-                                                    <div className="h-32 w-full bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                                    <div className="h-32 w-full bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                                         {titleCase(item.type ?? group.type)}
                                                     </div>
                                                 )}

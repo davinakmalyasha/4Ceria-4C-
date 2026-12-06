@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { formatIDR, titleCase } from '@/lib/format';
 import { EmptyState } from '@/components/feedback/EmptyState';
 import { ConfirmSubmit } from './confirmSubmit';
@@ -60,13 +61,19 @@ export function OrdersPanel({
     viewerRole,
     error,
     title = 'Material Orders',
+    pageMeta,
 }: {
     orders: MaterialOrderRow[];
     viewerRole: string;
     error?: string;
     title?: string;
+    pageMeta?: { total: number; current_page: number; last_page: number } | null;
 }) {
     const isSupplier = viewerRole === 'supplier';
+    const totalOrders = pageMeta?.total ?? orders.length;
+    const currentPage = pageMeta?.current_page ?? 1;
+    const lastPage = pageMeta?.last_page ?? 1;
+    const pageHref = (target: number) => `/dashboard/material-orders?page=${target}`;
 
     return (
         <div data-native-panel="orders" className="space-y-6">
@@ -79,8 +86,8 @@ export function OrdersPanel({
                             : 'Material orders you placed with marketplace suppliers.'}
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
-                    {orders.length} {orders.length === 1 ? 'order' : 'orders'}
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
+                    {totalOrders} {totalOrders === 1 ? 'order' : 'orders'}
                 </span>
             </div>
 
@@ -94,6 +101,7 @@ export function OrdersPanel({
                     body="There are no orders matching your current criteria."
                 />
             ) : (
+                <>
                 <div className="space-y-4">
                     {orders.map((order) => {
                         const items = order.items ?? [];
@@ -105,7 +113,7 @@ export function OrdersPanel({
                             >
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                             #{order.whatsapp_order_id ?? order.id}
                                         </p>
                                         <h2 className="mt-1 text-sm font-black text-neutral-900">
@@ -127,7 +135,7 @@ export function OrdersPanel({
                                 </div>
 
                                 <div className="mt-4 rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                         Items
                                     </p>
                                     <ul className="mt-1 space-y-1 text-xs text-neutral-700">
@@ -136,7 +144,7 @@ export function OrdersPanel({
                                             <li key={item.id}>
                                                 {item.quantity ?? 0}× {item.material?.name ?? 'Material'}
                                                 {item.price_at_order && (
-                                                    <span className="text-neutral-400"> · {formatIDR(item.price_at_order)}</span>
+                                                    <span className="text-neutral-500"> · {formatIDR(item.price_at_order)}</span>
                                                 )}
                                             </li>
                                         ))}
@@ -145,7 +153,7 @@ export function OrdersPanel({
 
                                 <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
                                     <div>
-                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                             Delivery
                                         </dt>
                                         <dd className="mt-0.5 text-neutral-700">
@@ -154,13 +162,13 @@ export function OrdersPanel({
                                         </dd>
                                     </div>
                                     <div>
-                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                             Total
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-neutral-900">
                                             {formatIDR(order.total_price)}
                                             {order.shipping_cost && Number(order.shipping_cost) > 0 && (
-                                                <span className="block text-[10px] font-semibold text-neutral-400">
+                                                <span className="block text-[10px] font-semibold text-neutral-500">
                                                     incl. {formatIDR(order.shipping_cost)} shipping
                                                     {(() => {
                                                         const goods =
@@ -181,7 +189,7 @@ export function OrdersPanel({
                                     </p>
                                 )}
 
-                                <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                     {order.created_at ? order.created_at.slice(0, 10) : ''}
                                 </p>
 
@@ -230,7 +238,7 @@ export function OrdersPanel({
                                                         value={order.delivery_method === 'Hire Platform Courier' ? 'ready_for_pickup' : 'shipping'}
                                                     />
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                             Dispatch documentation (optional)
                                                         </span>
                                                         <UploadInput
@@ -265,7 +273,7 @@ export function OrdersPanel({
                                                 <form action={uploadOrderProof} className="flex flex-wrap items-end gap-2">
                                                     <input type="hidden" name="order_id" value={order.id} />
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                             Transfer receipt
                                                         </span>
                                                         <UploadInput
@@ -311,6 +319,38 @@ export function OrdersPanel({
                         );
                     })}
                 </div>
+                {lastPage > 1 && (
+                    <nav className="flex items-center justify-between gap-3 pt-1" aria-label="Orders pages">
+                        {currentPage > 1 ? (
+                            <Link
+                                href={pageHref(currentPage - 1)}
+                                className="px-4 py-2 rounded-xl border border-neutral-200 bg-white text-[10px] font-black uppercase tracking-wider text-neutral-600 hover:text-neutral-900"
+                            >
+                                ← Newer page
+                            </Link>
+                        ) : (
+                            <span className="px-4 py-2 text-[10px] font-black uppercase tracking-wider text-neutral-300">
+                                ← Newer page
+                            </span>
+                        )}
+                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
+                            Page {currentPage} of {lastPage}
+                        </span>
+                        {currentPage < lastPage ? (
+                            <Link
+                                href={pageHref(currentPage + 1)}
+                                className="px-4 py-2 rounded-xl border border-neutral-200 bg-white text-[10px] font-black uppercase tracking-wider text-neutral-600 hover:text-neutral-900"
+                            >
+                                Older page →
+                            </Link>
+                        ) : (
+                            <span className="px-4 py-2 text-[10px] font-black uppercase tracking-wider text-neutral-300">
+                                Older page →
+                            </span>
+                        )}
+                    </nav>
+                )}
+                </>
             )}
         </div>
     );

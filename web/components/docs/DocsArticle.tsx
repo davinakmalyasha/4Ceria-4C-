@@ -33,7 +33,7 @@ const ROLE_LABELS: Record<string, string> = {
 export function DocsArticle({ article }: { article?: DocArticle }) {
     if (!article) {
         return (
-            <div className="flex flex-col items-center justify-center py-20 text-center text-neutral-400 bg-white rounded-3xl border border-neutral-100 p-8 shadow-[0_4px_25px_rgba(0,0,0,0.015)]">
+            <div className="flex flex-col items-center justify-center py-20 text-center text-neutral-500 bg-white rounded-3xl border border-neutral-100 p-8 shadow-[0_4px_25px_rgba(0,0,0,0.015)]">
                 <HelpCircle className="w-12 h-12 mb-3 text-neutral-300 animate-bounce" />
                 <p className="text-sm font-bold">Select a topic from the left sidebar to start learning.</p>
             </div>
@@ -126,7 +126,7 @@ export function DocsArticle({ article }: { article?: DocArticle }) {
                     case 'widget':
                         return sec.widgetName ? (
                             <div key={idx} className="bg-neutral-50 rounded-2xl p-4 border border-neutral-100/80 my-4" id={`interactive-preview-${idx}`}>
-                                <p className="text-[9px] text-neutral-400 font-extrabold uppercase tracking-widest text-center mb-1">
+                                <p className="text-[9px] text-neutral-500 font-extrabold uppercase tracking-widest text-center mb-1">
                                     Visual Interactive Simulation
                                 </p>
                                 <InteractiveWidgets name={sec.widgetName} />

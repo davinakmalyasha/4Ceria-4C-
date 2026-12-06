@@ -119,7 +119,7 @@ export function VerificationForm({
             )}
 
             <div>
-                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 mb-2">
+                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500 mb-2">
                     Are you verifying as an Individual or a Company?
                 </p>
                 <div className="grid grid-cols-2 gap-2 max-w-md rounded-xl bg-neutral-50 border border-neutral-100 p-1.5">
@@ -152,7 +152,7 @@ export function VerificationForm({
                 {entityType === 'company' ? (
                     <>
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Registered Company Name
                             </span>
                             <input
@@ -163,7 +163,7 @@ export function VerificationForm({
                             />
                         </label>
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Company Registration / NIB License
                             </span>
                             <input
@@ -174,7 +174,7 @@ export function VerificationForm({
                             />
                         </label>
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 NPWP (Tax ID) Number
                             </span>
                             <input
@@ -184,7 +184,7 @@ export function VerificationForm({
                             />
                         </label>
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 SIUP Number
                             </span>
                             <input
@@ -196,7 +196,7 @@ export function VerificationForm({
                     </>
                 ) : (
                     <label className="block sm:col-span-2">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             National ID (KTP) or Professional License Number
                         </span>
                         <input
@@ -210,7 +210,7 @@ export function VerificationForm({
             </div>
 
             <div className="border-t border-neutral-100 pt-4 space-y-3">
-                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     Required Document Uploads
                 </p>
 

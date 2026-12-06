@@ -23,11 +23,11 @@ function HouseCard({ house }: { house: HouseRow }) {
 
     return (
         <article data-native-house={house.id} className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
-            <Link href={`/dashboard/houses/${house.id}`} aria-label={house.name ?? `House #${house.id}`}>
+            <Link href={`/dashboard/houses/${house.id}`} tabIndex={-1} aria-hidden="true" aria-label={house.name ?? `House #${house.id}`}>
                 {cover ? (
                     <CoverImage src={cover} alt={house.name ?? `House #${house.id}`} className="h-44" />
                 ) : (
-                    <div className="h-44 w-full bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                    <div className="h-44 w-full bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-500">
                         No photo
                     </div>
                 )}
@@ -41,7 +41,7 @@ function HouseCard({ house }: { house: HouseRow }) {
                 </h3>
                 <p className="mt-1 text-xs text-neutral-500">{address || 'Location not set'}</p>
                 <p className="mt-3 text-lg font-black text-neutral-900">{formatIDR(house.price)}</p>
-                <div className="mt-3 flex flex-wrap gap-3 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <div className="mt-3 flex flex-wrap gap-3 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     <span>{house.rooms?.bedrooms ?? 0} BR</span>
                     <span>{house.rooms?.bathrooms ?? 0} BA</span>
                     {house.dimensions?.floors != null && <span>{house.dimensions.floors} floors</span>}
@@ -103,7 +103,7 @@ export function HousesPanel({
                     </p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                         {total} listed
                     </span>
                     <Link
@@ -119,18 +119,21 @@ export function HousesPanel({
                 <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-6">
                     <input
                         type="search"
+                        aria-label="Search by name or area"
                         name="q"
                         defaultValue={active.q ?? ''}
                         placeholder="Search name or area…"
                         className="rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-neutral-900"
                     />
                     <input
+                        aria-label="City"
                         name="city"
                         defaultValue={active.city ?? ''}
                         placeholder="City (kab/kota)…"
                         className="rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-neutral-900"
                     />
                     <input
+                        aria-label="Minimum price"
                         name="price_min"
                         inputMode="numeric"
                         defaultValue={active.price_min ?? ''}
@@ -138,6 +141,7 @@ export function HousesPanel({
                         className="rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-neutral-900"
                     />
                     <input
+                        aria-label="Maximum price"
                         name="price_max"
                         inputMode="numeric"
                         defaultValue={active.price_max ?? ''}
@@ -145,6 +149,7 @@ export function HousesPanel({
                         className="rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-neutral-900"
                     />
                     <input
+                        aria-label="Minimum bedrooms"
                         name="bedrooms"
                         type="number"
                         min={0}
@@ -153,6 +158,7 @@ export function HousesPanel({
                         className="rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-neutral-900"
                     />
                     <select
+                        aria-label="Sort houses"
                         name="sort"
                         defaultValue={active.sort ?? ''}
                         className="rounded-xl border border-neutral-200 bg-white px-3 py-2 text-xs outline-none focus:border-neutral-900"
@@ -171,7 +177,7 @@ export function HousesPanel({
                     </button>
                     <Link
                         href="/dashboard/houses"
-                        className="text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-900"
+                        className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900"
                     >
                         Reset
                     </Link>
@@ -204,7 +210,7 @@ export function HousesPanel({
                                     ← Newer page
                                 </span>
                             )}
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Page {currentPage} of {lastPage}
                             </span>
                             {currentPage < lastPage ? (
@@ -318,7 +324,7 @@ export function MyHousesPanel({
 
                                     {(house.housePic ?? []).length > 0 && (
                                         <div className="space-y-1">
-                                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                 Remove photos
                                             </p>
                                             {(house.housePic ?? []).map((pic) =>
@@ -408,7 +414,7 @@ export function HouseDetailPanel({
                     {cover ? (
                         <CoverImage src={cover} alt={house.name ?? `House #${house.id}`} className="h-72 w-full rounded-2xl" />
                     ) : (
-                        <div className="h-72 w-full rounded-2xl bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <div className="h-72 w-full rounded-2xl bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             No photo
                         </div>
                     )}
@@ -423,7 +429,7 @@ export function HouseDetailPanel({
                         </div>
                     )}
                     <section className="bg-white rounded-2xl border border-neutral-200 p-6">
-                        <h2 className="text-sm font-black uppercase tracking-wider text-neutral-400">Description</h2>
+                        <h2 className="text-sm font-black uppercase tracking-wider text-neutral-500">Description</h2>
                         <p className="mt-3 text-sm leading-relaxed text-neutral-700 whitespace-pre-line">
                             {house.description || 'No description provided.'}
                         </p>
@@ -439,19 +445,19 @@ export function HouseDetailPanel({
                         <p className="mt-4 text-2xl font-black text-neutral-900">{formatIDR(house.price)}</p>
                         <dl className="mt-4 grid grid-cols-2 gap-3 text-xs">
                             <div>
-                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Bedrooms</dt>
+                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Bedrooms</dt>
                                 <dd className="mt-0.5 font-bold">{house.rooms?.bedrooms ?? '—'}</dd>
                             </div>
                             <div>
-                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Bathrooms</dt>
+                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Bathrooms</dt>
                                 <dd className="mt-0.5 font-bold">{house.rooms?.bathrooms ?? '—'}</dd>
                             </div>
                             <div>
-                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Floors</dt>
+                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Floors</dt>
                                 <dd className="mt-0.5 font-bold">{house.dimensions?.floors ?? '—'}</dd>
                             </div>
                             <div>
-                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Size</dt>
+                                <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Size</dt>
                                 <dd className="mt-0.5 font-bold">
                                     {house.dimensions?.width != null && house.dimensions?.length != null
                                         ? `${house.dimensions.width} × ${house.dimensions.length} m`
@@ -460,7 +466,7 @@ export function HouseDetailPanel({
                             </div>
                         </dl>
                         {house.views != null && (
-                            <p className="mt-4 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <p className="mt-4 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 {house.views} {house.views === 1 ? 'view' : 'views'}
                             </p>
                         )}
@@ -480,7 +486,7 @@ export function HouseDetailPanel({
                     </Link>
 
                     <section id="questions" className="scroll-mt-24 rounded-2xl border border-neutral-200 bg-white p-5">
-                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                             Questions · {questions.length}
                         </h2>
 
@@ -502,7 +508,7 @@ export function HouseDetailPanel({
                                 questions.slice(0, 5).map((item) => (
                                     <div key={item.id} className="rounded-xl bg-neutral-50 px-3 py-2">
                                         <p className="text-[11px] font-semibold text-neutral-700">{item.question}</p>
-                                        <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-neutral-400">
+                                        <p className="mt-1 text-[9px] font-bold uppercase tracking-wider text-neutral-500">
                                             {item.user?.name ?? 'Visitor'}
                                         </p>
                                         {(item.answers ?? []).map((answer) => (
@@ -524,7 +530,7 @@ export function HouseDetailPanel({
                                     maxLength={1000}
                                     rows={3}
                                     placeholder="Ask about the condition, documents or viewing…"
-                                    className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-[#FD1D1D]"
+                                    className="w-full rounded-xl border border-neutral-200 px-3 py-2 text-xs outline-none focus:border-[#FF2D20]"
                                 />
                                 <button
                                     type="submit"

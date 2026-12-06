@@ -28,7 +28,7 @@ export function ProjectsPanel({
                             : 'Every project you own or work on.'}
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {rows.length} total
                 </span>
             </div>
@@ -77,7 +77,7 @@ export function ProjectsPanel({
                                     {[project.location, project.city].filter(Boolean).join(', ') || 'Location not set'}
                                 </p>
                                 <p className="mt-4 text-sm font-bold text-neutral-900">{formatIDR(project.budget)}</p>
-                                <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                     {cta}
                                 </p>
                             </Link>
@@ -125,7 +125,7 @@ export function DirectoryPanel({
                     <h1 className="text-2xl font-black text-neutral-900">{title}</h1>
                     <p className="text-sm text-neutral-500 mt-1">Verified professionals available on 4Ceria.</p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {rows.length} listed
                 </span>
             </div>

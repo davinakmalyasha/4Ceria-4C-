@@ -151,11 +151,11 @@ function MemberCard({
                 <FirmAvatar name={member?.name} pic={member?.pic} size="h-10 w-10" />
                 <div className="min-w-0 flex-1">
                     <h3 className="text-sm font-black text-neutral-900 truncate">{member?.name ?? 'Member'}</h3>
-                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400 mt-0.5">
+                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500 mt-0.5">
                         {[role, titleCase(member?.role_type)].filter(Boolean).join(' · ')}
                     </p>
                     {member?.lokasi && <p className="mt-1 text-[11px] text-neutral-500">{member.lokasi}</p>}
-                    {member?.no_telp && <p className="text-[11px] text-neutral-400">{member.no_telp}</p>}
+                    {member?.no_telp && <p className="text-[11px] text-neutral-500">{member.no_telp}</p>}
                 </div>
                 {member?.verification_status === 'verified' && (
                     <span className="shrink-0 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[9px] font-black uppercase tracking-wider">
@@ -164,7 +164,7 @@ function MemberCard({
                 )}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+            <div className="mt-3 flex flex-wrap items-center gap-3 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 <span>{formatIDR(member?.rate_harga ?? 0)}</span>
                 <span>{member?.pengalaman_tahun ?? 0} yrs</span>
             </div>
@@ -229,7 +229,7 @@ function RosterColumn({
 }) {
     return (
         <section>
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+            <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                 {title} · {rows.length}
             </h3>
             {rows.length === 0 ? (
@@ -258,7 +258,7 @@ function PortfolioCard({ portfolio, editable }: { portfolio: PortfolioRow; edita
             <div className="p-4">
                 <h3 className="text-sm font-black text-neutral-900">{portfolio.title ?? 'Portfolio project'}</h3>
                 <p className="mt-1 text-xs leading-relaxed text-neutral-600 line-clamp-3">{portfolio.description}</p>
-                <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                     {portfolio.duration ?? 'Duration not stated'}
                 </p>
                 {portfolio.client_review && (
@@ -314,36 +314,36 @@ export function FirmOwnerWorkspace({ profile, error }: { profile: FirmProfilePay
             <ErrorNote error={error} />
 
             <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Squad profile</h2>
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Squad profile</h2>
 
                 <form action={updateFirmProfile} className="space-y-4">
                     <div className="grid gap-3 sm:grid-cols-2">
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Firm name</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Firm name</span>
                             <input name="firm_name" defaultValue={profile.firm_name ?? ''} maxLength={100} className={inputClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Slogan</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Slogan</span>
                             <input name="firm_slogan" defaultValue={profile.firm_slogan ?? ''} maxLength={150} className={inputClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Base rate (Rp)</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Base rate (Rp)</span>
                             <input name="base_rate" defaultValue={stats.base_rate ?? ''} inputMode="decimal" className={inputClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Experience (years)</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Experience (years)</span>
                             <input name="experience_years" defaultValue={stats.experience_years ?? ''} inputMode="numeric" className={inputClass} />
                         </label>
                         <label className="block sm:col-span-2">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Description</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Description</span>
                             <textarea name="firm_description" rows={3} defaultValue={profile.firm_description ?? ''} maxLength={1000} className={inputClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Banner</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Banner</span>
                             <UploadInput name="firm_banner" accept="image/jpeg,image/png,image/webp" maxMB={2} className={fileClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Logo</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Logo</span>
                             <UploadInput name="firm_logo" accept="image/jpeg,image/png,image/webp" maxMB={2} className={fileClass} />
                         </label>
                     </div>
@@ -363,7 +363,7 @@ export function FirmOwnerWorkspace({ profile, error }: { profile: FirmProfilePay
                         ))}
 
                         {tags.length > 0 && (
-                            <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                            <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                 Role tags: {tags.map(titleCase).join(' · ')}
                             </p>
                         )}
@@ -417,7 +417,7 @@ export function FirmOwnerWorkspace({ profile, error }: { profile: FirmProfilePay
 
             <section>
                 <div className="flex items-baseline justify-between gap-3 mb-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Portfolio · {portfolios.length}
                     </h2>
                 </div>
@@ -442,23 +442,23 @@ export function FirmOwnerWorkspace({ profile, error }: { profile: FirmProfilePay
                     <form action={savePortfolio} className="mt-4 grid gap-3 sm:grid-cols-2">
                         <input type="hidden" name="role_type" value={owner?.role_type ?? 'arsitek'} />
                         <label className="block sm:col-span-2">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Title</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Title</span>
                             <input name="title" required maxLength={255} className={inputClass} />
                         </label>
                         <label className="block sm:col-span-2">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Description</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Description</span>
                             <textarea name="description" required rows={3} className={inputClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Duration</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Duration</span>
                             <input name="duration" className={inputClass} />
                         </label>
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Client review</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Client review</span>
                             <input name="client_review" className={inputClass} />
                         </label>
                         <label className="block sm:col-span-2">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Cover image</span>
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Cover image</span>
                             <UploadInput name="image" accept="image/jpeg,image/png,image/webp" maxMB={5} className={fileClass} />
                         </label>
                         <div className="sm:col-span-2 flex justify-end">
@@ -515,27 +515,27 @@ function FirmReadOnlyProfile({ firm, ownerId }: { firm: FirmProfilePayload; owne
 
                 <div className="grid gap-3 sm:grid-cols-4">
                     <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Experience</p>
+                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Experience</p>
                         <p className="mt-1 text-sm font-black text-neutral-900">{stats.experience_years ?? 0} yrs</p>
                     </div>
                     <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Base rate</p>
+                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Base rate</p>
                         <p className="mt-1 text-sm font-black text-neutral-900">{formatIDR(stats.base_rate)}</p>
                     </div>
                     <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Rating</p>
+                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Rating</p>
                         <p className="mt-1 text-sm font-black text-neutral-900">
                             {stats.average_rating ? `★ ${stats.average_rating}` : 'No reviews'}
                         </p>
                     </div>
                     <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Members</p>
+                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Members</p>
                         <p className="mt-1 text-sm font-black text-neutral-900">{stats.active_members_count ?? roster.length}</p>
                     </div>
                 </div>
 
                 <div>
-                    <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-2">
+                    <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">
                         Squad roster · {roster.length}
                     </h3>
                     {roster.length === 0 ? (
@@ -547,7 +547,7 @@ function FirmReadOnlyProfile({ firm, ownerId }: { firm: FirmProfilePayload; owne
                                     <FirmAvatar name={row.member?.name} pic={row.member?.pic} size="h-8 w-8" />
                                     <div className="min-w-0">
                                         <p className="text-xs font-black text-neutral-900 truncate">{row.member?.name}</p>
-                                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                             {titleCase(row.role_in_firm)}
                                         </p>
                                     </div>
@@ -559,7 +559,7 @@ function FirmReadOnlyProfile({ firm, ownerId }: { firm: FirmProfilePayload; owne
 
                 {portfolios.length > 0 && (
                     <div>
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-2">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">
                             Portfolio · {portfolios.length}
                         </h3>
                         <div className="grid gap-3 sm:grid-cols-2">
@@ -614,13 +614,13 @@ export function FirmBrowsePanel({
                     </Link>
                     <FirmReadOnlyProfile firm={viewedFirm} ownerId={viewedFirmId} />
                     <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                        <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                        <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                             Request to join
                         </h3>
                         <form action={requestJoinFirm} className="flex flex-wrap items-end gap-2">
                             <input type="hidden" name="firm_owner_id" value={viewedFirmId} />
                             <label className="block">
-                                <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Role</span>
+                                <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Role</span>
                                 <input name="role_in_firm" required placeholder="structural" className={`${inputClass} w-48`} />
                             </label>
                             <button
@@ -636,7 +636,7 @@ export function FirmBrowsePanel({
 
             <section>
                 <div className="flex flex-wrap items-end justify-between gap-3 mb-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Browse firms · {firms.length}
                     </h2>
                     <form method="get" action="/dashboard/my-firms" className="flex items-center gap-2">
@@ -686,7 +686,7 @@ export function FirmBrowsePanel({
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 mt-0.5">
+                                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500 mt-0.5">
                                                 {titleCase(firm.role_type)}
                                             </p>
                                         </div>
@@ -714,7 +714,7 @@ export function FirmBrowsePanel({
                                     )}
 
                                     {offered.length > 0 && (
-                                        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                             Seeking: {offered.map(titleCase).join(' · ')}
                                         </p>
                                     )}

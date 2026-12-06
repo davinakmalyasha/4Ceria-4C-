@@ -31,7 +31,7 @@ export function ActivityPanel({ events }: { events: ActivityRow[] }) {
         <section className="max-w-3xl">
             <div className="mb-6">
                 <h1 className="text-2xl font-black text-neutral-900">Activity Timeline</h1>
-                <p className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mt-1">
+                <p className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mt-1">
                     Full history of project events · {events.length}
                 </p>
             </div>
@@ -47,7 +47,7 @@ export function ActivityPanel({ events }: { events: ActivityRow[] }) {
                     <ol className="space-y-5">
                         {events.map((event) => (
                             <li key={event.id} className="relative flex gap-4">
-                                <span className="relative z-10 h-10 w-10 shrink-0 rounded-2xl bg-white border border-neutral-200 flex items-center justify-center text-[10px] font-black text-neutral-400">
+                                <span className="relative z-10 h-10 w-10 shrink-0 rounded-2xl bg-white border border-neutral-200 flex items-center justify-center text-[10px] font-black text-neutral-500">
                                     {(event.action ?? 'event').slice(0, 2).toUpperCase()}
                                 </span>
                                 <article className="flex-1 bg-white rounded-2xl border border-neutral-200 px-5 py-4">
@@ -62,7 +62,7 @@ export function ActivityPanel({ events }: { events: ActivityRow[] }) {
                                                 </span>
                                             )}
                                         </div>
-                                        <time className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                        <time className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                             {formatDate(event.created_at)}
                                         </time>
                                     </div>

@@ -151,13 +151,13 @@ export function ProfilePanel({ user, error }: { user: User; error?: string }) {
                         </div>
                         <p className="mt-1 text-sm text-neutral-500">@{user.username ?? 'no-username'}</p>
                         {user.roles && Array.isArray(user.roles) && user.roles.length > 1 && (
-                            <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Roles: {user.roles.map((role: string) => titleCase(role)).join(' · ')}
                             </p>
                         )}
 
                         <div className="mt-4">
-                            <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <div className="flex items-center justify-between text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 <span>Profile completeness</span>
                                 <span>{completeness}%</span>
                             </div>
@@ -174,7 +174,7 @@ export function ProfilePanel({ user, error }: { user: User; error?: string }) {
 
             <div className="grid gap-5 lg:grid-cols-2">
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                         Contact
                     </h2>
                     <dl className="space-y-2 text-sm">
@@ -196,7 +196,7 @@ export function ProfilePanel({ user, error }: { user: User; error?: string }) {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                         Payout details
                     </h2>
                     {hasBank ? (
@@ -225,10 +225,10 @@ export function ProfilePanel({ user, error }: { user: User; error?: string }) {
             {profile ? (
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5">
                     <div className="flex items-baseline justify-between gap-3 mb-3">
-                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                             Professional profile
                         </h2>
-                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             {titleCase(profileKey)}
                         </span>
                     </div>
@@ -239,7 +239,7 @@ export function ProfilePanel({ user, error }: { user: User; error?: string }) {
                         <dl className="grid gap-3 sm:grid-cols-2">
                             {details.map((detail) => (
                                 <div key={detail.label} className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                                    <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                    <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                         {detail.label}
                                     </dt>
                                     <dd className="mt-1 text-sm text-neutral-800 whitespace-pre-line">{detail.value}</dd>
@@ -250,7 +250,7 @@ export function ProfilePanel({ user, error }: { user: User; error?: string }) {
                 </section>
             ) : (
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-2">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">
                         Owner account
                     </h2>
                     <p className="text-sm text-neutral-600 leading-relaxed">

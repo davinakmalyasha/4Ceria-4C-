@@ -52,7 +52,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     return (
         <ToastContext.Provider value={notify}>
             {children}
-            <div aria-live="off" className="pointer-events-none fixed bottom-6 right-4 z-[260] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2">
+            <div aria-live="off" className="pointer-events-none fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-4 z-[260] flex w-80 max-w-[calc(100vw-2rem)] flex-col gap-2">
                 {toasts.map((toast) => (
                     <div
                         key={toast.id}
@@ -71,7 +71,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                             type="button"
                             onClick={() => dismiss(toast.id)}
                             aria-label="Dismiss notification"
-                            className="shrink-0 rounded-lg p-0.5 text-neutral-400 transition hover:text-white"
+                            className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg p-0.5 text-neutral-400 transition hover:text-white"
                         >
                             <X className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>

@@ -58,7 +58,7 @@ export function DocsSidebar({
         <aside className="w-full lg:w-68 shrink-0 flex flex-col gap-2 p-4 bg-white rounded-3xl border border-neutral-100 shadow-[0_4px_25px_rgba(0,0,0,0.01)] h-fit max-h-[calc(100vh-180px)] overflow-y-auto">
             <div className="flex items-center gap-1.5 px-3 mb-2 pb-2 border-b border-neutral-100">
                 <BookOpen className="w-4 h-4 text-red-500" />
-                <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Help Center</h3>
+                <h3 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Help Center</h3>
                 <span className="ml-auto text-[9px] font-extrabold text-neutral-300 bg-neutral-50 px-2 py-0.5 rounded-full">
                     {allDocArticles.length} guides
                 </span>
@@ -85,7 +85,7 @@ export function DocsSidebar({
                                     <span>{cat.name.split(' (')[0]}</span>
                                     <span className="text-[9px] font-bold text-neutral-300 bg-neutral-50 px-1.5 py-0.5 rounded-full">{catArticles.length}</span>
                                 </div>
-                                <ChevronDown className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-red-500' : ''}`} />
+                                <ChevronDown className={`w-3.5 h-3.5 text-neutral-500 transition-transform duration-300 ${isOpen ? 'rotate-180 text-red-500' : ''}`} />
                             </button>
 
                             {isOpen && (

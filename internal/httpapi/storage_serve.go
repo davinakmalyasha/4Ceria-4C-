@@ -15,9 +15,12 @@ import (
 // -------
 // Uploads are stored on disk (or in S3 when configured) and every URL the API
 // emits points at `/storage/<relative path>`. Public folders are readable by
-// anyone; private folders need either a short-lived HMAC signature or a signed-in
-// caller. This is the missing half of the upload contract: without it every
-// avatar, receipt and evidence link is a 404.
+// anyone; private folders need a short-lived HMAC signature — there is no
+// "any signed-in caller" fallback, because the path in a signed URL is
+// plaintext: stripping `?expires&sig` and presenting any account's token
+// would otherwise make a 15-minute link valid forever. This is the missing
+// half of the upload contract: without it every avatar, receipt and evidence
+// link is a 404.
 var fallbackStorageKey struct {
 	once sync.Once
 	key  []byte
@@ -83,16 +86,8 @@ func (r *Router) storage(w http.ResponseWriter, req *http.Request) {
 	}
 
 	if !isPublicStoragePath(rel) && !signatureOK {
-		if r.gates.Auth == nil {
-			message(w, http.StatusUnauthorized, "Unauthenticated.")
-			return
-		}
-
-		caller, err := r.gates.Auth.Authenticate(req)
-		if err != nil || caller == nil {
-			message(w, http.StatusUnauthorized, "Unauthenticated.")
-			return
-		}
+		message(w, http.StatusUnauthorized, "Unauthenticated.")
+		return
 	}
 
 	full, err := safeStorageJoin(storageRootFor(rel), rel)
@@ -102,9 +97,11 @@ func (r *Router) storage(w http.ResponseWriter, req *http.Request) {
 	}
 
 	file, err := os.Open(full)
-	if err != nil {
+	if err != nil && (signatureOK || isPublicStoragePath(rel)) {
 		// Older rows may point at a file written before the private root was
-		// split out. The public root is still a valid local fallback.
+		// split out. The public root is still a valid local fallback — but
+		// only for requests already authorized for this exact path (public
+		// prefix or a valid signature), never as a way around the gate above.
 		fallback, joinErr := safeStorageJoin(publicDiskRoot(), rel)
 		if joinErr == nil {
 			file, err = os.Open(fallback)

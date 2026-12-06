@@ -62,9 +62,20 @@ export function DashboardHeader({
             }
         };
 
-        document.addEventListener('mousedown', handler);
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') {
+                setProfileOpen(false);
+                setOpenDropdownId(null);
+            }
+        };
 
-        return () => document.removeEventListener('mousedown', handler);
+        document.addEventListener('mousedown', handler);
+        document.addEventListener('keydown', onKey);
+
+        return () => {
+            document.removeEventListener('mousedown', handler);
+            document.removeEventListener('keydown', onKey);
+        };
     }, []);
 
     const handleLogoClick = () => {
@@ -99,11 +110,11 @@ export function DashboardHeader({
                     <button
                         type="button"
                         onClick={handleLogoClick}
-                        className="flex items-center gap-2 shrink-0 select-none hover:opacity-90 transition-opacity focus:outline-none"
+                        aria-label="4Ceria home"
+                        className="flex items-center shrink-0 select-none hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D20]/60 rounded-lg"
                     >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img className="w-8 h-8 object-contain" src="/assets/Logo4C.png" alt="4C Logo" width={32} height={32} />
-                        <span className="text-sm font-extrabold text-neutral-800 tracking-tight">4Ceria</span>
+                        <img className="w-8 h-8 object-contain" src="/assets/Logo4C.png" alt="" width={32} height={32} />
                     </button>
                 </div>
 
@@ -133,7 +144,7 @@ export function DashboardHeader({
                                 type="button"
                                 key={item.id}
                                 onClick={() => setActiveTab(item.id)}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-bold transition-all focus:outline-none group ${
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D20]/60 group ${
                                     isActive
                                         ? 'text-[#FF2D20] bg-red-50/50'
                                         : 'text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50'
@@ -157,7 +168,7 @@ export function DashboardHeader({
                     {!user && (
                         <Link
                             href="/help"
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-bold text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50 transition-all focus:outline-none"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[13px] font-bold text-neutral-500 hover:text-neutral-800 hover:bg-neutral-50 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D20]/60"
                         >
                             <HelpCircle className="w-[15px] h-[15px]" />
                             Help Center
@@ -180,12 +191,14 @@ export function DashboardHeader({
                             <button
                                 type="button"
                                 onClick={() => setProfileOpen(!profileOpen)}
-                                className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-neutral-100 transition-all focus:outline-none"
+                                aria-expanded={profileOpen}
+                                aria-haspopup="menu"
+                                className="flex items-center gap-2 p-1.5 rounded-xl hover:bg-neutral-100 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D20]/60"
                             >
                                 <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shadow-md">
                                     {user.pic ? (
                                         /* eslint-disable-next-line @next/next/no-img-element */
-                                        <CoverImage src={resolveAsset(storageBase, user.pic) ?? ''} alt="Profile" className="h-full" />
+                                        <CoverImage src={resolveAsset(storageBase, user.pic) ?? ''} alt="Profile" sizes="40px" className="h-full" />
                                     ) : (
                                         <div className="w-full h-full bg-linear-to-tr from-[#FF2D20] to-[#FF2D20]/90 flex items-center justify-center text-white font-black text-xs shadow-red-200">
                                             {user.name?.charAt(0).toUpperCase()}
@@ -193,7 +206,7 @@ export function DashboardHeader({
                                     )}
                                 </div>
                                 <span className="hidden sm:inline text-xs font-bold text-neutral-700 capitalize">{user.name?.split(' ')[0]}</span>
-                                <ChevronDown className={`w-3.5 h-3.5 text-neutral-400 transition-transform duration-200 ${profileOpen ? 'rotate-180 text-[#FF2D20]' : ''}`} />
+                                <ChevronDown className={`w-3.5 h-3.5 text-neutral-500 transition-transform duration-200 ${profileOpen ? 'rotate-180 text-[#FF2D20]' : ''}`} />
                             </button>
 
                             {profileOpen && (
@@ -202,7 +215,7 @@ export function DashboardHeader({
                                         <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center shadow-md shrink-0">
                                             {user.pic ? (
                                                 /* eslint-disable-next-line @next/next/no-img-element */
-                                                <CoverImage src={resolveAsset(storageBase, user.pic) ?? ''} alt="Profile" className="h-full" />
+                                                <CoverImage src={resolveAsset(storageBase, user.pic) ?? ''} alt="Profile" sizes="40px" className="h-full" />
                                             ) : (
                                                 <div className="w-full h-full bg-linear-to-tr from-[#FF2D20] to-[#FF2D20]/90 flex items-center justify-center text-white font-black text-xs shadow-red-200">
                                                     {user.name?.charAt(0).toUpperCase()}
@@ -211,7 +224,7 @@ export function DashboardHeader({
                                         </div>
                                         <div className="min-w-0">
                                             <p className="text-xs font-black text-neutral-900 truncate">{user.name}</p>
-                                            <p className="text-[10px] text-neutral-400 capitalize font-semibold truncate">{user.role_type}</p>
+                                            <p className="text-[10px] text-neutral-500 capitalize font-semibold truncate">{user.role_type}</p>
                                         </div>
                                     </div>
 

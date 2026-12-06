@@ -83,9 +83,9 @@ function statusClasses(status: string | null | undefined): string {
 function Stat({ label, value, hint }: { label: string; value: string | number; hint?: string }) {
     return (
         <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">{label}</p>
+            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">{label}</p>
             <p className="mt-2 text-2xl font-black text-neutral-900">{value}</p>
-            {hint && <p className="mt-1 text-[11px] font-semibold text-neutral-400">{hint}</p>}
+            {hint && <p className="mt-1 text-[11px] font-semibold text-neutral-500">{hint}</p>}
         </div>
     );
 }
@@ -274,7 +274,7 @@ export function OverviewPanel({
             </div>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">Quick actions</h2>
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">Quick actions</h2>
                 <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     {isOwner ? (
                         <>
@@ -296,7 +296,7 @@ export function OverviewPanel({
 
             <section>
                 <div className="flex items-baseline justify-between gap-3 mb-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Your projects</h2>
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Your projects</h2>
                     <Link href="/dashboard/projects" className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900">
                         View all →
                     </Link>
@@ -336,7 +336,7 @@ export function OverviewPanel({
                                         {[project.location, project.city].filter(Boolean).join(', ') || 'Location not set'}
                                     </p>
                                     <p className="mt-3 text-sm font-bold text-neutral-900">{formatIDR(project.budget)}</p>
-                                    <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {terminal
                                             ? 'Open workspace →'
                                             : received > 0
@@ -352,7 +352,7 @@ export function OverviewPanel({
 
             <section>
                 <div className="flex items-baseline justify-between gap-3 mb-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Open tenders</h2>
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Open tenders</h2>
                     <Link href="/dashboard/explore" className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900">
                         Browse →
                     </Link>
@@ -380,7 +380,7 @@ export function OverviewPanel({
                                     {[project.location, project.city].filter(Boolean).join(', ') || 'Location not set'}
                                 </p>
                                 <p className="mt-3 text-sm font-bold text-neutral-900">{formatIDR(project.budget)}</p>
-                                <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                <p className="mt-2 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                     Review proposals →
                                 </p>
                             </Link>

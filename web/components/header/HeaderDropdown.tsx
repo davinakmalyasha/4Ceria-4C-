@@ -62,7 +62,7 @@ export function HeaderDropdown({
                 )}
                 <ChevronDown
                     className={`w-3.5 h-3.5 transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-red-500' : 'text-neutral-400'
+                        isOpen ? 'rotate-180 text-red-500' : 'text-neutral-500'
                     }`}
                 />
             </button>

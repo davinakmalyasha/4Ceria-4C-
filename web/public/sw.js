@@ -6,7 +6,7 @@
  * so a shared device cannot serve one account's page to the next person.
  */
 
-const VERSION = '4ceria-v1';
+const VERSION = '4ceria-v3';
 const SHELL_CACHE = `${VERSION}-shell`;
 const ASSET_CACHE = `${VERSION}-assets`;
 const OFFLINE_URL = '/offline';
@@ -71,6 +71,17 @@ function isAsset(request, url) {
     return ASSET_DESTINATIONS.has(request.destination);
 }
 
+async function cacheFirst(request) {
+    const cache = await caches.open(ASSET_CACHE);
+    const cached = await cache.match(request);
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.ok && response.type === 'basic') {
+        void cache.put(request, response.clone());
+    }
+    return response;
+}
+
 async function staleWhileRevalidate(request) {
     const cache = await caches.open(ASSET_CACHE);
     const cached = await cache.match(request);
@@ -109,7 +120,14 @@ self.addEventListener('fetch', (event) => {
     }
 
     if (isAsset(request, url)) {
-        event.respondWith(staleWhileRevalidate(request));
+        // Hashed build chunks are immutable for a deployment: cache-first,
+        // no background revalidation download on every repeat visit. The
+        // versioned cache names (activate cleanup) retire them on deploy.
+        if (url.pathname.startsWith('/_next/static/')) {
+            event.respondWith(cacheFirst(request));
+        } else {
+            event.respondWith(staleWhileRevalidate(request));
+        }
     }
 });
 
@@ -140,7 +158,10 @@ self.addEventListener('notificationclick', (event) => {
 
     const raw = (event.notification.data && event.notification.data.url) || '/dashboard';
     // A push payload is untrusted: only same-origin paths may be opened.
-    const url = typeof raw === 'string' && raw.startsWith('/') && !raw.startsWith('//') ? raw : '/dashboard';
+    const url =
+        typeof raw === 'string' && raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/\\')
+            ? raw
+            : '/dashboard';
 
     event.waitUntil(
         (async () => {

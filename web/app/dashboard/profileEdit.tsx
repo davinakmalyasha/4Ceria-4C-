@@ -92,7 +92,7 @@ function Field({
 }) {
     return (
         <label className="block">
-            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">{label}</span>
+            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">{label}</span>
             <input
                 type={type}
                 name={name}
@@ -122,7 +122,7 @@ function TextArea({
 }) {
     return (
         <label className="block sm:col-span-2">
-            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">{label}</span>
+            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">{label}</span>
             <textarea name={name} rows={rows} defaultValue={defaultValue ?? ''} maxLength={maxLength} className={inputClass} />
         </label>
     );
@@ -131,7 +131,7 @@ function TextArea({
 function Section({ title, children }: { title: string; children: ReactNode }) {
     return (
         <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">{title}</h2>
+            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">{title}</h2>
             {children}
         </section>
     );
@@ -204,7 +204,7 @@ export function ProfileEditPanel({ user, error }: { user: User; error?: string }
                 </div>
 
                 <div>
-                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                         Phone numbers
                     </p>
                     <div className="mt-1 grid gap-2 sm:grid-cols-3">
@@ -228,7 +228,7 @@ export function ProfileEditPanel({ user, error }: { user: User; error?: string }
 
                 {!isProfessional && (
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                             Profile photo
                         </span>
                         <UploadInput name="pic" accept="image/jpeg,image/png,image/gif,image/webp" maxMB={2} className={fileClass} />
@@ -302,7 +302,7 @@ export function ProfileEditPanel({ user, error }: { user: User; error?: string }
                         )}
 
                         <label className="block">
-                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                 Profile photo
                             </span>
                             <UploadInput name="foto" accept="image/jpeg,image/png,image/jpg" maxMB={5} className={fileClass} />
@@ -336,7 +336,7 @@ export function ProfileEditPanel({ user, error }: { user: User; error?: string }
                                     </div>
                                 ))}
                             </div>
-                            <p className="text-[10px] text-neutral-400">
+                            <p className="text-[10px] text-neutral-500">
                                 Clear a title to remove that service. Empty rows are ignored.
                             </p>
                         </Section>

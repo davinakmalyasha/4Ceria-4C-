@@ -36,15 +36,15 @@ export default function PMScheduleWidget() {
 
             {/* Header */}
             <div className="grid grid-cols-6 gap-1 mb-1">
-                <div className="text-[9px] text-neutral-400 font-bold" />
-                {DAYS.map(d => <div key={d} className="text-[9px] text-neutral-400 font-bold text-center">{d}</div>)}
+                <div className="text-[9px] text-neutral-500 font-bold" />
+                {DAYS.map(d => <div key={d} className="text-[9px] text-neutral-500 font-bold text-center">{d}</div>)}
             </div>
 
             {/* Grid */}
             <div className="space-y-1 mb-3">
                 {WEEKS.map((week, row) => (
                     <div key={week} className="grid grid-cols-6 gap-1">
-                        <div className="text-[8px] text-neutral-400 font-bold flex items-center">{week}</div>
+                        <div className="text-[8px] text-neutral-500 font-bold flex items-center">{week}</div>
                         {DAYS.map((_, day) => {
                             const task = getTask(day, row);
                             return (
@@ -75,7 +75,7 @@ export default function PMScheduleWidget() {
                     </div>
                 </div>
             ) : (
-                <p className="text-[10px] text-neutral-400 text-center">Click a task block to view details</p>
+                <p className="text-[10px] text-neutral-500 text-center">Click a task block to view details</p>
             )}
         </div>
     );

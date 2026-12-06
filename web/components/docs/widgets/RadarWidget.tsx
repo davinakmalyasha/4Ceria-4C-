@@ -21,7 +21,7 @@ export default function RadarWidget() {
                     </div>
                     <div>
                         <h4 className="font-extrabold text-neutral-800 text-xs">Iron Bars & Cement Delivery</h4>
-                        <p className="text-[9px] text-neutral-400 font-bold uppercase">Job ID: #4C-9821</p>
+                        <p className="text-[9px] text-neutral-500 font-bold uppercase">Job ID: #4C-9821</p>
                     </div>
                 </div>
                 <span className="text-xs font-black text-emerald-600">Rp 120.000</span>

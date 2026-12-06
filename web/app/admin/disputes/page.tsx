@@ -64,7 +64,7 @@ export default async function AdminDisputesPage({
                         <h1 className="text-sm font-black uppercase tracking-widest text-neutral-900">
                             Dispute #{row.id} · {row.category}
                         </h1>
-                        <span className="text-[11px] font-bold text-neutral-400">
+                        <span className="text-[11px] font-bold text-neutral-500">
                             Project: {row.project?.title ?? `#${row.project_id}`} ({row.project?.status ?? '—'})
                         </span>
                     </div>
@@ -95,10 +95,10 @@ export default async function AdminDisputesPage({
                 </div>
 
                 <div className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-6">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Thread</h2>
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Thread</h2>
                     <div className="space-y-3">
                         {(row.messages ?? []).length === 0 && (
-                            <p className="text-xs italic text-neutral-400">No messages yet.</p>
+                            <p className="text-xs italic text-neutral-500">No messages yet.</p>
                         )}
                         {(row.messages ?? []).map((message) => (
                             <div key={message.id} className="rounded-xl border border-neutral-100 bg-neutral-50/60 p-4">
@@ -106,7 +106,7 @@ export default async function AdminDisputesPage({
                                     <span className="text-xs font-black text-neutral-900">
                                         {message.user?.name ?? 'User'}
                                     </span>
-                                    <span className="text-[10px] text-neutral-400">
+                                    <span className="text-[10px] text-neutral-500">
                                         {message.created_at ? message.created_at.slice(0, 16).replace('T', ' ') : ''}
                                     </span>
                                 </div>
@@ -147,7 +147,7 @@ export default async function AdminDisputesPage({
 
                 {isOpen && (
                     <div className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-6">
-                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                             Arbitration actions
                         </h2>
 
@@ -271,7 +271,7 @@ export default async function AdminDisputesPage({
             <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
                 <table className="w-full border-collapse text-left">
                     <thead>
-                        <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             <th className="px-6 py-3.5">Dispute</th>
                             <th className="px-6 py-3.5">Project</th>
                             <th className="px-6 py-3.5">Opened by</th>
@@ -301,7 +301,7 @@ export default async function AdminDisputesPage({
                                         >
                                             #{row.id} · {row.title}
                                         </Link>
-                                        <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
+                                        <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
                                             {row.category}
                                         </div>
                                     </td>

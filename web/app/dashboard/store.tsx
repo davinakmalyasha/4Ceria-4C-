@@ -100,13 +100,13 @@ export function StorePanel({ store, error }: { store: StorePayload | null; error
                                 )}
                             </div>
                             <p className="mt-1 text-sm text-neutral-500">{store.address ?? 'Address not set'}</p>
-                            {store.no_telp && <p className="mt-0.5 text-[11px] text-neutral-400">{store.no_telp}</p>}
+                            {store.no_telp && <p className="mt-0.5 text-[11px] text-neutral-500">{store.no_telp}</p>}
                         </div>
                         <div className="text-right">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Rating</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Rating</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">
                                 {rating > 0 ? `★ ${rating}` : 'No reviews'}
-                                <span className="ml-1 text-[10px] font-semibold text-neutral-400">
+                                <span className="ml-1 text-[10px] font-semibold text-neutral-500">
                                     ({store.reviews_count ?? 0})
                                 </span>
                             </p>
@@ -119,15 +119,15 @@ export function StorePanel({ store, error }: { store: StorePayload | null; error
 
                     <div className="mt-5 grid gap-3 sm:grid-cols-3">
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Materials</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Materials</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">{materials.length}</p>
                         </div>
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Reviews</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Reviews</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">{store.reviews_count ?? 0}</p>
                         </div>
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Store id</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Store id</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">#{store.id}</p>
                         </div>
                     </div>
@@ -144,39 +144,39 @@ export function StorePanel({ store, error }: { store: StorePayload | null; error
                 </summary>
                 <form action={updateStoreProfile} className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Store name</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Store name</span>
                         <input name="store_name" required maxLength={255} defaultValue={store.store_name ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Category</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Category</span>
                         <input name="category" defaultValue={store.category ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Phone</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Phone</span>
                         <input name="no_telp" maxLength={20} defaultValue={store.no_telp ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Address</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Address</span>
                         <input name="address" defaultValue={store.address ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Detail location</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Detail location</span>
                         <input name="detail_location" defaultValue={store.detail_location ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Latitude</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Latitude</span>
                         <input name="latitude" defaultValue={store.latitude ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Longitude</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Longitude</span>
                         <input name="longitude" defaultValue={store.longitude ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block sm:col-span-2 xl:col-span-4">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Bio</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Bio</span>
                         <textarea name="bio" rows={3} defaultValue={store.bio ?? ''} className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm" />
                     </label>
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Store photo</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Store photo</span>
                         <UploadInput name="foto" accept="image/jpeg,image/png,image/webp" maxMB={2} className="mt-1 block text-xs text-neutral-600 file:mr-2 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-2 file:py-1.5 file:text-[9px] file:font-black file:uppercase file:tracking-wider file:text-white" />
                     </label>
                     <div className="sm:col-span-2 xl:col-span-4 flex justify-end">
@@ -188,7 +188,7 @@ export function StorePanel({ store, error }: { store: StorePayload | null; error
             </details>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Store catalogue · {materials.length}
                 </h2>
                 {materials.length === 0 ? (
@@ -211,13 +211,13 @@ export function StorePanel({ store, error }: { store: StorePayload | null; error
                                     )}
                                     <div className="p-4">
                                         <h3 className="text-sm font-black text-neutral-900">{material.name}</h3>
-                                        <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                             {titleCase(material.category)}
                                         </p>
                                         <p className="mt-2 text-sm font-bold text-neutral-900">
                                             {formatIDR(material.price)}
                                             {material.unit && (
-                                                <span className="text-[10px] font-semibold text-neutral-400">
+                                                <span className="text-[10px] font-semibold text-neutral-500">
                                                     {' '}
                                                     / {material.unit}
                                                 </span>
@@ -233,7 +233,7 @@ export function StorePanel({ store, error }: { store: StorePayload | null; error
 
             {reviews.length > 0 && (
                 <section>
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                         Latest reviews
                     </h2>
                     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

@@ -24,7 +24,7 @@ export function DataFreshness() {
     const time = at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
     return (
-        <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+        <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
             {isOffline ? `Offline — showing data from ${time}` : `Data updated ${time}`}
         </p>
     );

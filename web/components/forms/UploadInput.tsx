@@ -54,7 +54,7 @@ export function UploadInput({
                     }
                 }}
             />
-            <span className="mt-1 block text-[10px] text-neutral-400">Up to {maxMB} MB per file.</span>
+            <span className="mt-1 block text-[10px] text-neutral-500">Up to {maxMB} MB per file.</span>
             {error ? (
                 <span role="alert" className="mt-1 block text-xs font-bold text-red-600">
                     {error}

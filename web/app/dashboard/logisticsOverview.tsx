@@ -41,7 +41,7 @@ export function LogisticsOverviewPanel({
     return (
         <div data-native-panel="logistics-overview" className="space-y-8">
             <div className="rounded-2xl bg-neutral-900 text-white p-6">
-                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400">Logistics</p>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-500">Logistics</p>
                 <h1 className="mt-2 text-2xl font-black">Welcome back, {first}</h1>
                 <p className="mt-1 text-sm text-neutral-300">
                     Check available delivery jobs and keep your earnings moving.
@@ -68,25 +68,25 @@ export function LogisticsOverviewPanel({
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Available jobs</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Available jobs</p>
                     <p className="mt-2 text-2xl font-black text-neutral-900">{stats.available ?? 0}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Active deliveries</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Active deliveries</p>
                     <p className="mt-2 text-2xl font-black text-neutral-900">{stats.accepted ?? 0}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Completed</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Completed</p>
                     <p className="mt-2 text-2xl font-black text-neutral-900">{stats.completed ?? 0}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Total earnings</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Total earnings</p>
                     <p className="mt-2 text-2xl font-black text-emerald-600">{formatIDR(stats.totalEarnings ?? 0)}</p>
                 </div>
             </div>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Recent jobs
                 </h2>
                 {jobs.length === 0 ? (
@@ -99,7 +99,7 @@ export function LogisticsOverviewPanel({
                             <article key={job.id} className="bg-white rounded-2xl border border-neutral-200 p-5">
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                             Job #{job.id}
                                         </p>
                                         <p className="mt-1 text-sm font-semibold text-neutral-800">

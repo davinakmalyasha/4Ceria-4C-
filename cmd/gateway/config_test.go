@@ -35,21 +35,28 @@ func TestServerTuning(t *testing.T) {
 }
 
 func TestProdSecretsMissing(t *testing.T) {
+	const strongKey = "01234567890123456789012345678901" // exactly 32 raw bytes
 	cases := []struct {
 		name     string
 		appKey   string
 		resend   string
+		internal string
 		wantMiss []string
 	}{
-		{"both set", "k", "r", nil},
-		{"app key missing", "", "r", []string{"APP_KEY"}},
-		{"resend key missing", "k", "", []string{"RESEND_API_KEY"}},
-		{"both missing in order", "", "", []string{"APP_KEY", "RESEND_API_KEY"}},
+		{"all set", strongKey, "r", "tok", nil},
+		{"base64 32-byte key", "base64:" + "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=", "r", "tok", nil},
+		{"app key missing", "", "r", "tok", []string{"APP_KEY"}},
+		{"app key too short", "k", "r", "tok", []string{"APP_KEY"}},
+		{"app key is the published example", exampleAppKey, "r", "tok", []string{"APP_KEY"}},
+		{"app key base64 undecodable", "base64:not!base64", "r", "tok", []string{"APP_KEY"}},
+		{"resend key missing", strongKey, "", "tok", []string{"RESEND_API_KEY"}},
+		{"internal routes token missing", strongKey, "r", "", []string{"INTERNAL_ROUTES_TOKEN"}},
+		{"all missing in order", "", "", "", []string{"APP_KEY", "RESEND_API_KEY", "INTERNAL_ROUTES_TOKEN"}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			if got := prodSecretsMissing(tc.appKey, tc.resend); !reflect.DeepEqual(got, tc.wantMiss) {
-				t.Errorf("prodSecretsMissing(%q, %q) = %v, want %v", tc.appKey, tc.resend, got, tc.wantMiss)
+			if got := prodSecretsMissing(tc.appKey, tc.resend, tc.internal); !reflect.DeepEqual(got, tc.wantMiss) {
+				t.Errorf("prodSecretsMissing(%q, %q, %q) = %v, want %v", tc.appKey, tc.resend, tc.internal, got, tc.wantMiss)
 			}
 		})
 	}

@@ -32,7 +32,7 @@ export function AdminPageHeader({
         <div className="flex flex-col gap-4 border-b border-neutral-100 pb-5 sm:flex-row sm:items-center sm:justify-between">
             <div>
                 <h1 className="text-sm font-bold uppercase tracking-widest text-neutral-900">{title}</h1>
-                <p className="mt-0.5 text-[11px] font-semibold text-neutral-400">{description}</p>
+                <p className="mt-0.5 text-[11px] font-semibold text-neutral-500">{description}</p>
             </div>
             {children && <div className="flex flex-wrap items-center gap-3">{children}</div>}
         </div>

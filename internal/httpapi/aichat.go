@@ -399,7 +399,7 @@ func aiPrepareTurn(r *http.Request, pool *pgxpool.Pool, caller Caller, req aiCha
 
 	if !cfg.Enabled() {
 		return &aiPrepared{cfg: cfg, sessionID: sessionID,
-			earlyReply:   "The AI assistant isn't configured yet — the operator still needs to set DEEPSEEK_API_KEY. Your message is saved; try again once it's enabled.",
+			earlyReply:   "The AI assistant is unavailable right now. Your message is saved — please try again later.",
 			earlyRefused: true}, nil, 0
 	}
 
@@ -440,7 +440,7 @@ func aiTurn(r *http.Request, pool *pgxpool.Pool, caller Caller, req aiChatReques
 	if err != nil {
 		slog.Error("ai: chat", "error", err)
 		if strings.Contains(err.Error(), "assistant disabled") {
-			return "", prepared.sessionID, false, http.StatusServiceUnavailable, messageObject("The AI assistant isn't configured yet.")
+			return "", prepared.sessionID, false, http.StatusServiceUnavailable, messageObject("The AI assistant is unavailable right now. Please try again later.")
 		}
 		return "", prepared.sessionID, false, http.StatusBadGateway, messageObject("The assistant hit a snag. Please try again.")
 	}

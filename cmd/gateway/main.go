@@ -53,8 +53,8 @@ func main() {
 	// line while the API reports success. Development keeps the permissive
 	// behavior so `go run` works with no secrets.
 	if envIsProd() {
-		for _, name := range prodSecretsMissing(os.Getenv("APP_KEY"), os.Getenv("RESEND_API_KEY")) {
-			slog.New(slog.NewJSONHandler(os.Stderr, nil)).Error("refusing to boot: " + name + " is empty in production")
+		for _, name := range prodSecretsMissing(os.Getenv("APP_KEY"), os.Getenv("RESEND_API_KEY"), os.Getenv("INTERNAL_ROUTES_TOKEN")) {
+			slog.New(slog.NewJSONHandler(os.Stderr, nil)).Error("refusing to boot: " + name + " is missing or too weak in production")
 			os.Exit(1)
 		}
 	}
@@ -157,6 +157,7 @@ func main() {
 		gates.Handlers["post.api.me.avatar"] = httpapi.UpdateAvatarHandler(pool)
 		gates.Handlers["delete.api.me.avatar"] = httpapi.DeleteAvatarHandler(pool)
 		gates.Handlers["post.api.me.professional"] = httpapi.UpdateProfessionalHandler(pool)
+		gates.Handlers["get.api.me.counts"] = httpapi.MeCountsHandler(pool)
 		gates.Handlers["get.api.me.unread-summary"] = httpapi.UnreadSummaryHandler(pool)
 		gates.Handlers["get.api.admin.houses"] = httpapi.AdminHousesHandler(pool)
 		gates.Handlers["get.api.admin.users"] = httpapi.AdminUsersHandler(pool)

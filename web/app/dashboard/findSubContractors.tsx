@@ -23,7 +23,7 @@ export function FindSubContractorsPanel({ contractors }: { contractors: Director
                         projects.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {contractors.length} listed
                 </span>
             </div>
@@ -76,7 +76,7 @@ export function FindSubContractorsPanel({ contractors }: { contractors: Director
                                     </p>
                                 )}
 
-                                <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                     <span>
                                         {contractor.projects_count ?? contractor.count ?? 0} projects
                                     </span>

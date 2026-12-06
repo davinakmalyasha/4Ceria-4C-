@@ -37,7 +37,7 @@ function statusClasses(status: string | null | undefined): string {
         case 'verifying':
             return 'bg-amber-50 text-amber-700';
         case 'void':
-            return 'bg-neutral-100 text-neutral-400 line-through';
+            return 'bg-neutral-100 text-neutral-500 line-through';
         default:
             return 'bg-neutral-100 text-neutral-600';
     }
@@ -142,7 +142,7 @@ export function PaymentsPanel({
                         Every payment stage, who it pays, and what is being held back.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {termins.length} {termins.length === 1 ? 'stage' : 'stages'}
                 </span>
             </div>
@@ -164,22 +164,22 @@ export function PaymentsPanel({
 
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4 mb-8">
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Planned</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Planned</p>
                     <p className="mt-2 text-xl font-black text-neutral-900">{formatMinor(totalMinor)}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Paid</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Paid</p>
                     <p className="mt-2 text-xl font-black text-emerald-600">{formatMinor(paidNetMinor)}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Retention held</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Retention held</p>
                     <p className="mt-2 text-xl font-black text-neutral-900">{formatMinor(retainedHeldMinor)}</p>
                     {releasedMinor > 0n && (
                         <p className="mt-1 text-[11px] text-neutral-500">Released {formatMinor(releasedMinor)}</p>
                     )}
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">In verification</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">In verification</p>
                     <p className="mt-2 text-xl font-black text-neutral-900">{inFlight}</p>
                 </div>
             </div>
@@ -193,7 +193,7 @@ export function PaymentsPanel({
                 <div className="space-y-8">
                     {[...groups.entries()].map(([role, rows]) => (
                         <div key={role}>
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                                 {titleCase(role)} · {rows.length}
                             </h2>
                             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -217,7 +217,7 @@ export function PaymentsPanel({
 
                                         <div className="mt-4 flex items-baseline justify-between gap-3">
                                             <p className="text-lg font-black text-neutral-900">{formatIDR(termin.amount)}</p>
-                                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                                 {termin.percentage ? `${termin.percentage}%` : '—'}
                                             </p>
                                         </div>
@@ -258,7 +258,7 @@ export function PaymentsPanel({
                                                     <input type="hidden" name="project_id" value={projectId} />
                                                     <input type="hidden" name="termin_id" value={termin.id} />
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                             Transfer receipt (JPG, PNG or PDF)
                                                         </span>
                                                         <UploadInput

@@ -51,7 +51,7 @@ export function LegalPanel({
                         Mandatory government clearances, the legal vault and the phase state.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {project.notaris?.nama ?? (
                         <>
                             No notary assigned
@@ -71,7 +71,7 @@ export function LegalPanel({
                 </span>
             </div>
 
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                 Mandatory Government Clearances
             </h2>
             <div className="grid gap-4 sm:grid-cols-3 mb-8">
@@ -113,15 +113,15 @@ export function LegalPanel({
 
             <div className="grid gap-5 lg:grid-cols-3 mb-8">
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">PBG verified</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">PBG verified</p>
                     <p className="mt-2 text-sm font-black text-neutral-900">{dateOnly(project.pbg_verified_at)}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">SLF verified</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">SLF verified</p>
                     <p className="mt-2 text-sm font-black text-neutral-900">{dateOnly(project.slf_verified_at)}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Legal handover</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Legal handover</p>
                     <p className="mt-2 text-sm font-black text-neutral-900">
                         {project.legal_handover_submitted_at ? dateOnly(project.legal_handover_submitted_at) : 'Not submitted'}
                     </p>
@@ -130,7 +130,7 @@ export function LegalPanel({
 
             {(project.legal_requirements ?? []).length > 0 && (
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5 mb-8">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                         Legal requirements
                     </h2>
                     <ul className="space-y-2 text-sm text-neutral-700">
@@ -146,7 +146,7 @@ export function LegalPanel({
 
             {project.legal_detail && (
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5 mb-8">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-2">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">
                         Legal detail
                     </h2>
                     <p className="text-sm leading-relaxed text-neutral-700 whitespace-pre-line">{project.legal_detail}</p>
@@ -155,7 +155,7 @@ export function LegalPanel({
 
             {project.legal_handover_notes && (
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5 mb-8">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-2">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">
                         Handover notes
                     </h2>
                     <p className="text-sm leading-relaxed text-neutral-700 whitespace-pre-line">
@@ -166,7 +166,7 @@ export function LegalPanel({
 
             <div className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-neutral-100">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Official Document Vault
                     </h2>
                 </div>
@@ -180,7 +180,7 @@ export function LegalPanel({
                 ) : (
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <tr className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 <th className="text-left px-6 py-3">Document</th>
                                 <th className="text-left px-6 py-3">Category</th>
                                 <th className="text-right px-6 py-3">Status</th>
@@ -199,7 +199,7 @@ export function LegalPanel({
                                         )}
                                     </td>
                                     <td className="px-6 py-3 text-neutral-500">{titleCase(document.category)}</td>
-                                    <td className="px-6 py-3 text-right text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <td className="px-6 py-3 text-right text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {titleCase(document.status)}
                                     </td>
                                 </tr>

@@ -131,7 +131,9 @@ func TestReadinessReportsTheMissingGates(t *testing.T) {
 	router := NewRouter(manifest, Gates{})
 
 	recorder := httptest.NewRecorder()
-	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/readyz", nil))
+	req := httptest.NewRequest(http.MethodGet, "/readyz", nil)
+	req.RemoteAddr = "127.0.0.1:1234" // loopback callers get the gate detail
+	router.ServeHTTP(recorder, req)
 
 	// The gates are declared but not enforced, so the gateway is NOT ready.
 	// A load balancer that ignored this would send traffic to a gateway

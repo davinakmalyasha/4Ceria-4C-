@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { sessionToken } from '@/lib/session';
@@ -14,6 +15,8 @@ import { RegisterForm } from './RegisterForm';
  * The `!isLoading && user` guard is now the server reading the cookie, so a
  * signed-in visitor is redirected before the page is sent.
  */
+export const metadata: Metadata = { title: 'Create account' };
+
 export default async function RegisterPage() {
     if (await sessionToken()) {
         redirect('/dashboard');
@@ -25,9 +28,9 @@ export default async function RegisterPage() {
             <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-[#FF2D20]/10 blur-3xl rounded-full" />
 
             <div className="sm:mx-auto sm:w-full sm:max-w-md relative z-10">
-                <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900 font-sans">
+                <h1 className="mt-6 text-center text-3xl font-extrabold text-gray-900 font-sans">
                     Create an account
-                </h2>
+                </h1>
                 <p className="mt-2 text-center text-sm text-gray-600">
                     Already have an account?{' '}
                     <Link href="/login" className="font-medium text-[#FF2D20] hover:text-red-500 transition-colors">

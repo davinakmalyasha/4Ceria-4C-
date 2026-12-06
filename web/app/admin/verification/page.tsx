@@ -89,7 +89,7 @@ export default async function AdminVerificationPage({
                                     : 'border-neutral-200/60 bg-[#fafafa] text-neutral-500 hover:border-neutral-300'
                             }`}
                         >
-                            <ShieldCheck size={18} className={active ? 'text-white' : 'text-neutral-400'} />
+                            <ShieldCheck size={18} className={active ? 'text-white' : 'text-neutral-500'} />
                             <span className="mt-2.5 text-center text-[10px] font-black uppercase leading-none tracking-wider">
                                 {tab.label}
                             </span>
@@ -100,8 +100,8 @@ export default async function AdminVerificationPage({
                                             ? 'border-white bg-white text-neutral-950'
                                             : 'border-red-100 bg-red-50 text-red-600'
                                         : active
-                                          ? 'bg-neutral-800 text-neutral-400'
-                                          : 'bg-neutral-100 text-neutral-400'
+                                          ? 'bg-neutral-800 text-neutral-500'
+                                          : 'bg-neutral-100 text-neutral-500'
                                 }`}
                             >
                                 {count > 0 ? `${count} pending` : '0'}
@@ -130,7 +130,7 @@ export default async function AdminVerificationPage({
                                     <p className="mt-0.5 text-[11px] font-semibold text-neutral-500">
                                         {row.user?.name ?? '—'} · {row.user?.email ?? '—'}
                                     </p>
-                                    <p className="mt-0.5 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="mt-0.5 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {[
                                             titleCase(row.entity_type ?? 'individual'),
                                             row.no_telp ?? row.no_telepon,
@@ -232,7 +232,7 @@ export default async function AdminVerificationPage({
                                         <input type="hidden" name="type" value={activeTab.key} />
                                         <input type="hidden" name="status" value="rejected" />
                                         <label className="grow">
-                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                 Rejection reason
                                             </span>
                                             <input

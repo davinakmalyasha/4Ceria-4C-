@@ -41,11 +41,11 @@ export default function PhaseTimelineWidget() {
                                 }`}>
                                     {done
                                         ? <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                                        : <Icon className={`w-3.5 h-3.5 ${isCurrent ? 'text-red-500' : 'text-neutral-400'}`} />
+                                        : <Icon className={`w-3.5 h-3.5 ${isCurrent ? 'text-red-500' : 'text-neutral-500'}`} />
                                     }
                                 </div>
                                 <span className={`text-[9px] font-bold leading-tight ${
-                                    done ? 'text-emerald-600' : isCurrent ? 'text-red-500' : 'text-neutral-400'
+                                    done ? 'text-emerald-600' : isCurrent ? 'text-red-500' : 'text-neutral-500'
                                 }`}>{p.label}</span>
                             </button>
                         </React.Fragment>

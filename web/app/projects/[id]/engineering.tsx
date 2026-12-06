@@ -64,7 +64,7 @@ function BidCard({ bid }: { bid: BidRow }) {
                     </span>
                 )}
             </div>
-            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                 {titleCase(bid.fee_type ?? 'fixed')}
             </p>
 
@@ -87,18 +87,18 @@ function BidCard({ bid }: { bid: BidRow }) {
 
             {bid.technical_notes && (
                 <p className="mt-3 text-[11px] text-neutral-500 bg-neutral-50 rounded-lg px-3 py-2">
-                    <span className="font-black uppercase tracking-wider text-[9px] text-neutral-400">Technical:</span>{' '}
+                    <span className="font-black uppercase tracking-wider text-[9px] text-neutral-500">Technical:</span>{' '}
                     {bid.technical_notes}
                 </p>
             )}
             {bid.interview_notes && (
                 <p className="mt-2 text-[11px] text-neutral-500 bg-neutral-50 rounded-lg px-3 py-2">
-                    <span className="font-black uppercase tracking-wider text-[9px] text-neutral-400">Interview:</span>{' '}
+                    <span className="font-black uppercase tracking-wider text-[9px] text-neutral-500">Interview:</span>{' '}
                     {bid.interview_notes}
                 </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 <span>
                     {bid.estimated_duration
                         ? `${bid.estimated_duration} ${bid.duration_unit ?? ''}`.trim()
@@ -126,7 +126,7 @@ function EngineeringSection({
     return (
         <div>
             <div className="flex items-center justify-between gap-3 mb-3">
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                     {title} · {bids.length}
                 </h2>
                 <span
@@ -211,13 +211,13 @@ export function EngineeringPanel({
             )}
 
             <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Request a specialist
                 </h2>
                 <form action={requestEngineering} className="grid gap-3 sm:grid-cols-4">
                     <input type="hidden" name="project_id" value={projectId} />
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Role</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Role</span>
                         <select
                             name="role_type"
                             defaultValue="structural"
@@ -229,7 +229,7 @@ export function EngineeringPanel({
                         </select>
                     </label>
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                             Scope description
                         </span>
                         <input
@@ -239,7 +239,7 @@ export function EngineeringPanel({
                         />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                             Suggested fee
                         </span>
                         <input
@@ -260,7 +260,7 @@ export function EngineeringPanel({
             </section>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Specialist requests · {requests.length}
                 </h2>
                 {requests.length === 0 ? (
@@ -280,7 +280,7 @@ export function EngineeringPanel({
                                         <h3 className="text-sm font-black text-neutral-900">
                                             {request.title ?? `Request #${request.id}`}
                                         </h3>
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 mt-0.5">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500 mt-0.5">
                                             {titleCase(request.role_type)}
                                         </p>
                                     </div>

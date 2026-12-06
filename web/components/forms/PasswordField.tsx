@@ -82,7 +82,7 @@ export function PasswordField({
                     aria-describedby={showStrength ? `${fieldId}-strength` : undefined}
                     className={
                         inputClassName ??
-                        'block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm transition-all placeholder:text-neutral-400 focus:border-[#FD1D1D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15'
+                        'block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm transition-all placeholder:text-neutral-500 focus:border-[#FF2D20] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15'
                     }
                 />
                 <button
@@ -90,7 +90,7 @@ export function PasswordField({
                     onClick={() => setShow((value) => !value)}
                     aria-label={show ? 'Hide password' : 'Show password'}
                     aria-pressed={show}
-                    className="absolute inset-y-0 right-0 grid w-11 place-items-center text-neutral-400 transition hover:text-neutral-700"
+                    className="absolute inset-y-0 right-0 grid w-11 place-items-center text-neutral-500 transition hover:text-neutral-700"
                 >
                     {show ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
                 </button>

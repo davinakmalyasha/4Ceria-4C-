@@ -44,7 +44,7 @@ export default async function AdminHousesPage({
                     </button>
                     <Link
                         href="/admin/houses"
-                        className="text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-900"
+                        className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900"
                     >
                         Reset
                     </Link>
@@ -57,7 +57,7 @@ export default async function AdminHousesPage({
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 <th className="px-6 py-3.5">Property listing</th>
                                 <th className="px-6 py-3.5">Owner</th>
                                 <th className="px-6 py-3.5">Location</th>
@@ -80,7 +80,7 @@ export default async function AdminHousesPage({
                                             <div className="font-extrabold text-neutral-900">
                                                 {house.name ?? `Listing #${house.id}`}
                                             </div>
-                                            <div className="mt-0.5 text-[10px] font-semibold text-neutral-400">
+                                            <div className="mt-0.5 text-[10px] font-semibold text-neutral-500">
                                                 #{house.id}
                                                 {house.created_at ? ` · ${house.created_at.slice(0, 10)}` : ''}
                                             </div>

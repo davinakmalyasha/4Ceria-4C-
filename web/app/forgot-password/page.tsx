@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Home, ShieldCheck } from 'lucide-react';
@@ -13,6 +14,8 @@ import { ForgotForm } from './ForgotForm';
  * CLIENT for the reason the login page records: the visual harness pins the
  * browser clock, not the server's.
  */
+export const metadata: Metadata = { title: 'Forgot password' };
+
 export default async function ForgotPasswordPage() {
     if (await sessionToken()) {
         redirect('/dashboard');
@@ -24,11 +27,9 @@ export default async function ForgotPasswordPage() {
                 <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-[#FF2D20] to-red-400" />
 
                 <div className="relative z-10 text-neutral-900">
-                    <Link href="/" className="text-2xl font-black tracking-tighter inline-flex items-center gap-2">
-                        <div className="w-8 h-8 bg-[#FF2D20] rounded-lg shadow-sm shadow-red-500/20 flex items-center justify-center">
-                            <span className="text-white font-bold text-xs">4C</span>
-                        </div>
-                        4Ceria<span className="text-[#FF2D20]">.</span>
+                    <Link href="/" aria-label="4Ceria home" className="inline-flex items-center gap-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/assets/Logo4C.png" alt="" className="h-9 w-9" width={36} height={36} />
                     </Link>
 
                     <div className="mt-24 max-w-md">
@@ -47,7 +48,7 @@ export default async function ForgotPasswordPage() {
                                 <ShieldCheck className="w-6 h-6 text-[#FF2D20]" />
                             </div>
                             <div>
-                                <h3 className="font-semibold">Secure &amp; Fast</h3>
+                                <p className="font-semibold">Secure &amp; Fast</p>
                                 <p className="text-sm text-neutral-500">Your data is encrypted and protected</p>
                             </div>
                         </div>
@@ -56,7 +57,7 @@ export default async function ForgotPasswordPage() {
                                 <Home className="w-6 h-6 text-[#FF2D20]" />
                             </div>
                             <div>
-                                <h3 className="font-semibold">Back to your projects</h3>
+                                <p className="font-semibold">Back to your projects</p>
                                 <p className="text-sm text-neutral-500">Resume where you left off in minutes</p>
                             </div>
                         </div>
@@ -64,7 +65,7 @@ export default async function ForgotPasswordPage() {
                 </div>
 
                 <div className="relative z-10">
-                    <p className="text-sm text-neutral-400">© {new Date().getFullYear()} 4Ceria Creative Construction</p>
+                    <p className="text-sm text-neutral-500">© {new Date().getFullYear()} 4Ceria Creative Construction</p>
                 </div>
             </div>
 

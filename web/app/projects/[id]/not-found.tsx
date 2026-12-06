@@ -16,7 +16,7 @@ export default function ProjectNotFound() {
                 <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-neutral-900">
                     <FolderSearch className="h-8 w-8 text-white" aria-hidden="true" />
                 </div>
-                <p className="mt-6 text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                <p className="mt-6 text-[10px] font-black uppercase tracking-widest text-neutral-500">
                     404
                 </p>
                 <h1 className="mt-2 text-3xl font-black tracking-tight text-neutral-900">

@@ -24,7 +24,7 @@ export default function BuyMaterialWidget() {
         <div className="p-4 bg-white rounded-2xl border border-neutral-200 shadow-sm max-w-sm mx-auto my-3 transition-all hover:shadow-md">
             {/* Marketplace Item Preview */}
             <div className="flex gap-2.5 items-center mb-3">
-                <div className="w-12 h-12 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center font-bold text-[10px] text-neutral-400 shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-neutral-100 border border-neutral-200 flex items-center justify-center font-bold text-[10px] text-neutral-500 shrink-0">
                     50kg
                 </div>
                 <div className="grow">
@@ -42,7 +42,7 @@ export default function BuyMaterialWidget() {
 
             {/* Shipping selection & price checkout computation */}
             <div className="space-y-2 bg-neutral-50 p-3 rounded-xl border border-neutral-100">
-                <div className="flex justify-between items-center text-[9px] font-bold text-neutral-400 uppercase">
+                <div className="flex justify-between items-center text-[9px] font-bold text-neutral-500 uppercase">
                     <span>Shipping Logistics</span>
                     <span className="text-neutral-700">{shipping === 'radar' ? 'Job Radar Courier' : 'Regular truck'}</span>
                 </div>

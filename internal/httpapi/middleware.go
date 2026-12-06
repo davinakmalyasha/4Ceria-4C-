@@ -199,6 +199,10 @@ func withSecurityHeaders(next http.Handler) http.Handler {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Referrer-Policy", "no-referrer")
+		// The API never serves a document to render in its own origin: JSON
+		// stays data, and an uploaded file opened directly is sandboxed with
+		// no script or origin privileges.
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; sandbox")
 
 		if forwardedProto(r) == "https" {
 			w.Header().Set("Strict-Transport-Security", "max-age=31536000; includeSubDomains")

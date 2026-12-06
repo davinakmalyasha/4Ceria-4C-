@@ -24,7 +24,7 @@ export default async function ResetPasswordPage({
         return (
             <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-6 py-16">
                 <div className="max-w-md text-center">
-                    <KeyRound className="mx-auto h-10 w-10 text-[#FD1D1D]" />
+                    <KeyRound className="mx-auto h-10 w-10 text-[#FF2D20]" />
                     <h1 className="mt-5 text-2xl font-black tracking-tight">This reset link is incomplete.</h1>
                     <p className="mt-3 text-sm leading-relaxed text-neutral-500">
                         Use the full link from the email, or request a new password reset.
@@ -46,7 +46,6 @@ export default async function ResetPasswordPage({
                 <Link href="/" className="inline-flex items-center gap-2 text-lg font-black tracking-tighter">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/assets/Logo4C.png" alt="" className="h-8 w-8" width={32} height={32} />
-                    4Ceria<span className="text-[#FD1D1D]">.</span>
                 </Link>
                 <h1 className="mt-6 text-2xl font-black tracking-tight">Choose a new password</h1>
                 <p className="mt-2 text-sm text-neutral-500">
@@ -57,7 +56,7 @@ export default async function ResetPasswordPage({
                 </div>
                 <Link
                     href="/login"
-                    className="mt-6 block text-center text-xs font-semibold text-neutral-500 transition hover:text-[#FD1D1D]"
+                    className="mt-6 block text-center text-xs font-semibold text-neutral-500 transition hover:text-[#FF2D20]"
                 >
                     Back to sign in
                 </Link>

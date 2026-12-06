@@ -40,10 +40,11 @@ export function RegisterForm() {
             </div>
 
             <div>
-                <label htmlFor="register-role" className="block text-sm font-medium text-gray-700">Account Type</label>
-                <select id="register-role" name="role_type" defaultValue="user" className="mt-1 block w-full px-3 py-2.5 border border-gray-300 rounded-lg shadow-sm focus:ring-[#FF2D20]/50 focus:border-[#FF2D20] sm:text-sm bg-white/50">
-                    <option value="user">User (Looking for Services)</option>
-                </select>
+                <span className="block text-sm font-medium text-gray-700">Account Type</span>
+                <input type="hidden" name="role_type" value="user" />
+                <p className="mt-1 block w-full rounded-lg border border-gray-200 bg-neutral-50 px-3 py-2.5 text-sm text-gray-600" aria-label="Account type: User, looking for services">
+                    User (Looking for Services)
+                </p>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -68,7 +69,7 @@ export function RegisterForm() {
             </div>
 
             <div>
-                <button type="submit" disabled={pending} className="w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-md text-sm font-semibold text-white bg-[#FF2D20] hover:bg-red-700 active:scale-[0.98] transition-all disabled:opacity-50">
+                <button type="submit" disabled={pending} className="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-neutral-900 hover:bg-neutral-800 active:scale-[0.98] transition-all disabled:opacity-50">
                     {pending ? 'Creating account...' : 'Register'}
                 </button>
             </div>

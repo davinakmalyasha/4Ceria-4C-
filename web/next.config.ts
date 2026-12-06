@@ -26,11 +26,13 @@ const config: NextConfig = {
     },
 
     async headers() {
+        const isDev = process.env.NODE_ENV !== 'production';
         const security = [
             { key: 'X-Content-Type-Options', value: 'nosniff' },
             { key: 'X-Frame-Options', value: 'DENY' },
             { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
             { key: 'X-DNS-Prefetch-Control', value: 'off' },
+            { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
             {
                 key: 'Permissions-Policy',
                 value: 'camera=(), microphone=(), geolocation=(self), payment=(), usb=()',
@@ -39,11 +41,13 @@ const config: NextConfig = {
                 key: 'Content-Security-Policy',
                 value: [
                     "default-src 'self'",
-                    "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+                    // 'unsafe-eval' is only needed by the dev server (HMR); a
+                    // production build never evaluates strings.
+                    `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
                     "style-src 'self' 'unsafe-inline'",
                     "font-src 'self'",
                     "img-src 'self' data: blob: https://images.unsplash.com https://*.unsplash.com",
-                    "connect-src 'self' ws: wss:",
+                    isDev ? "connect-src 'self' ws: wss:" : "connect-src 'self'",
                     "object-src 'none'",
                     "base-uri 'self'",
                     "form-action 'self'",
@@ -65,6 +69,15 @@ const config: NextConfig = {
                 source: '/manifest.webmanifest',
                 headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
             },
+            {
+                // Brand assets change rarely but do change (the logo did); a
+                // day of shared caching with stale-while-revalidate beats the
+                // default revalidate-on-every-request without pinning forever.
+                source: '/assets/:path*',
+                headers: [
+                    { key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' },
+                ],
+            },
         ];
     },
 
@@ -84,6 +97,12 @@ const config: NextConfig = {
     // The API host is runtime (`API_ORIGIN`), so local entries pin the local
     // gateway — a deploy adds its own API host here.
     images: {
+        // AVIF/WebP first; remote seed photos (Unsplash) are revalidated at
+        // least daily instead of on Next's short default TTL.
+        formats: ['image/avif', 'image/webp'],
+        minimumCacheTTL: 86400,
+        deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+        imageSizes: [32, 48, 64, 96, 128, 256, 384],
         remotePatterns: [
             { protocol: 'https', hostname: 'images.unsplash.com' },
             { protocol: 'http', hostname: '127.0.0.1', port: '8099', pathname: '/storage/**' },

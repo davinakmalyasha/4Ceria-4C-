@@ -110,14 +110,14 @@ export default async function LandingPage() {
     }
 
     return (
-        <div className="min-h-screen bg-neutral-50 font-sans text-neutral-900 selection:bg-red-100 selection:text-red-900">
+        <main id="main-content" className="min-h-screen bg-neutral-50 font-sans text-neutral-900 selection:bg-red-100 selection:text-red-900">
             <Navbar authed={false} />
 
             <section className="relative mt-[calc(3.5rem+env(safe-area-inset-top))] overflow-hidden bg-white">
-                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#fd1d1d0a_1px,transparent_1px)] bg-size-[18px_18px]" />
+                <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#ff2d200a_1px,transparent_1px)] bg-size-[18px_18px]" />
                 <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-6 py-20 lg:grid-cols-12 lg:py-28">
                     <div className="lg:col-span-6">
-                        <span className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FD1D1D]">
+                        <span className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-red-50 px-4 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#FF2D20]">
                             <span className="relative flex h-2 w-2">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-400 opacity-75" />
                                 <span className="relative inline-flex h-2 w-2 rounded-full bg-red-500" />
@@ -127,7 +127,7 @@ export default async function LandingPage() {
 
                         <h1 className="mt-7 text-4xl font-black leading-[1.08] tracking-tight text-neutral-900 sm:text-5xl lg:text-6xl">
                             Konstruksi yang terkoordinasi,
-                            <span className="text-[#FD1D1D]"> dari brief sampai serah terima.</span>
+                            <span className="text-[#FF2D20]"> dari brief sampai serah terima.</span>
                         </h1>
 
                         <p className="mt-6 max-w-xl text-base leading-relaxed text-neutral-500 sm:text-lg">
@@ -146,7 +146,7 @@ export default async function LandingPage() {
                             </Link>
                             <Link
                                 href="/pro/register"
-                                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-neutral-200 bg-white px-7 py-4 text-sm font-bold text-neutral-900 transition hover:border-[#FD1D1D] hover:text-[#FD1D1D]"
+                                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-neutral-200 bg-white px-7 py-4 text-sm font-bold text-neutral-900 transition hover:border-[#FF2D20] hover:text-[#FF2D20]"
                             >
                                 Gabung sebagai profesional
                             </Link>
@@ -184,7 +184,7 @@ export default async function LandingPage() {
                             <div className="absolute inset-x-5 bottom-5 rounded-2xl border border-white/15 bg-white/95 p-4 shadow-xl backdrop-blur">
                                 <div className="flex items-center justify-between gap-4">
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                                        <p className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                             Modern Minimalist Villa · Ubud
                                         </p>
                                         <p className="mt-1 text-sm font-black text-neutral-900">
@@ -196,9 +196,9 @@ export default async function LandingPage() {
                                     </span>
                                 </div>
                                 <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-neutral-100">
-                                    <div className="h-full w-3/5 rounded-full bg-[#FD1D1D]" />
+                                    <div className="h-full w-3/5 rounded-full bg-[#FF2D20]" />
                                 </div>
-                                <div className="mt-2 flex justify-between text-[10px] font-semibold text-neutral-400">
+                                <div className="mt-2 flex justify-between text-[10px] font-semibold text-neutral-500">
                                     <span>Rp 420.000.000 terverifikasi</span>
                                     <span>60% selesai</span>
                                 </div>
@@ -207,10 +207,10 @@ export default async function LandingPage() {
 
                         <div className="absolute -left-4 top-8 hidden rounded-2xl border border-neutral-100 bg-white px-4 py-3 shadow-xl sm:block">
                             <p className="flex items-center gap-2 text-[11px] font-black text-neutral-900">
-                                <Wallet className="h-4 w-4 text-[#FD1D1D]" />
+                                <Wallet className="h-4 w-4 text-[#FF2D20]" />
                                 Escrow aktif
                             </p>
-                            <p className="mt-1 text-[10px] font-semibold text-neutral-400">
+                            <p className="mt-1 text-[10px] font-semibold text-neutral-500">
                                 Pembayaran menunggu persetujuan
                             </p>
                         </div>
@@ -220,7 +220,7 @@ export default async function LandingPage() {
                                 <Layers className="h-4 w-4 text-emerald-500" />
                                 Ledger konsisten
                             </p>
-                            <p className="mt-1 text-[10px] font-semibold text-neutral-400">
+                            <p className="mt-1 text-[10px] font-semibold text-neutral-500">
                                 Tanpa pembulatan float
                             </p>
                         </div>
@@ -230,7 +230,7 @@ export default async function LandingPage() {
 
             <section className="border-y border-neutral-100 bg-white py-6">
                 <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-4 px-6">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-500">
                         Dirancang untuk
                     </p>
                     {PROFESSIONAL_ROLES.map((role) => (
@@ -238,7 +238,7 @@ export default async function LandingPage() {
                             key={role.label}
                             className="inline-flex items-center gap-1.5 text-xs font-bold text-neutral-600"
                         >
-                            <role.icon className="h-3.5 w-3.5 text-[#FD1D1D]" />
+                            <role.icon className="h-3.5 w-3.5 text-[#FF2D20]" />
                             {role.label}
                         </span>
                     ))}
@@ -248,7 +248,7 @@ export default async function LandingPage() {
             <section className="mx-auto max-w-7xl px-6 py-24">
                 <div className="grid items-center gap-16 lg:grid-cols-12">
                     <div className="lg:col-span-5">
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                             Satu ekosistem
                         </span>
                         <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-neutral-900 sm:text-4xl">
@@ -287,7 +287,7 @@ export default async function LandingPage() {
                                 key={item.title}
                                 className="group rounded-3xl border border-neutral-100 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-red-200 hover:shadow-xl hover:shadow-red-500/5"
                             >
-                                <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-red-100/50 bg-red-50 text-[#FD1D1D] transition group-hover:scale-105">
+                                <div className="mb-5 grid h-12 w-12 place-items-center rounded-2xl border border-red-100/50 bg-red-50 text-[#FF2D20] transition group-hover:scale-105">
                                     <item.icon className="h-6 w-6" />
                                 </div>
                                 <h3 className="text-lg font-bold text-neutral-900">{item.title}</h3>
@@ -305,14 +305,14 @@ export default async function LandingPage() {
                             <Image
                                 src="/assets/project-1.webp"
                                 alt="Tim proyek di lokasi konstruksi"
-                                width={1400}
-                                height={900}
+                                width={1200}
+                                height={675}
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="aspect-4/3 w-full object-cover"
                             />
                         </div>
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                                 Collaborative workspace
                             </span>
                             <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-neutral-900 sm:text-4xl">
@@ -338,7 +338,7 @@ export default async function LandingPage() {
 
                     <div id="showcase-marketplace" className="scroll-mt-24 grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
                         <div className="order-2 lg:order-1">
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                                 Building materials
                             </span>
                             <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-neutral-900 sm:text-4xl">
@@ -364,8 +364,8 @@ export default async function LandingPage() {
                             <Image
                                 src="/assets/materials-1.webp"
                                 alt="Material konstruksi di lokasi"
-                                width={1400}
-                                height={900}
+                                width={1200}
+                                height={1799}
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="aspect-4/3 w-full object-cover"
                             />
@@ -377,14 +377,14 @@ export default async function LandingPage() {
                             <Image
                                 src="/assets/home-2.webp"
                                 alt="Interior rumah modern"
-                                width={1400}
-                                height={900}
+                                width={1200}
+                                height={816}
                                 sizes="(max-width: 1024px) 100vw, 50vw"
                                 className="aspect-4/3 w-full object-cover"
                             />
                         </div>
                         <div>
-                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                                 Property marketplace
                             </span>
                             <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-neutral-900 sm:text-4xl">
@@ -416,7 +416,7 @@ export default async function LandingPage() {
                 <div className="mx-auto max-w-7xl px-6">
                     <div className="grid items-start gap-16 lg:grid-cols-12">
                         <div className="space-y-6 text-center lg:col-span-5 lg:text-left">
-                            <span className="inline-block rounded-full bg-red-50 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                            <span className="inline-block rounded-full bg-red-50 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                                 Dibangun untuk dipercaya
                             </span>
                             <h2 className="text-3xl font-black leading-[1.1] tracking-tight text-neutral-900 sm:text-4xl">
@@ -426,7 +426,7 @@ export default async function LandingPage() {
                                 Uang bergerak sebagai satuan minor integer, aturan escrow tinggal di domain
                                 dan database, dan setiap aksi penting meninggalkan jejak.
                             </p>
-                            <div className="mx-auto h-1 w-20 rounded-full bg-[#FD1D1D] lg:mx-0" />
+                            <div className="mx-auto h-1 w-20 rounded-full bg-[#FF2D20] lg:mx-0" />
                         </div>
 
                         <div className="grid grid-cols-1 gap-x-12 gap-y-12 sm:grid-cols-2 lg:col-span-7">
@@ -438,7 +438,7 @@ export default async function LandingPage() {
                                     <h3 className="mt-3 text-sm font-black uppercase tracking-wider text-neutral-800">
                                         {fact.label}
                                     </h3>
-                                    <p className="mt-1 text-xs font-semibold leading-relaxed text-neutral-400">
+                                    <p className="mt-1 text-xs font-semibold leading-relaxed text-neutral-500">
                                         {fact.desc}
                                     </p>
                                 </div>
@@ -450,7 +450,7 @@ export default async function LandingPage() {
 
             <section className="mx-auto max-w-7xl px-6 py-24">
                 <div className="mx-auto mb-16 max-w-2xl text-center">
-                    <span className="mb-3 block text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                    <span className="mb-3 block text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                         Alur kerja
                     </span>
                     <h2 className="text-3xl font-black tracking-tight text-neutral-900 sm:text-4xl">
@@ -466,8 +466,8 @@ export default async function LandingPage() {
                         >
                             <div>
                                 <div className="mb-4 flex items-baseline gap-2">
-                                    <span className="text-3xl font-black text-[#FD1D1D]">{item.step}</span>
-                                    <span className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                                    <span className="text-3xl font-black text-[#FF2D20]">{item.step}</span>
+                                    <span className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                         Tahap
                                     </span>
                                 </div>
@@ -482,7 +482,7 @@ export default async function LandingPage() {
             <section className="border-y border-neutral-100 bg-white py-24">
                 <div className="mx-auto max-w-4xl px-6">
                     <div className="mb-14 text-center">
-                        <span className="mb-3 block text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                        <span className="mb-3 block text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                             FAQ
                         </span>
                         <h2 className="text-3xl font-black tracking-tight text-neutral-900 sm:text-4xl">
@@ -497,15 +497,15 @@ export default async function LandingPage() {
                 <Image
                     src="/assets/team-1.webp"
                     alt=""
-                    width={1400}
-                    height={900}
-                    sizes="100vw"
+                    width={1200}
+                    height={1799}
+                    sizes="(max-width: 1280px) 100vw, 1280px"
                     className="absolute inset-0 h-full w-full object-cover opacity-25"
                 />
                 <div className="absolute inset-0 bg-linear-to-r from-neutral-950 via-neutral-950/85 to-neutral-950/40" />
                 <div className="relative mx-auto max-w-7xl px-6">
                     <div className="max-w-xl">
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                        <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                             Mulai dari sini
                         </span>
                         <h2 className="mt-4 text-3xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
@@ -518,7 +518,7 @@ export default async function LandingPage() {
                         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                             <Link
                                 href="/register"
-                                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FD1D1D] px-7 py-4 text-sm font-bold text-white transition hover:bg-red-600"
+                                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#FF2D20] px-7 py-4 text-sm font-bold text-white transition hover:bg-red-600"
                             >
                                 Buat akun owner
                                 <ArrowRight className="h-4 w-4" />
@@ -530,7 +530,7 @@ export default async function LandingPage() {
                                 Daftar sebagai profesional
                             </Link>
                         </div>
-                        <p className="mt-6 flex items-center gap-2 text-[11px] font-semibold text-neutral-400">
+                        <p className="mt-6 flex items-center gap-2 text-[11px] font-semibold text-neutral-500">
                             <Smartphone className="h-3.5 w-3.5" />
                             Bisa dipasang ke home screen — tanpa app store.
                         </p>
@@ -542,14 +542,11 @@ export default async function LandingPage() {
                 <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 pb-12 md:grid-cols-2 lg:grid-cols-12">
                     <div className="space-y-5 lg:col-span-5">
                         <h2 className="text-3xl font-black tracking-tighter text-white">
-                            4Ceria<span className="text-[#FD1D1D]">.</span>
+                            4Ceria<span className="text-[#FF2D20]">.</span>
                         </h2>
-                        <p className="max-w-sm text-sm leading-relaxed text-neutral-500">
+                        <p className="max-w-sm text-sm leading-relaxed text-neutral-400">
                             Construction coordination and real-estate marketplace. Satu workspace untuk
                             owner, profesional, supplier, dan kurir.
-                        </p>
-                        <p className="text-xs font-semibold text-neutral-600">
-                            Portfolio reference implementation. Semua data adalah data demo.
                         </p>
                     </div>
 
@@ -611,7 +608,7 @@ export default async function LandingPage() {
 
                     <div className="space-y-3 lg:col-span-3">
                         <h3 className="text-[10px] font-black uppercase tracking-widest text-white">Platform</h3>
-                        <p className="text-sm leading-relaxed text-neutral-500">
+                        <p className="text-sm leading-relaxed text-neutral-400">
                             Go · PostgreSQL · Next.js. Escrow dengan satuan minor integer, ledger
                             PostgreSQL, dan PWA tanpa app store.
                         </p>
@@ -628,10 +625,10 @@ export default async function LandingPage() {
                 </div>
 
                 <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-600 sm:flex-row">
-                    <p>© {new Date().getFullYear()} 4Ceria. Demo project.</p>
+                    <p>© {new Date().getFullYear()} 4Ceria. Creative Construction.</p>
                     <p>Creative, Comprehensive, Collaborative &amp; Cool.</p>
                 </div>
             </footer>
-        </div>
+        </main>
     );
 }

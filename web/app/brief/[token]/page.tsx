@@ -47,45 +47,57 @@ export default async function PublicBriefPage({ params }: { params: Promise<{ to
                     <Link href="/" className="inline-flex items-center gap-2 text-xl font-black tracking-tighter">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/assets/Logo4C.png" alt="" className="h-9 w-9" width={36} height={36} />
-                        4Ceria<span className="text-[#FD1D1D]">.</span>
                     </Link>
-                    <span className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <span className="rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Shared brief · read only
                     </span>
                 </header>
 
                 <section className="mt-8 rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-10">
-                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                    <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                         Project brief
                     </p>
                     <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-4xl">{brief.title}</h1>
                     {(brief.location || brief.city) && (
                         <p className="mt-3 flex items-center gap-2 text-sm text-neutral-500">
-                            <MapPin className="h-4 w-4 text-neutral-400" />
+                            <MapPin className="h-4 w-4 text-neutral-500" />
                             {[brief.location, brief.city].filter(Boolean).join(', ')}
                         </p>
                     )}
 
                     {details && (
                         <div className="mt-8">
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                 Construction details
                             </h2>
-                            <pre className="mt-3 overflow-x-auto rounded-2xl bg-neutral-50 p-4 text-xs leading-relaxed text-neutral-600">
-                                {JSON.stringify(details, null, 2)}
-                            </pre>
+                            <dl className="mt-3 divide-y divide-neutral-100 rounded-2xl border border-neutral-200 bg-white px-4">
+                                {Object.entries(details as Record<string, unknown>).map(([key, value]) => (
+                                    <div key={key} className="flex flex-col gap-0.5 py-3 sm:flex-row sm:items-baseline sm:gap-6">
+                                        <dt className="shrink-0 text-[10px] font-black uppercase tracking-widest text-neutral-500 sm:w-40">
+                                            {key.replaceAll('_', ' ')}
+                                        </dt>
+                                        <dd className="min-w-0 break-words text-sm leading-relaxed text-neutral-700">
+                                            {value === null || value === undefined || value === ''
+                                                ? '—'
+                                                : typeof value === 'object'
+                                                  ? JSON.stringify(value)
+                                                  : String(value)}
+                                        </dd>
+                                    </div>
+                                ))}
+                            </dl>
                         </div>
                     )}
 
                     {brief.milestones && brief.milestones.length > 0 && (
                         <div className="mt-8">
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                 Milestones · {brief.milestones.length}
                             </h2>
                             <ol className="mt-3 space-y-3">
                                 {brief.milestones.map((milestone, index) => (
                                     <li key={milestone.id} className="rounded-2xl border border-neutral-100 p-4">
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                             Stage {index + 1} · {milestone.type ?? 'Milestone'}
                                         </p>
                                         <p className="mt-1 text-sm font-bold">{milestone.title ?? 'Untitled milestone'}</p>
@@ -102,14 +114,14 @@ export default async function PublicBriefPage({ params }: { params: Promise<{ to
 
                     {brief.requirements && brief.requirements.length > 0 && (
                         <div className="mt-8">
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                 Material requirements · {brief.requirements.length}
                             </h2>
                             <ul className="mt-3 divide-y divide-neutral-100 rounded-2xl border border-neutral-100">
                                 {brief.requirements.map((requirement) => (
                                     <li key={requirement.id} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
                                         <span className="font-semibold text-neutral-700">{requirement.name ?? 'Material'}</span>
-                                        <span className="text-xs text-neutral-400">
+                                        <span className="text-xs text-neutral-500">
                                             {requirement.qty ?? '—'} {requirement.unit ?? ''}
                                         </span>
                                     </li>
@@ -135,7 +147,7 @@ export default async function PublicBriefPage({ params }: { params: Promise<{ to
                     </Link>
                 </section>
 
-                <footer className="mt-10 border-t border-neutral-200 pt-6 text-center text-[11px] text-neutral-400">
+                <footer className="mt-10 border-t border-neutral-200 pt-6 text-center text-[11px] text-neutral-500">
                     Shared from 4Ceria. The owner can revoke this link at any time.
                 </footer>
             </div>

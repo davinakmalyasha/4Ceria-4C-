@@ -18,12 +18,12 @@ export default async function LoginPage({
     }
 
     const { next, reset } = await searchParams;
-    const safeNext = next?.startsWith('/') && !next.startsWith('//') ? next : undefined;
+    const safeNext = next?.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : undefined;
 
     return (
         <div className="relative flex min-h-screen overflow-hidden bg-white font-sans">
             <div className="relative hidden w-1/2 flex-col justify-between border-r border-neutral-200 bg-neutral-50 p-12 lg:flex">
-                <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#FD1D1D] to-red-400" />
+                <div className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-[#FF2D20] to-red-400" />
                 <div className="pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 rounded-full bg-red-500/5 blur-3xl" />
 
                 <Link
@@ -32,14 +32,13 @@ export default async function LoginPage({
                 >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src="/assets/Logo4C.png" alt="" className="h-9 w-9" width={36} height={36} />
-                    4Ceria<span className="text-[#FD1D1D]">.</span>
                 </Link>
 
                 <div className="relative z-10 my-16 max-w-md">
                     <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-neutral-900">
                         Run the build,
                         <br />
-                        <span className="text-[#FD1D1D]">not the group chat.</span>
+                        <span className="text-[#FF2D20]">not the group chat.</span>
                     </h1>
                     <p className="mt-4 text-base leading-relaxed text-neutral-500">
                         Bids, contracts, milestones, materials and payments in one workspace — with a
@@ -54,7 +53,7 @@ export default async function LoginPage({
                         ].map((item) => (
                             <li key={item.title} className="flex items-center gap-4">
                                 <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-neutral-100 bg-white shadow-sm">
-                                    <item.icon className="h-5 w-5 text-[#FD1D1D]" />
+                                    <item.icon className="h-5 w-5 text-[#FF2D20]" />
                                 </span>
                                 <span>
                                     <span className="block text-sm font-bold text-neutral-900">{item.title}</span>
@@ -65,7 +64,7 @@ export default async function LoginPage({
                     </ul>
                 </div>
 
-                <p className="relative z-10 text-xs text-neutral-400">
+                <p className="relative z-10 text-xs text-neutral-500">
                     © {new Date().getFullYear()} 4Ceria · Creative Construction
                 </p>
             </div>
@@ -75,11 +74,10 @@ export default async function LoginPage({
                     <Link href="/" className="inline-flex items-center gap-2 text-xl font-black tracking-tighter">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/assets/Logo4C.png" alt="" className="h-8 w-8" width={32} height={32} />
-                        4Ceria<span className="text-[#FD1D1D]">.</span>
-                    </Link>
+                        </Link>
                     <Link
                         href="/"
-                        className="text-xs font-semibold text-neutral-500 transition hover:text-[#FD1D1D]"
+                        className="text-xs font-semibold text-neutral-500 transition hover:text-[#FF2D20]"
                     >
                         Back to home
                     </Link>
@@ -87,7 +85,7 @@ export default async function LoginPage({
 
                 <div className="mx-auto w-full max-w-md">
                     <div>
-                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FD1D1D]">
+                        <p className="text-[10px] font-black uppercase tracking-[0.2em] text-[#FF2D20]">
                             Welcome back
                         </p>
                         <h2 className="mt-2 text-3xl font-bold tracking-tight text-neutral-900">
@@ -97,14 +95,14 @@ export default async function LoginPage({
                             New here?{' '}
                             <Link
                                 href="/register"
-                                className="font-semibold text-[#FD1D1D] transition hover:text-red-700"
+                                className="font-semibold text-[#FF2D20] transition hover:text-red-700"
                             >
                                 Create an owner account
                             </Link>{' '}
                             or{' '}
                             <Link
                                 href="/pro/register"
-                                className="font-semibold text-[#FD1D1D] transition hover:text-red-700"
+                                className="font-semibold text-[#FF2D20] transition hover:text-red-700"
                             >
                                 join as a professional
                             </Link>
@@ -137,7 +135,7 @@ export default async function LoginPage({
                         </div>
                         <Link
                             href="/register"
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-xs font-bold text-[#FD1D1D] transition hover:shadow-md active:scale-95"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-4 py-2 text-xs font-bold text-[#FF2D20] transition hover:shadow-md active:scale-95"
                         >
                             Get started <ChevronRight className="h-3 w-3" />
                         </Link>

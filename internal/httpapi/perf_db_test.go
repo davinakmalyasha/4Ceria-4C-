@@ -603,7 +603,7 @@ func TestMaterialOrdersIndexQueryBudget(t *testing.T) {
 		t.Errorf("batched order differs\n got: %s\nwant: %s", got, want)
 	}
 
-	request := httptest.NewRequest(http.MethodGet, "/api/material-orders", nil)
+	request := httptest.NewRequest(http.MethodGet, "/api/material-orders?per_page=100", nil)
 	request = request.WithContext(withCaller(request.Context(), roadmapCaller{id: userID}))
 	recorder := httptest.NewRecorder()
 	counter.Reset()
@@ -612,8 +612,10 @@ func TestMaterialOrdersIndexQueryBudget(t *testing.T) {
 		t.Fatalf("status = %d, body = %s", recorder.Code, recorder.Body.String())
 	}
 	t.Logf("material orders used %d queries for 25+ rows", counter.Count())
-	if got := counter.Count(); got > 12 {
-		t.Errorf("material orders used %d queries, budget 12", got)
+	// Budget: viewer + supplier probe + total count + page rows + the
+	// batched relation bundle (~8) = 12, plus pagination's count query.
+	if got := counter.Count(); got > 13 {
+		t.Errorf("material orders used %d queries, budget 13", got)
 	}
 
 	var body struct {

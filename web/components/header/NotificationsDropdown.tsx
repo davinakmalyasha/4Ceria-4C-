@@ -230,10 +230,17 @@ export function NotificationsDropdown({
                 setOpen(false);
             }
         };
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setOpen(false);
+        };
 
         document.addEventListener('mousedown', handler);
+        document.addEventListener('keydown', onKey);
 
-        return () => document.removeEventListener('mousedown', handler);
+        return () => {
+            document.removeEventListener('mousedown', handler);
+            document.removeEventListener('keydown', onKey);
+        };
     }, []);
 
     async function handleNotification(notification: NotificationRow) {
@@ -425,6 +432,8 @@ export function NotificationsDropdown({
                 type="button"
                 onClick={() => setOpen((value) => !value)}
                 aria-label="Notifications"
+                aria-expanded={open}
+                aria-haspopup="true"
                 className="relative p-2 rounded-xl text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
             >
                 <Bell size={20} />
@@ -436,7 +445,7 @@ export function NotificationsDropdown({
             </button>
 
             {open && (
-                <div className="absolute right-0 top-full mt-2 w-[320px] sm:w-[380px] bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-neutral-100 z-[110] overflow-hidden">
+                <div className="fixed right-4 top-[4.25rem] w-[min(380px,calc(100vw-2rem))] sm:absolute sm:right-0 sm:top-full sm:mt-2 bg-white rounded-2xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-neutral-100 z-[110] overflow-hidden">
                     <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-100">
                         <h4 className="font-black text-neutral-900">Notifications</h4>
                         <div className="flex items-center gap-2">
@@ -454,7 +463,7 @@ export function NotificationsDropdown({
                                 type="button"
                                 onClick={() => setOpen(false)}
                                 aria-label="Close notifications"
-                                className="p-1 text-neutral-400 hover:text-neutral-600 rounded-lg hover:bg-neutral-100"
+                                className="inline-flex min-h-11 min-w-11 items-center justify-center p-1 text-neutral-500 hover:text-neutral-600 rounded-lg hover:bg-neutral-100"
                             >
                                 <X size={16} />
                             </button>
@@ -465,7 +474,7 @@ export function NotificationsDropdown({
 
                     <div className="max-h-[400px] overflow-y-auto">
                         {notifications.length === 0 ? (
-                            <div className="px-5 py-12 text-center text-neutral-400">
+                            <div className="px-5 py-12 text-center text-neutral-500">
                                 <Bell size={32} className="mx-auto mb-3 opacity-30" aria-hidden="true" />
                                 <p className="text-sm font-black text-neutral-700">No notifications yet</p>
                                 <p className="mx-auto mt-1 max-w-[220px] text-[11px] leading-relaxed">
@@ -506,7 +515,7 @@ export function NotificationsDropdown({
                                         <span className="block text-xs text-neutral-500 mt-0.5 line-clamp-2">
                                             {notification.body}
                                         </span>
-                                        <span className="block text-[10px] text-neutral-400 font-semibold mt-1">
+                                        <span className="block text-[10px] text-neutral-500 font-semibold mt-1">
                                             {timeAgo(notification.created_at)}
                                         </span>
                                     </span>
@@ -522,14 +531,14 @@ export function NotificationsDropdown({
                                 {push.error ? (
                                     <p className="text-[11px] text-red-500 mt-0.5">{push.error}</p>
                                 ) : (
-                                    <p className="text-[11px] text-neutral-400 mt-0.5">
+                                    <p className="text-[11px] text-neutral-500 mt-0.5">
                                         {push.enabled ? 'Active on this device' : 'Delivered even when the tab is closed'}
                                     </p>
                                 )}
                                 <button
                                     type="button"
                                     onClick={() => setShowPreferences((value) => !value)}
-                                    className="mt-1 text-[10px] font-black uppercase tracking-widest text-neutral-400 hover:text-neutral-700 transition-colors"
+                                    className="mt-1 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-neutral-700 transition-colors"
                                 >
                                     {showPreferences ? 'Close settings' : 'Choose notification types'}
                                 </button>
@@ -551,7 +560,7 @@ export function NotificationsDropdown({
 
                     {showPreferences && (
                         <div className="px-5 py-3 border-t border-neutral-100 max-h-[220px] overflow-y-auto space-y-1">
-                            <p className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-2">
+                            <p className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-2">
                                 Send push for
                             </p>
 
@@ -573,7 +582,7 @@ export function NotificationsDropdown({
                                 );
                             })}
 
-                            <p className="text-[10px] text-neutral-400 leading-relaxed pt-2 border-t border-neutral-100 mt-2">
+                            <p className="text-[10px] text-neutral-500 leading-relaxed pt-2 border-t border-neutral-100 mt-2">
                                 Payment, dispute and contract notifications cannot be muted, so you always know
                                 when money is held or frozen.
                             </p>

@@ -118,7 +118,7 @@ export function DocumentUpload({ projectId }: { projectId: number }) {
                     )}
 
                     <label className="block">
-                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             File
                         </span>
                         <input
@@ -132,14 +132,14 @@ export function DocumentUpload({ projectId }: { projectId: number }) {
 
                     <div className="grid gap-3 sm:grid-cols-2">
                         <label className="block sm:col-span-2">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Title (optional)
                             </span>
                             <input name="title" maxLength={255} className={`mt-1.5 ${inputClass}`} />
                         </label>
 
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Category
                             </span>
                             <select name="category" defaultValue="general" className={`mt-1.5 ${inputClass}`}>
@@ -152,7 +152,7 @@ export function DocumentUpload({ projectId }: { projectId: number }) {
                         </label>
 
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Target role
                             </span>
                             <select name="target_role" defaultValue="general" className={`mt-1.5 ${inputClass}`}>
@@ -165,14 +165,14 @@ export function DocumentUpload({ projectId }: { projectId: number }) {
                         </label>
 
                         <label className="block">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Version label (optional)
                             </span>
                             <input name="version_label" maxLength={50} className={`mt-1.5 ${inputClass}`} />
                         </label>
 
                         <label className="block sm:col-span-2">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 Description (optional)
                             </span>
                             <textarea name="description" rows={2} className={`mt-1.5 ${inputClass}`} />

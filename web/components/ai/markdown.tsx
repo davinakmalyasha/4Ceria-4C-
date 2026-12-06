@@ -37,7 +37,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
             const href = link[2];
             // Only in-product paths or explicit https links; `//evil.example`
             // is protocol-relative and must not be treated as internal.
-            const internal = href.startsWith('/') && !href.startsWith('//');
+            const internal = href.startsWith('/') && !href.startsWith('//') && !href.startsWith('/\\');
             const external = href.startsWith('https://');
             if (internal || external) {
                 return (
@@ -79,7 +79,7 @@ export function Markdown({ text }: { text: string }) {
                 <ul key={`b${blocks.length}`} className="my-2 space-y-1 text-sm leading-relaxed">
                     {items.map((item, i) => (
                         <li key={i} className="flex gap-2">
-                            <span className="text-neutral-400 select-none">•</span>
+                            <span className="text-neutral-500 select-none">•</span>
                             <span>{renderInline(item, `li${blocks.length}-${i}`)}</span>
                         </li>
                     ))}

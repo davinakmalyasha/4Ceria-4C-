@@ -15,10 +15,14 @@ export function CoverImage({
     src,
     alt,
     className,
+    sizes = '(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw',
 }: {
     src: string;
     alt: string;
     className?: string;
+    /** Responsive hint for the optimizer; avatars pass "40px" so a 40px slot
+     *  does not download a 384px variant. */
+    sizes?: string;
 }) {
     return (
         <span className={`relative block w-full overflow-hidden ${className ?? 'h-40'}`}>
@@ -26,7 +30,7 @@ export function CoverImage({
                 src={src}
                 alt={alt}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                sizes={sizes}
                 unoptimized={src.startsWith('/storage/')}
                 className="object-cover"
             />

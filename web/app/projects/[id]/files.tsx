@@ -81,7 +81,7 @@ export function FilesPanel({
                         Drawings, permits, contracts and proofs uploaded to this project.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {documents.length} {documents.length === 1 ? 'document' : 'documents'}
                 </span>
             </div>
@@ -101,7 +101,7 @@ export function FilesPanel({
                 <div className="space-y-8">
                     {[...groups.entries()].map(([category, rows]) => (
                         <div key={category}>
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                                 {titleCase(category)} · {rows.length}
                             </h2>
                             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -141,7 +141,7 @@ export function FilesPanel({
                                                 </p>
                                             )}
 
-                                            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                                 <span>
                                                     {document.uploader?.name ?? 'System'}
                                                     {document.version_label ? ` · ${document.version_label}` : ''}

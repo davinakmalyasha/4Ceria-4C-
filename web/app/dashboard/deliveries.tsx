@@ -64,20 +64,20 @@ function JobBody({ job }: { job: DeliveryJobRow }) {
         <>
             <div className="mt-3 grid gap-3 text-xs sm:grid-cols-2">
                 <div>
-                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Pickup</p>
+                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Pickup</p>
                     <p className="mt-0.5 text-neutral-700">{job.pickup_address ?? 'Store address'}</p>
-                    {job.pickup_detail && <p className="text-[10px] text-neutral-400">{job.pickup_detail}</p>}
+                    {job.pickup_detail && <p className="text-[10px] text-neutral-500">{job.pickup_detail}</p>}
                 </div>
                 <div>
-                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Dropoff</p>
+                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Dropoff</p>
                     <p className="mt-0.5 text-neutral-700">
                         {job.dropoff_address ?? job.delivery_address ?? 'Job site'}
                     </p>
-                    {job.dropoff_detail && <p className="text-[10px] text-neutral-400">{job.dropoff_detail}</p>}
+                    {job.dropoff_detail && <p className="text-[10px] text-neutral-500">{job.dropoff_detail}</p>}
                 </div>
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+            <div className="mt-3 flex flex-wrap items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 <span>Fee: <span className="text-neutral-900">{formatIDR(job.agreed_fee)}</span></span>
                 {job.estimated_weight && <span>Load: {job.estimated_weight}</span>}
                 {job.total_weight && <span>Weight: {job.total_weight} kg</span>}
@@ -107,7 +107,7 @@ function JobShell({ job, children }: { job: DeliveryJobRow; children?: ReactNode
         <article data-native-delivery-job={job.id} className="bg-white rounded-2xl border border-neutral-200 p-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                         JOB #{job.id}
                     </p>
                     <h2 className="mt-0.5 text-sm font-black text-neutral-900">
@@ -152,7 +152,7 @@ export function DeliveryJobsPanel({
                         Deliveries created from the quotes your store sent.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {jobs.length} {jobs.length === 1 ? 'job' : 'jobs'}
                 </span>
             </div>
@@ -197,7 +197,7 @@ export function JobRadarPanel({
                         Pending platform deliveries you can claim.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {jobs.length} available
                 </span>
             </div>
@@ -252,7 +252,7 @@ export function MyDeliveriesPanel({
                         Jobs assigned to you, from pickup to proof of delivery.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {jobs.length} {jobs.length === 1 ? 'delivery' : 'deliveries'}
                 </span>
             </div>
@@ -280,7 +280,7 @@ export function MyDeliveriesPanel({
                                         <input type="hidden" name="job_id" value={job.id} />
                                         <input type="hidden" name="status" value={nextStatus} />
                                         <label className="block">
-                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                 Photo evidence (1-3)
                                             </span>
                                             <UploadInput

@@ -3,7 +3,7 @@
   "name": "4Ceria — Construction Marketplace",
   "short_name": "4Ceria",
   "description": "Verified professionals, escrow-protected milestones, building materials and logistics in one construction workspace.",
-  "lang": "id",
+  "lang": "en",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
@@ -11,7 +11,7 @@
   "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#fafafa",
-  "theme_color": "#0f172a",
+  "theme_color": "#FF2D20",
   "categories": ["business", "productivity", "shopping"],
   "prefer_related_applications": false,
   "icons": [

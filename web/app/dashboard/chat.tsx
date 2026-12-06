@@ -54,7 +54,7 @@ function Avatar({ user, size = 'h-10 w-10' }: { user: ChatUser; size?: string })
             aria-hidden
         >
             {image ? (
-                <CoverImage src={image} alt="" className="h-full" />
+                <CoverImage src={image} alt="" sizes="40px" className="h-full" />
             ) : (
                 (user.name ?? '?').trim().charAt(0).toUpperCase()
             )}
@@ -92,12 +92,12 @@ function ConversationList({ conversations, activeId }: { conversations: Conversa
                                         {conversation.other_user.name ?? 'Conversation'}
                                     </p>
                                     <time
-                                        className={`text-[9px] font-bold uppercase tracking-wider shrink-0 ${active ? 'text-neutral-300' : 'text-neutral-400'}`}
+                                        className={`text-[9px] font-bold uppercase tracking-wider shrink-0 ${active ? 'text-neutral-300' : 'text-neutral-500'}`}
                                     >
                                         {stamp(conversation.last_message_at).slice(0, 10)}
                                     </time>
                                 </div>
-                                <p className={`mt-0.5 text-[10px] font-black uppercase tracking-wider ${active ? 'text-neutral-300' : 'text-neutral-400'}`}>
+                                <p className={`mt-0.5 text-[10px] font-black uppercase tracking-wider ${active ? 'text-neutral-300' : 'text-neutral-500'}`}>
                                     {titleCase(conversation.other_user.role_type)}
                                 </p>
                                 <p className={`mt-1 text-xs truncate ${active ? 'text-neutral-200' : 'text-neutral-500'}`}>
@@ -141,7 +141,7 @@ export function ChatPanel({
                         Direct conversations with project owners, professionals and suppliers.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {conversations.length} {conversations.length === 1 ? 'conversation' : 'conversations'}
                 </span>
             </div>
@@ -153,7 +153,7 @@ export function ChatPanel({
             <div className="grid gap-4 lg:grid-cols-[320px_1fr] items-start">
                 <aside className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
                     <div className="px-4 py-3 border-b border-neutral-100">
-                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Inbox</h2>
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Inbox</h2>
                     </div>
                     <ConversationList conversations={conversations} activeId={activeId} />
                 </aside>
@@ -174,13 +174,13 @@ export function ChatPanel({
                                     <h2 className="text-sm font-black text-neutral-900 truncate">
                                         {active.other_user.name}
                                     </h2>
-                                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                         {titleCase(active.other_user.role_type)}
                                     </p>
                                 </div>
                                 <Link
                                     href="/dashboard/chat"
-                                    className="ml-auto text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-900"
+                                    className="ml-auto text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900"
                                 >
                                     ← Inbox
                                 </Link>
@@ -219,15 +219,15 @@ export function ChatPanel({
                                                         </p>
                                                     )}
                                                     {image && (
-                                                        // eslint-disable-next-line @next/next/no-img-element
-                                                        <img
+                                                        <CoverImage
                                                             src={image}
-                                                            alt=""
-                                                            className="mt-2 max-h-48 rounded-xl object-cover"
+                                                            alt={mine ? 'Photo you sent' : `Photo from ${message.sender?.name ?? active.other_user.name}`}
+                                                            sizes="320px"
+                                                            className="mt-2 max-h-48 rounded-xl"
                                                         />
                                                     )}
                                                     <p
-                                                        className={`mt-1 text-[9px] font-bold uppercase tracking-wider ${mine ? 'text-neutral-400' : 'text-neutral-400'}`}
+                                                        className={`mt-1 text-[9px] font-bold uppercase tracking-wider ${mine ? 'text-neutral-300' : 'text-neutral-500'}`}
                                                     >
                                                         {stamp(message.created_at).slice(11)}
                                                     </p>

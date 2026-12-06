@@ -1,0 +1,9 @@
+# Frontend build context: sources only, never local state or secrets.
+node_modules
+.next
+coverage
+.env*
+!.env.example
+*.log
+tsconfig.tsbuildinfo
+__tests__

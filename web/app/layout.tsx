@@ -57,28 +57,34 @@ export const metadata: Metadata = {
         title: '4Ceria — Construction, coordinated',
         description:
             'Bidding, escrow, materials and logistics in one workspace for owners and verified professionals.',
-        images: [{ url: '/og.png', width: 1200, height: 630, alt: '4Ceria Portal' }],
+        images: [{ url: '/og.jpg', width: 1200, height: 630, type: 'image/jpeg', alt: '4Ceria Portal' }],
     },
     twitter: {
         card: 'summary_large_image',
         title: '4Ceria — Construction, coordinated',
         description:
             'Bidding, escrow, materials and logistics in one workspace for owners and verified professionals.',
-        images: ['/og.png'],
+        images: ['/og.jpg'],
     },
     formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
-    themeColor: '#0f172a',
+    themeColor: '#FF2D20',
     colorScheme: 'light',
     viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
-        <html lang="id" data-scroll-behavior="smooth" className={jakarta.variable}>
+        <html lang="en" data-scroll-behavior="smooth" className={jakarta.variable}>
             <body className="antialiased" style={{ fontFamily: 'var(--font-jakarta), system-ui, sans-serif' }}>
+                <a
+                    href="#main-content"
+                    className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[300] focus:rounded-xl focus:bg-neutral-900 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white"
+                >
+                    Skip to content
+                </a>
                 <PwaProvider>
                     <ToastProvider>
                         {children}

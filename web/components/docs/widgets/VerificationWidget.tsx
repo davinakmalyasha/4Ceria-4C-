@@ -32,7 +32,7 @@ export default function VerificationWidget() {
                 <span className="text-[10px] font-black text-neutral-900 uppercase tracking-widest">Interactive Simulation</span>
                 <button 
                     onClick={resetWidget} 
-                    className="p-1 hover:bg-neutral-150 rounded text-neutral-400 hover:text-neutral-700 transition-all flex items-center gap-1 text-[9px] font-black uppercase tracking-wider outline-none"
+                    className="p-1 hover:bg-neutral-150 rounded text-neutral-500 hover:text-neutral-700 transition-all flex items-center gap-1 text-[9px] font-black uppercase tracking-wider outline-none"
                     title="Reset Simulation"
                 >
                     <RefreshCw size={10} /> Reset
@@ -54,7 +54,7 @@ export default function VerificationWidget() {
                                     <Clock size={16} className="animate-pulse" />
                                     <h4 className="text-[10px] font-black uppercase tracking-widest">Verification Pending</h4>
                                 </div>
-                                <p className="text-[10px] text-neutral-400 leading-relaxed font-semibold">
+                                <p className="text-[10px] text-neutral-500 leading-relaxed font-semibold">
                                     Your uploaded credentials are currently in queue. Administrative manual audit takes about 24 hours.
                                 </p>
                                 <button 
@@ -81,7 +81,7 @@ export default function VerificationWidget() {
                                     <Clock size={16} className="animate-spin" />
                                     <h4 className="text-[10px] font-black uppercase tracking-widest">Admin Auditing Documents...</h4>
                                 </div>
-                                <p className="text-[10px] text-neutral-400 leading-relaxed font-semibold">
+                                <p className="text-[10px] text-neutral-500 leading-relaxed font-semibold">
                                     System is auditing NPWP/SIUP tax lists and scanning portfolios for security check.
                                 </p>
                             </motion.div>
@@ -118,7 +118,7 @@ export default function VerificationWidget() {
                 <form onSubmit={handleSimSubmit} className="space-y-4">
                     {/* Entity Type Selection */}
                     <div className="space-y-1.5">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Entity Type</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Entity Type</span>
                         <div className="grid grid-cols-2 bg-neutral-50 p-1 border border-neutral-100 rounded-xl gap-1">
                             <button
                                 type="button"
@@ -149,7 +149,7 @@ export default function VerificationWidget() {
                     <div className="space-y-2 pt-2 border-t border-neutral-100">
                         {entityType === 'individual' ? (
                             <div className="space-y-1">
-                                <label className="text-[9px] font-bold text-neutral-400 uppercase">National ID (KTP)</label>
+                                <label className="text-[9px] font-bold text-neutral-500 uppercase">National ID (KTP)</label>
                                 <input 
                                     type="text" 
                                     required
@@ -161,7 +161,7 @@ export default function VerificationWidget() {
                             </div>
                         ) : (
                             <div className="space-y-1">
-                                <label className="text-[9px] font-bold text-neutral-400 uppercase">Registered Company Name</label>
+                                <label className="text-[9px] font-bold text-neutral-500 uppercase">Registered Company Name</label>
                                 <input 
                                     type="text" 
                                     required
@@ -176,12 +176,12 @@ export default function VerificationWidget() {
 
                     {/* Files Mock Upload */}
                     <div className="space-y-2 pt-2 border-t border-neutral-100">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400 block mb-1">Required Documents</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500 block mb-1">Required Documents</span>
                         <div className="grid grid-cols-3 gap-2">
                             <button
                                 type="button"
                                 onClick={() => setFileFoto(!fileFoto)}
-                                className={`p-2 rounded-lg border border-dashed transition-all flex flex-col items-center justify-center min-h-[55px] outline-none ${fileFoto ? 'bg-neutral-950 border-neutral-900 text-white shadow-sm' : 'bg-white border-neutral-200 text-neutral-400'}`}
+                                className={`p-2 rounded-lg border border-dashed transition-all flex flex-col items-center justify-center min-h-[55px] outline-none ${fileFoto ? 'bg-neutral-950 border-neutral-900 text-white shadow-sm' : 'bg-white border-neutral-200 text-neutral-500'}`}
                             >
                                 <UploadCloud size={14} />
                                 <span className="text-[8px] font-bold mt-1 tracking-tight truncate w-full text-center">
@@ -192,7 +192,7 @@ export default function VerificationWidget() {
                             <button
                                 type="button"
                                 onClick={() => setFilePorto(!filePorto)}
-                                className={`p-2 rounded-lg border border-dashed transition-all flex flex-col items-center justify-center min-h-[55px] outline-none ${filePorto ? 'bg-neutral-950 border-neutral-900 text-white shadow-sm' : 'bg-white border-neutral-200 text-neutral-400'}`}
+                                className={`p-2 rounded-lg border border-dashed transition-all flex flex-col items-center justify-center min-h-[55px] outline-none ${filePorto ? 'bg-neutral-950 border-neutral-900 text-white shadow-sm' : 'bg-white border-neutral-200 text-neutral-500'}`}
                             >
                                 <FileText size={14} />
                                 <span className="text-[8px] font-bold mt-1 tracking-tight truncate w-full text-center">
@@ -203,7 +203,7 @@ export default function VerificationWidget() {
                             <button
                                 type="button"
                                 onClick={() => setFileSertif(!fileSertif)}
-                                className={`p-2 rounded-lg border border-dashed transition-all flex flex-col items-center justify-center min-h-[55px] outline-none ${fileSertif ? 'bg-neutral-950 border-neutral-900 text-white shadow-sm' : 'bg-white border-neutral-200 text-neutral-400'}`}
+                                className={`p-2 rounded-lg border border-dashed transition-all flex flex-col items-center justify-center min-h-[55px] outline-none ${fileSertif ? 'bg-neutral-950 border-neutral-900 text-white shadow-sm' : 'bg-white border-neutral-200 text-neutral-500'}`}
                             >
                                 <Shield size={14} />
                                 <span className="text-[8px] font-bold mt-1 tracking-tight truncate w-full text-center">

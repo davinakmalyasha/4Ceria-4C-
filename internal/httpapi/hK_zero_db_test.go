@@ -884,6 +884,15 @@ func TestHKHousesZero(t *testing.T) {
 	r := httptest.NewRequest(http.MethodGet, "/x", nil)
 	r.Header.Set("X-Forwarded-For", "203.0.113.9, 70.0.0.1")
 	r.RemoteAddr = "10.0.0.1:1234"
+	// Untrusted peer: the forwarded chain is ignored, so a direct caller
+	// cannot rotate its view-throttle bucket with a forged header.
+	t.Setenv("TRUSTED_PROXIES", "")
+	if got := viewerIP(r); got != "10.0.0.1" {
+		t.Fatalf("viewerIP untrusted peer = %q, want peer", got)
+	}
+	// Trusted proxies on both hops: the first untrusted address walking
+	// inward from the peer is the viewer.
+	t.Setenv("TRUSTED_PROXIES", "10.0.0.0/8,70.0.0.0/8")
 	if got := viewerIP(r); got != "203.0.113.9" {
 		t.Fatalf("viewerIP forwarded = %q", got)
 	}

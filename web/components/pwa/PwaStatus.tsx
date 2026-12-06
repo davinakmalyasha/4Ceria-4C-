@@ -68,7 +68,7 @@ export function PwaStatus() {
         return (
             <div className="fixed inset-x-0 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-200 flex justify-center px-4">
                 <div className="flex items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900 px-4 py-3 text-white shadow-2xl">
-                    <RefreshCw className="h-4 w-4 shrink-0 text-[#FD1D1D]" />
+                    <RefreshCw className="h-4 w-4 shrink-0 text-[#FF2D20]" />
                     <p className="text-xs font-bold">A new version of 4Ceria is ready.</p>
                     <button
                         type="button"
@@ -113,7 +113,7 @@ export function PwaStatus() {
                         type="button"
                         onClick={dismiss}
                         aria-label="Dismiss install prompt"
-                        className="-mr-1 -mt-1 rounded-lg p-1.5 text-neutral-400 transition hover:bg-neutral-100 hover:text-neutral-700"
+                        className="-mr-1 -mt-1 rounded-lg p-1.5 text-neutral-500 transition hover:bg-neutral-100 hover:text-neutral-700"
                     >
                         <X className="h-4 w-4" />
                     </button>

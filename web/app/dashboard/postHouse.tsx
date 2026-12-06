@@ -43,8 +43,8 @@ function Field({
 }) {
     return (
         <label className="block">
-            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">{label}</span>
-            {hint && <span className="ml-2 text-[10px] text-neutral-400">{hint}</span>}
+            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">{label}</span>
+            {hint && <span className="ml-2 text-[10px] text-neutral-500">{hint}</span>}
             <div className="mt-1.5">{children}</div>
         </label>
     );
@@ -121,7 +121,7 @@ export function PostHouseForm() {
 
             <form onSubmit={handleSubmit} className="space-y-6">
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Property details
                     </h2>
 
@@ -159,7 +159,7 @@ export function PostHouseForm() {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Pin property location
                     </h2>
 
@@ -192,7 +192,7 @@ export function PostHouseForm() {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Listing photos
                     </h2>
                     <input
@@ -208,7 +208,7 @@ export function PostHouseForm() {
                         }}
                         className="block w-full text-xs text-neutral-600 file:mr-3 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-3 file:py-2 file:text-[10px] file:font-black file:uppercase file:tracking-wider file:text-white"
                     />
-                    <p className="text-[10px] text-neutral-400">
+                    <p className="text-[10px] text-neutral-500">
                         JPEG or PNG, up to 2 MB each. {housePics.length} selected.
                         {skippedPics > 0 ? ` ${skippedPics} skipped (over 2 MB).` : ''}
                     </p>
@@ -216,7 +216,7 @@ export function PostHouseForm() {
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
                     <div className="flex items-center justify-between gap-3">
-                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                        <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                             Rooms (optional)
                         </h2>
                         <button
@@ -233,7 +233,7 @@ export function PostHouseForm() {
                     {rooms.map((room, index) => (
                         <div key={index} className="rounded-xl border border-neutral-100 bg-neutral-50 p-4 space-y-3">
                             <div className="flex items-center justify-between">
-                                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                     Room {index + 1}
                                 </p>
                                 <button

@@ -55,7 +55,7 @@ export function ManagementPanel({ projects }: { projects: ManagementProject[] })
                         Projects your proposals were accepted into, with their delivery progress.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {projects.length} {projects.length === 1 ? 'project' : 'projects'}
                 </span>
             </div>
@@ -87,7 +87,7 @@ export function ManagementPanel({ projects }: { projects: ManagementProject[] })
                                 {cover ? (
                                     <CoverImage src={cover} alt="" className="h-40" />
                                 ) : (
-                                    <div className="h-40 w-full bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <div className="h-40 w-full bg-neutral-100 flex items-center justify-center text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         No photo
                                     </div>
                                 )}
@@ -104,7 +104,7 @@ export function ManagementPanel({ projects }: { projects: ManagementProject[] })
                                         </span>
                                     </div>
 
-                                    <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {[titleCase(project.type), location].filter(Boolean).join(' · ')}
                                     </p>
 
@@ -116,7 +116,7 @@ export function ManagementPanel({ projects }: { projects: ManagementProject[] })
 
                                     {milestones.length > 0 && (
                                         <div className="mt-4">
-                                            <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                            <div className="flex items-center justify-between text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                 <span>Progress</span>
                                                 <span className={progress === 100 ? 'text-emerald-600' : 'text-red-600'}>
                                                     {done}/{milestones.length}
@@ -133,7 +133,7 @@ export function ManagementPanel({ projects }: { projects: ManagementProject[] })
 
                                     <div className="mt-auto pt-4 flex items-end justify-between gap-3">
                                         <div>
-                                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                 Budget
                                             </p>
                                             <p className="mt-0.5 text-base font-black text-neutral-900">

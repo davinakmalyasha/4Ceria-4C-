@@ -647,22 +647,11 @@ func mustInt(raw string) int {
 // more, which is a counter, not money.
 var viewThrottle = newViewGate()
 
-// viewerIP identifies the viewer the way the original API's $request->ip() does:
-// the first forwarded address when present, else the peer host without
-// its ephemeral port. This service MUST NOT be part of the key: every HTTP
-// client opens a fresh ephemeral port per connection, so including it
-// would make the six-hour throttle never throttle.
+// viewerIP identifies the viewer for the view throttle. It honours
+// X-Forwarded-For only from a trusted proxy (`clientIP`), so a direct caller
+// cannot rotate buckets with a forged header and inflate view counts.
 func viewerIP(r *http.Request) string {
-	if forwarded := r.Header.Get("X-Forwarded-For"); forwarded != "" {
-		if first, _, _ := strings.Cut(forwarded, ","); first != "" {
-			return strings.TrimSpace(first)
-		}
-	}
-	host := r.RemoteAddr
-	if i := strings.LastIndex(host, ":"); i != -1 {
-		host = host[:i]
-	}
-	return strings.Trim(host, "[]")
+	return clientIP(r)
 }
 
 // viewGate is a TTL set with lazy expiry.

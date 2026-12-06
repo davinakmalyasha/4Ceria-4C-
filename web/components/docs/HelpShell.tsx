@@ -86,9 +86,10 @@ export function HelpShell({ articleId, authed }: { articleId?: string; authed: b
 
     const searchInput = (
         <div className="relative w-full">
-            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-neutral-400" />
+            <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-neutral-500" />
             <input
                 type="text"
+                aria-label="Search guides"
                 placeholder="Search guides..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -105,12 +106,15 @@ export function HelpShell({ articleId, authed }: { articleId?: string; authed: b
                 <button
                     type="button"
                     onClick={() => setMobileSidebar(!mobileSidebar)}
-                    className="lg:hidden fixed bottom-6 right-6 p-4 bg-neutral-900 text-white rounded-full shadow-lg z-50 hover:bg-neutral-800 transition-all"
+                    aria-label={mobileSidebar ? 'Close guides menu' : 'Open guides menu'}
+                    aria-expanded={mobileSidebar}
+                    aria-controls="help-sidebar"
+                    className="lg:hidden fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] right-6 inline-flex min-h-14 min-w-14 items-center justify-center bg-neutral-900 text-white rounded-full shadow-lg z-[130] hover:bg-neutral-800 transition-all"
                 >
                     <Menu className="w-5 h-5" />
                 </button>
 
-                <div className={`lg:flex flex-col gap-4 w-68 shrink-0 ${mobileSidebar ? 'fixed inset-0 z-45 bg-white p-6 pt-24' : 'hidden lg:block'}`}>
+                <div id="help-sidebar" className={`lg:flex flex-col gap-4 w-68 shrink-0 ${mobileSidebar ? 'fixed inset-0 z-[120] bg-white p-6 pt-24' : 'hidden lg:block'}`}>
                     {searchInput}
                     <DocsSidebar selectedArticle={selectedArticle} onSelectArticle={selectArticle} />
                 </div>
@@ -135,7 +139,7 @@ export function HelpShell({ articleId, authed }: { articleId?: string; authed: b
                                         className="w-full text-left bg-white p-4 rounded-2xl border hover:border-red-200 shadow-sm transition-all animate-fade-in"
                                     >
                                         <h4 className="font-extrabold text-neutral-800 text-xs">{art.title}</h4>
-                                        <p className="text-[10px] text-neutral-400 mt-1">{art.summary}</p>
+                                        <p className="text-[10px] text-neutral-500 mt-1">{art.summary}</p>
                                     </button>
                                 ))}
                             </div>
@@ -147,7 +151,7 @@ export function HelpShell({ articleId, authed }: { articleId?: string; authed: b
 
                 {selectedArticle && toc.length > 0 && !searchQuery && (
                     <aside className="w-56 shrink-0 hidden xl:block sticky top-28 h-fit space-y-4">
-                        <h4 className="text-[9px] font-black uppercase tracking-widest text-neutral-400">On this Page</h4>
+                        <h4 className="text-[9px] font-black uppercase tracking-widest text-neutral-500">On this Page</h4>
                         <nav className="flex flex-col gap-2.5 border-l-2 border-neutral-100 pl-4">
                             {toc.map((item) => (
                                 <button
@@ -157,7 +161,7 @@ export function HelpShell({ articleId, authed }: { articleId?: string; authed: b
                                     className={`text-left text-[11px] font-bold leading-normal transition-all ${
                                         activeSection === item.id
                                             ? 'text-red-500 pl-1 border-l-2 border-red-500 ml-[-18px]'
-                                            : 'text-neutral-400 hover:text-neutral-700'
+                                            : 'text-neutral-500 hover:text-neutral-700'
                                     }`}
                                 >
                                     {item.label}

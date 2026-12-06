@@ -30,7 +30,7 @@ export default function MilestoneWidget() {
                             2. Brick Walls & Structure
                         </p>
                         {step === 1 && (
-                            <span className="text-[10px] text-neutral-400 font-semibold">Funds Secured on Platform • Rp 30.000.000</span>
+                            <span className="text-[10px] text-neutral-500 font-semibold">Funds Secured on Platform • Rp 30.000.000</span>
                         )}
                         {step === 2 && (
                             <span className="text-[10px] text-amber-600 font-extrabold">Awaiting Client Approval...</span>

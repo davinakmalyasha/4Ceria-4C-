@@ -47,7 +47,7 @@ export function LoginForm({ next }: { next?: string }) {
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="you@example.com"
                     aria-invalid={state.error !== ''}
-                    className="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm shadow-sm transition-all placeholder:text-neutral-400 focus:border-[#FD1D1D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
+                    className="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 text-sm shadow-sm transition-all placeholder:text-neutral-500 focus:border-[#FF2D20] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
                 />
             </div>
 
@@ -58,7 +58,7 @@ export function LoginForm({ next }: { next?: string }) {
                     </label>
                     <Link
                         href="/forgot-password"
-                        className="text-xs font-semibold text-[#FD1D1D] hover:text-red-700"
+                        className="text-xs font-semibold text-[#FF2D20] hover:text-red-700"
                     >
                         Forgot password?
                     </Link>
@@ -71,7 +71,7 @@ export function LoginForm({ next }: { next?: string }) {
                         placeholder="••••••••"
                         value={password}
                         onChange={setPassword}
-                        inputClassName="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm shadow-sm transition-all placeholder:text-neutral-400 focus:border-[#FD1D1D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
+                        inputClassName="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm shadow-sm transition-all placeholder:text-neutral-500 focus:border-[#FF2D20] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
                     />
                 </div>
             </div>
@@ -94,8 +94,11 @@ export function LoginForm({ next }: { next?: string }) {
                 )}
             </button>
 
+            {/* Demo one-click accounts are a local-development courtesy only;
+                a production build never renders credentials to visitors. */}
+            {process.env.NODE_ENV !== 'production' && (
             <div className="rounded-2xl border border-neutral-100 bg-neutral-50/70 p-3">
-                <p className="px-1 text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                <p className="px-1 text-[10px] font-black uppercase tracking-widest text-neutral-500">
                     Demo accounts · password 123456
                 </p>
                 <div className="mt-2 grid gap-1.5 sm:grid-cols-3">
@@ -108,16 +111,17 @@ export function LoginForm({ next }: { next?: string }) {
                                 setPassword('123456');
                             }}
                             title={account.hint}
-                            className="rounded-lg border border-neutral-200 bg-white px-2.5 py-2 text-left transition hover:border-red-200 hover:text-[#FD1D1D]"
+                            className="rounded-lg border border-neutral-200 bg-white px-2.5 py-2 text-left transition hover:border-red-200 hover:text-[#FF2D20]"
                         >
                             <span className="block text-[11px] font-black">{account.label}</span>
-                            <span className="block truncate text-[9px] font-medium text-neutral-400">
+                            <span className="block truncate text-[9px] font-medium text-neutral-500">
                                 {account.email}
                             </span>
                         </button>
                     ))}
                 </div>
             </div>
+            )}
         </form>
     );
 }

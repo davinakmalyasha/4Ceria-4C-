@@ -39,10 +39,10 @@ export default function ChatWidget() {
                         <button key={c.name} onClick={() => setActive(i)}
                             className={`w-full px-2.5 py-2 text-left transition-all ${active === i ? 'bg-red-50' : 'hover:bg-neutral-50'}`}>
                             <div className="flex items-center gap-1.5">
-                                <User className={`w-3.5 h-3.5 ${active === i ? 'text-red-500' : 'text-neutral-400'}`} />
+                                <User className={`w-3.5 h-3.5 ${active === i ? 'text-red-500' : 'text-neutral-500'}`} />
                                 <span className="text-[10px] font-bold text-neutral-800 truncate">{c.name.split(' ')[0]}</span>
                             </div>
-                            <span className="text-[9px] text-neutral-400">{c.role}</span>
+                            <span className="text-[9px] text-neutral-500">{c.role}</span>
                             {c.unread > 0 && (
                                 <span className="ml-1 text-[9px] bg-red-500 text-white font-bold px-1.5 rounded-full">{c.unread}</span>
                             )}

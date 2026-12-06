@@ -124,13 +124,16 @@ export function MemoryPanel() {
                     </div>
 
                     {error && (
-                        <p className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">
+                        <p role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">
                             {error}
                         </p>
                     )}
 
                     {loading ? (
-                        <p className="mt-3 text-xs text-neutral-400">Loading…</p>
+                        <div className="mt-3 space-y-2" aria-busy="true" aria-label="Loading memory">
+                            <div className="h-9 rounded-xl bg-neutral-100 animate-pulse" />
+                            <div className="h-9 w-4/5 rounded-xl bg-neutral-100 animate-pulse" />
+                        </div>
                     ) : items.length === 0 ? (
                         <p className="mt-3 text-xs text-neutral-500">
                             Nothing remembered yet. Ask Ceria to remember a preference, or just keep chatting.
@@ -139,7 +142,7 @@ export function MemoryPanel() {
                         <ul className="mt-3 space-y-2">
                             {items.map((item) => (
                                 <li key={item.id} className="flex items-start gap-2 rounded-xl bg-neutral-50 px-3 py-2">
-                                    <span className="mt-0.5 shrink-0 rounded-md bg-white px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                    <span className="mt-0.5 shrink-0 rounded-md bg-white px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                         {item.kind === 'note' ? 'note' : item.role}
                                     </span>
                                     <p className="min-w-0 flex-1 text-xs leading-relaxed text-neutral-700">{item.content}</p>
@@ -147,7 +150,7 @@ export function MemoryPanel() {
                                         type="button"
                                         onClick={() => void remove(item.id)}
                                         aria-label="Delete this memory"
-                                        className="shrink-0 rounded-md px-1.5 text-neutral-400 hover:bg-white hover:text-red-600"
+                                        className="shrink-0 rounded-md px-1.5 text-neutral-500 hover:bg-white hover:text-red-600"
                                     >
                                         ×
                                     </button>

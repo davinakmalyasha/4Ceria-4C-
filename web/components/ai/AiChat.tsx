@@ -31,7 +31,7 @@ const SUGGESTIONS = [
     'Find me a house in Bandung under Rp 1.000.000.000',
     'Recommend an arsitek for a new build',
     'What are the steps to hire a kontraktor?',
-    'Explain payment termins and retention',
+    'Explain payment termin and retention',
     'Estimate a 120 m2 new build, middle quality',
 ];
 
@@ -121,10 +121,45 @@ export function AiChat({
     const [toolNote, setToolNote] = useState<string | null>(null);
     const bottomRef = useRef<HTMLDivElement>(null);
     const abortRef = useRef<AbortController | null>(null);
+    const scrollerRef = useRef<HTMLDivElement>(null);
+    const textareaRef = useRef<HTMLTextAreaElement>(null);
+    // Monotonic guard: only the newest open/send may paint. Switching
+    // sessions aborts the stream and invalidates its paints, so a late
+    // chunk can never land in the wrong thread.
+    const loadSeqRef = useRef(0);
+    const [showSessions, setShowSessions] = useState(false);
 
+    // Unmount aborts any in-flight stream.
     useEffect(() => {
-        bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        return () => {
+            loadSeqRef.current += 1;
+            abortRef.current?.abort();
+        };
+    }, []);
+
+    // Compact (floating) mode has no sidebar: load the session list itself.
+    useEffect(() => {
+        if (compact) void refreshSessions();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [compact]);
+
+    // Autoscroll only when the reader is already at (or near) the bottom —
+    // streaming must not yank someone reading history to the end. A forced
+    // jump happens on session open (handled there via the same sentinel).
+    useEffect(() => {
+        const scroller = scrollerRef.current;
+        if (!scroller) return;
+        const nearBottom = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 140;
+        if (nearBottom) bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
     }, [messages, busy, toolNote]);
+
+    // Composer grows with its content up to the max-h-32 cap.
+    useEffect(() => {
+        const el = textareaRef.current;
+        if (!el) return;
+        el.style.height = 'auto';
+        el.style.height = `${Math.min(el.scrollHeight, 128)}px`;
+    }, [input]);
 
     const refreshSessions = useCallback(async () => {
         try {
@@ -138,11 +173,16 @@ export function AiChat({
     }, []);
 
     const openSession = useCallback(async (id: string | null) => {
+        const seq = ++loadSeqRef.current;
+        abortRef.current?.abort();
+        abortRef.current = null;
+        setBusy(false);
+        setToolNote(null);
+        setShowSessions(false);
         if (id === null) {
             setSessionId(null);
             setMessages([]);
             setError(null);
-            setToolNote(null);
             return;
         }
         setSessionId(id);
@@ -151,9 +191,12 @@ export function AiChat({
             const response = await fetch(`/api/ai/sessions/${id}`);
             if (!response.ok) throw new Error(`session ${response.status}`);
             const body = (await response.json()) as { messages?: AiMessage[] };
+            if (loadSeqRef.current !== seq) return;
             setMessages(body.messages ?? []);
+            // Land at the newest message of the opened thread.
+            requestAnimationFrame(() => bottomRef.current?.scrollIntoView({ block: 'end' }));
         } catch {
-            setError('That conversation could not be loaded.');
+            if (loadSeqRef.current === seq) setError('That conversation could not be loaded.');
         }
     }, []);
 
@@ -165,6 +208,7 @@ export function AiChat({
                 setError('Please keep messages under 4,000 characters.');
                 return;
             }
+            const seq = ++loadSeqRef.current;
             setBusy(true);
             setError(null);
             setInput('');
@@ -178,8 +222,11 @@ export function AiChat({
             let nextSessionId: string | null = null;
 
             const paint = (snapshot: string) => {
+                if (loadSeqRef.current !== seq) return;
                 setMessages((prev) => {
                     const next = [...prev];
+                    const last = next[next.length - 1];
+                    if (!last || last.role !== 'assistant') return prev;
                     next[next.length - 1] = { role: 'assistant', content: snapshot };
                     return next;
                 });
@@ -250,13 +297,12 @@ export function AiChat({
                     setMessages((prev) => prev.slice(0, -1));
                     throw new Error('The assistant returned an empty reply. Please try again.');
                 }
-                if (nextSessionId) {
+                if (nextSessionId && loadSeqRef.current === seq) {
                     setSessionId(nextSessionId);
-                    void refreshSessions();
-                } else {
-                    void refreshSessions();
                 }
+                void refreshSessions();
             } catch (failure) {
+                if (loadSeqRef.current !== seq) return;
                 if ((failure as Error).name === 'AbortError') {
                     setMessages((prev) => {
                         const next = [...prev];
@@ -265,22 +311,23 @@ export function AiChat({
                         return next;
                     });
                 } else {
-                    // Drop the empty streaming bubble, keep the user message.
+                    // Drop the empty streaming bubble, keep the user message,
+                    // and hand the text back so a retry is one keypress away.
                     setMessages((prev) => {
                         const next = [...prev];
                         const last = next[next.length - 1];
-                        if (last && last.role === 'assistant' && last.content === streamed && !streamed) {
-                            return next.slice(0, -1);
-                        }
                         if (last && last.role === 'assistant' && !streamed) return next.slice(0, -1);
                         return next;
                     });
+                    if (!streamed) setInput(clean);
                     setError(failure instanceof Error ? failure.message : 'The assistant hit a snag. Please try again.');
                 }
             } finally {
-                setBusy(false);
-                setToolNote(null);
-                abortRef.current = null;
+                if (loadSeqRef.current === seq) {
+                    setBusy(false);
+                    setToolNote(null);
+                }
+                if (abortRef.current === controller) abortRef.current = null;
             }
         },
         [busy, sessionId, refreshSessions],
@@ -293,6 +340,10 @@ export function AiChat({
                 if (!response.ok && response.status !== 204) throw new Error();
                 setSessions((prev) => prev.filter((s) => s.id !== id));
                 if (sessionId === id) {
+                    loadSeqRef.current += 1;
+                    abortRef.current?.abort();
+                    abortRef.current = null;
+                    setBusy(false);
                     setSessionId(null);
                     setMessages([]);
                 }
@@ -324,23 +375,8 @@ export function AiChat({
         }
     }, []);
 
-    return (
-        <div className={compact ? 'flex flex-col h-full min-h-0' : 'grid md:grid-cols-[260px_1fr] gap-4 min-h-[70vh]'}>
-            {!compact && (
-                <aside className="bg-white rounded-2xl border border-neutral-200 p-3 flex flex-col min-h-0 max-h-[70vh]">
-                    <button
-                        type="button"
-                        onClick={() => void openSession(null)}
-                        className="mb-2 w-full px-3 py-2 rounded-xl bg-neutral-900 text-white text-xs font-black uppercase tracking-wider hover:bg-black transition-colors"
-                    >
-                        + New chat
-                    </button>
-                    <div className="flex-1 overflow-y-auto space-y-1">
-                        {sessions.length === 0 && (
-                            <p className="p-3 text-xs text-neutral-500">No conversations yet. Ask anything to start.</p>
-                        )}
-                        {sessions.map((s) => (
-                            <div
+    const sessionRow = (s: AiSession) => (
+        <div
                                 key={s.id}
                                 className={`group flex items-center gap-1 rounded-xl px-2 py-2 text-left text-[13px] ${
                                     s.id === sessionId ? 'bg-red-50/60 text-neutral-900' : 'hover:bg-neutral-50 text-neutral-700'
@@ -366,29 +402,49 @@ export function AiChat({
                                 <button
                                     type="button"
                                     title="Rename"
+                                    aria-label="Rename conversation"
                                     onClick={() => {
                                         setRenaming(s.id);
                                         setRenameValue(s.title);
                                     }}
-                                    className="hidden group-hover:block px-1 text-neutral-400 hover:text-neutral-700 text-xs"
+                                    className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center px-1 text-neutral-500 hover:text-neutral-700 text-xs opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 focus:opacity-100"
                                 >
                                     ✎
                                 </button>
                                 <button
                                     type="button"
                                     title="Delete"
+                                    aria-label="Delete conversation"
                                     onClick={() => void removeSession(s.id)}
-                                    className="hidden group-hover:block px-1 text-neutral-400 hover:text-red-600 text-xs"
+                                    className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center px-1 text-neutral-500 hover:text-red-600 text-xs opacity-100 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-within:opacity-100 focus:opacity-100"
                                 >
                                     ×
                                 </button>
                             </div>
-                        ))}
+
+    );
+
+    return (
+        <div className={compact ? 'flex flex-col h-full min-h-0' : 'grid md:grid-cols-[260px_1fr] gap-4 min-h-[70vh]'}>
+            {!compact && (
+                <aside className="bg-white rounded-2xl border border-neutral-200 p-3 flex flex-col min-h-0 max-h-[70vh]">
+                    <button
+                        type="button"
+                        onClick={() => void openSession(null)}
+                        className="mb-2 w-full px-3 py-2 rounded-xl bg-neutral-900 text-white text-xs font-black uppercase tracking-wider hover:bg-black transition-colors"
+                    >
+                        + New chat
+                    </button>
+                    <div className="flex-1 overflow-y-auto space-y-1">
+                        {sessions.length === 0 && (
+                            <p className="p-3 text-xs text-neutral-500">No conversations yet. Ask anything to start.</p>
+                        )}
+                        {sessions.map((s) => sessionRow(s))}
                     </div>
                     <button
                         type="button"
                         onClick={() => router.refresh()}
-                        className="mt-2 text-[10px] font-black uppercase tracking-widest text-neutral-400 hover:text-neutral-600"
+                        className="mt-2 text-[10px] font-black uppercase tracking-widest text-neutral-500 hover:text-neutral-600"
                     >
                         Refresh
                     </button>
@@ -397,38 +453,64 @@ export function AiChat({
 
             <section className="bg-white rounded-2xl border border-neutral-200 flex flex-col min-h-0 overflow-hidden">
                 <header className="shrink-0 px-4 sm:px-5 py-3 border-b border-neutral-100 flex items-center gap-2">
-                    <span className="w-8 h-8 rounded-xl bg-neutral-900 text-white flex items-center justify-center text-sm font-black">C</span>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/assets/Logo4C.png" alt="" width={32} height={32} className="w-8 h-8 shrink-0 rounded-lg object-contain" />
                     <div className="min-w-0">
                         <p className="text-sm font-black text-neutral-900 leading-tight">Ceria — AI Assistant</p>
-                        <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 leading-tight">
-                            {enabled ? 'Projects · Houses · Materials · How-tos' : 'Not configured yet'}
+                        <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 leading-tight">
+                            {enabled ? 'Projects · Houses · Materials · How-tos' : 'Unavailable right now'}
                         </p>
                     </div>
                     {compact && (
-                        <button
-                            type="button"
-                            onClick={() => void openSession(null)}
-                            title="New chat"
-                            className="ml-auto px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-neutral-100 hover:bg-neutral-200"
-                        >
-                            New
-                        </button>
+                        <>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setShowSessions((value) => !value);
+                                    void refreshSessions();
+                                }}
+                                aria-expanded={showSessions}
+                                aria-controls="ai-compact-sessions"
+                                title="Your chats"
+                                className="ml-auto inline-flex min-h-11 items-center px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-neutral-100 hover:bg-neutral-200"
+                            >
+                                Chats
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => void openSession(null)}
+                                title="New chat"
+                                className="inline-flex min-h-11 items-center px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider bg-neutral-100 hover:bg-neutral-200"
+                            >
+                                New
+                            </button>
+                        </>
                     )}
                 </header>
 
-                <div className={compact ? 'flex-1 overflow-y-auto p-3 space-y-3 min-h-0' : 'flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 min-h-[40vh] max-h-[62vh]'}>
+                {compact && showSessions && (
+                    <div id="ai-compact-sessions" className="shrink-0 max-h-56 space-y-1 overflow-y-auto border-b border-neutral-100 bg-neutral-50 p-2">
+                        {sessions.length === 0 ? (
+                            <p className="p-3 text-xs text-neutral-500">No conversations yet. Ask anything to start.</p>
+                        ) : (
+                            sessions.map((s) => sessionRow(s))
+                        )}
+                    </div>
+                )}
+
+                <div ref={scrollerRef} className={compact ? 'flex-1 overflow-y-auto p-3 space-y-3 min-h-0' : 'flex-1 overflow-y-auto p-4 sm:p-5 space-y-3 min-h-[40vh] max-h-[62vh]'}>
                     {!enabled && (
                         <p className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
-                            The AI assistant isn&apos;t configured yet (the operator still needs to set <code>DEEPSEEK_API_KEY</code>). Your chats are saved and will work once it&apos;s enabled.
+                            The AI assistant is unavailable right now. Your chats are saved and will work again as soon as it returns.
                         </p>
                     )}
                     {error && (
-                        <p className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">{error}</p>
+                        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-bold text-red-700">{error}</p>
                     )}
                     {messages.length === 0 && (
                         <div>
                             <p className="text-sm text-neutral-600 leading-relaxed">
-                                Hi, I&apos;m <strong>Ceria</strong>. I can search live houses, professionals and materials, explain escrow/termins/bids, check your projects, and estimate budgets. What are you working on?
+                                Hi, I&apos;m <strong>Ceria</strong>. I can search live houses, professionals and materials, explain escrow/termin/bids, check your projects, and estimate budgets. What are you working on?
                             </p>
                             <div className="mt-3 flex flex-wrap gap-2">
                                 {SUGGESTIONS.map((s) => (
@@ -454,17 +536,18 @@ export function AiChat({
                             </div>
                         ) : (
                             <div key={i} className="flex justify-start gap-2">
-                                <span className="mt-1 w-6 h-6 shrink-0 rounded-lg bg-neutral-900 text-white flex items-center justify-center text-[10px] font-black">C</span>
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src="/assets/Logo4C.png" alt="" width={24} height={24} className="mt-1 w-6 h-6 shrink-0 rounded-md object-contain" />
                                 <div className="max-w-[88%] rounded-2xl rounded-bl-md bg-neutral-100 text-neutral-900 px-3 py-2 min-w-0">
                                     {m.content ? (
                                         <Markdown text={m.content} />
                                     ) : (
-                                        <p className="text-xs text-neutral-400 animate-pulse">
+                                        <p className="text-xs text-neutral-500 animate-pulse">
                                             {toolNote ?? 'Thinking…'}
                                         </p>
                                     )}
                                     {toolNote && m.content && i === messages.length - 1 && (
-                                        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                        <p className="mt-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                             {toolNote}
                                         </p>
                                     )}
@@ -483,6 +566,7 @@ export function AiChat({
                     className="shrink-0 border-t border-neutral-100 p-3 flex items-end gap-2"
                 >
                     <textarea
+                        ref={textareaRef}
                         value={input}
                         onChange={(e) => setInput(e.target.value)}
                         onKeyDown={(e) => {
@@ -493,6 +577,7 @@ export function AiChat({
                         }}
                         rows={1}
                         maxLength={4000}
+                        aria-label="Message the AI assistant"
                         placeholder={enabled ? 'Ask about projects, houses, materials…' : 'Assistant offline — history still works'}
                         className="flex-1 min-w-0 resize-none rounded-xl border border-neutral-200 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-900/20 focus:border-neutral-900 max-h-32"
                     />
@@ -514,7 +599,7 @@ export function AiChat({
                         </button>
                     )}
                 </form>
-                <p className="shrink-0 px-4 pb-2 text-[9px] font-bold uppercase tracking-widest text-neutral-300">
+                <p className="shrink-0 px-4 pb-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
                     AI answers can be wrong — verify prices &amp; project facts
                 </p>
             </section>

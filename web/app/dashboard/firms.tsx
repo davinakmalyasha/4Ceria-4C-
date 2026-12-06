@@ -129,28 +129,28 @@ export function FirmProfilePanel({ profile, error }: { profile: FirmProfilePaylo
                     </div>
 
                     {neededRoles.length > 0 && (
-                        <p className="mt-4 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <p className="mt-4 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             Needed roles: {neededRoles.map(titleCase).join(' · ')}
                         </p>
                     )}
 
                     <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Experience</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Experience</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">{stats.experience_years ?? 0} yrs</p>
                         </div>
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Base rate</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Base rate</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">{formatIDR(stats.base_rate)}</p>
                         </div>
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Rating</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Rating</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">
                                 {stats.average_rating ? `★ ${stats.average_rating}` : 'No reviews'}
                             </p>
                         </div>
                         <div className="rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Members</p>
+                            <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Members</p>
                             <p className="mt-1 text-sm font-black text-neutral-900">{stats.active_members_count ?? 0}</p>
                         </div>
                         <Link
@@ -207,7 +207,7 @@ export function FirmListPanel({
             )}
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Active memberships · {memberships.length}
                 </h2>
                 {memberships.length === 0 ? (
@@ -225,7 +225,7 @@ export function FirmListPanel({
                                         <h3 className="text-sm font-black text-neutral-900 truncate">
                                             {membership.firm_owner?.name ?? 'Firm'}
                                         </h3>
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 mt-0.5">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500 mt-0.5">
                                             {titleCase(membership.firm_owner?.role_type)}
                                         </p>
                                     </div>
@@ -241,7 +241,7 @@ export function FirmListPanel({
                                         {membership.firm_owner.no_telp}
                                     </p>
                                 )}
-                                <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                     Active{membership.accepted_at ? ` · ${membership.accepted_at.slice(0, 10)}` : ''}
                                 </p>
                             </article>
@@ -251,7 +251,7 @@ export function FirmListPanel({
             </section>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Invitations · {invitations.length}
                 </h2>
                 {invitations.length === 0 ? (
@@ -270,7 +270,7 @@ export function FirmListPanel({
                                             <h3 className="text-sm font-black text-neutral-900 truncate">
                                                 {invitation.firm_owner?.name ?? 'Firm'}
                                             </h3>
-                                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 mt-0.5">
+                                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500 mt-0.5">
                                                 {titleCase(invitation.role_in_firm)}
                                             </p>
                                         </div>

@@ -62,7 +62,7 @@ export function InventoryPanel({
                         Materials your store sells, their stock and availability.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {materials.length} {materials.length === 1 ? 'item' : 'items'}
                 </span>
             </div>
@@ -77,31 +77,31 @@ export function InventoryPanel({
                 </summary>
                 <form action={createMaterial} className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4 items-end">
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Name</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Name</span>
                         <input name="name" required maxLength={255} className={inputClass} />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Category</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Category</span>
                         <input name="category" required maxLength={100} className={inputClass} />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Price</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Price</span>
                         <input name="price" required inputMode="decimal" className={inputClass} />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Unit</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Unit</span>
                         <input name="unit" required maxLength={50} placeholder="piece" className={inputClass} />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Stock</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Stock</span>
                         <input name="stock" type="number" min={0} className={inputClass} />
                     </label>
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Description</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Description</span>
                         <input name="description" className={inputClass} />
                     </label>
                     <label className="block sm:col-span-2">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Images</span>
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Images</span>
                         <UploadInput name="images" multiple accept="image/jpeg,image/png,image/webp" maxMB={2} className={fileClass} />
                     </label>
                     <div className="sm:col-span-2 xl:col-span-4 flex justify-end">
@@ -156,19 +156,19 @@ export function InventoryPanel({
                                             {material.is_available ? 'In stock' : 'Hidden'}
                                         </span>
                                     </div>
-                                    <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {titleCase(material.category)}
                                     </p>
                                     <p className="mt-2 text-sm font-bold text-neutral-900">
                                         {formatIDR(material.price)}
                                         {material.unit && (
-                                            <span className="text-[10px] font-semibold text-neutral-400">
+                                            <span className="text-[10px] font-semibold text-neutral-500">
                                                 {' '}
                                                 / {material.unit}
                                             </span>
                                         )}
                                     </p>
-                                    <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                    <p className="mt-1 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                         {material.stock ?? 0} in stock
                                     </p>
 
@@ -214,7 +214,7 @@ export function InventoryPanel({
 
                                                 {(material.images ?? []).length > 0 && (
                                                     <div className="space-y-1">
-                                                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                        <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                             Remove images
                                                         </p>
                                                         {(material.images ?? []).map((image) =>

@@ -101,7 +101,7 @@ func DocumentsIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 		}
 		defer rows.Close()
 
-		out := make([]any, 0)
+		list := make([]map[string]any, 0)
 		for rows.Next() {
 			fields := fieldNames(rows)
 			values, err := scanRow(rows, len(fields))
@@ -114,7 +114,33 @@ func DocumentsIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			for i, column := range fields {
 				byName[column] = values[i]
 			}
+			list = append(list, byName)
+		}
+		if err := rows.Err(); err != nil {
+			slog.Error("docs: rows", "error", err)
+			gateError(w, err)
+			return
+		}
+		rows.Close()
 
+		// One uploader load for the whole list, not one query per row.
+		uploaderIDs := make([]int64, 0, len(list))
+		seenUploaders := map[int64]bool{}
+		for _, byName := range list {
+			if id := intPtrDeref(byName["uploader_id"]); id != 0 && !seenUploaders[id] {
+				seenUploaders[id] = true
+				uploaderIDs = append(uploaderIDs, id)
+			}
+		}
+		uploaders, uerr := fullProfileUsersBatch(ctx, pool, uploaderIDs, false, true)
+		if uerr != nil {
+			slog.Error("docs: uploaders", "error", uerr)
+			gateError(w, uerr)
+			return
+		}
+
+		out := make([]any, 0, len(list))
+		for _, byName := range list {
 			entry := jsonwire.NewObject()
 			for _, column := range docColumns {
 				value := byName[column]
@@ -135,20 +161,11 @@ func DocumentsIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			// the byte gate (same class as dispute evidence).
 			entry.Set("file_url", documentFileURL(ctx, byName))
 			if uploader := intPtrDeref(byName["uploader_id"]); uploader != 0 {
-				block, uerr := fullProfileUser(ctx, pool, uploader, false)
-				if uerr != nil {
-					block = nil
-				}
-				entry.Set("uploader", block)
+				entry.Set("uploader", uploaders[uploader])
 			} else {
 				entry.Set("uploader", nil)
 			}
 			out = append(out, entry)
-		}
-		if err := rows.Err(); err != nil {
-			slog.Error("docs: rows", "error", err)
-			gateError(w, err)
-			return
 		}
 
 		payload := jsonwire.NewObject()
@@ -232,15 +249,44 @@ func resourceDocuments(ctx context.Context, pool *pgxpool.Pool, projectID int64)
 	}
 	defer rows.Close()
 
-	out := make([]any, 0)
+	type docRow struct {
+		id, uploaderID, parentID                                                             *int64
+		fileName, filePath, fileType, category, status, targetRole, versionLabel, reviewNote *string
+		reviewedAt, createdAt                                                                any
+	}
+	collected := make([]docRow, 0)
 	for rows.Next() {
-		var id, uploaderID, parentID *int64
-		var fileName, filePath, fileType, category, status, targetRole, versionLabel, reviewNote *string
-		var reviewedAt, createdAt any
-		if err := rows.Scan(&id, &fileName, &filePath, &fileType, &category, &status, &targetRole,
-			&versionLabel, &reviewNote, &reviewedAt, &uploaderID, &createdAt); err != nil {
+		var row docRow
+		if err := rows.Scan(&row.id, &row.fileName, &row.filePath, &row.fileType, &row.category, &row.status, &row.targetRole,
+			&row.versionLabel, &row.reviewNote, &row.reviewedAt, &row.uploaderID, &row.createdAt); err != nil {
 			return nil, err
 		}
+		collected = append(collected, row)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+
+	// One uploader load for the whole projection, not one query per row.
+	uploaderIDs := make([]int64, 0, len(collected))
+	seenUploaders := map[int64]bool{}
+	for _, row := range collected {
+		if row.uploaderID != nil && *row.uploaderID != 0 && !seenUploaders[*row.uploaderID] {
+			seenUploaders[*row.uploaderID] = true
+			uploaderIDs = append(uploaderIDs, *row.uploaderID)
+		}
+	}
+	uploaders, err := conversationUsersBatch(ctx, pool, uploaderIDs)
+	if err != nil {
+		return nil, err
+	}
+
+	out := make([]any, 0, len(collected))
+	for _, row := range collected {
+		id, uploaderID, parentID := row.id, row.uploaderID, row.parentID
+		fileName, filePath, fileType, category, status, targetRole, versionLabel, reviewNote := row.fileName, row.filePath, row.fileType, row.category, row.status, row.targetRole, row.versionLabel, row.reviewNote
+		reviewedAt, createdAt := row.reviewedAt, row.createdAt
 		_ = parentID
 
 		entry := jsonwire.NewObject()
@@ -259,13 +305,11 @@ func resourceDocuments(ctx context.Context, pool *pgxpool.Pool, projectID int64)
 		entry.Set("review_note", nullableString(reviewNote))
 		entry.Set("reviewed_at", dateStringTime(reviewedAt))
 		if uploaderID != nil && *uploaderID != 0 {
-			block := jsonwire.NewObject()
-			var name string
-			var role *string
-			if err := pool.QueryRow(ctx, `SELECT name, role_type::text FROM users WHERE id = $1`, *uploaderID).Scan(&name, &role); err == nil {
+			if uploader, ok := uploaders[*uploaderID]; ok {
+				block := jsonwire.NewObject()
 				block.Set("id", *uploaderID)
-				block.Set("name", name)
-				block.Set("role_type", nullableString(role))
+				block.Set("name", uploader.name)
+				block.Set("role_type", nullableString(uploader.role))
 				entry.Set("uploader", block)
 			} else {
 				entry.Set("uploader", nil)
@@ -276,7 +320,7 @@ func resourceDocuments(ctx context.Context, pool *pgxpool.Pool, projectID int64)
 		entry.Set("created_at", projectTimeValue(createdAt))
 		out = append(out, entry)
 	}
-	return out, rows.Err()
+	return out, nil
 }
 
 // resourceComments renders the resource's `comments` projection.

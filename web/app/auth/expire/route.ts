@@ -14,7 +14,9 @@ export async function GET(request: NextRequest) {
 
     const requested = request.nextUrl.searchParams.get('next') ?? '/login';
     const safeNext =
-        requested.startsWith('/') && !requested.startsWith('//') ? requested : '/login';
+        requested.startsWith('/') && !requested.startsWith('//') && !requested.startsWith('/\\')
+            ? requested
+            : '/login';
 
     return NextResponse.redirect(new URL(safeNext, request.url));
 }

@@ -395,6 +395,26 @@ func optionalNumeric(fields map[string]any, key string, failures *errorBag) (str
 	return text, true
 }
 
+// sniffedTypeMismatch reports whether the content signature is a KNOWN type
+// that contradicts the filename extension (a PNG named `.jpg`, an HTML-free
+// `%PDF` named `.png`). Unknown signatures (octet-stream, OLE documents)
+// pass: the check refuses only what it can prove wrong, so synthetic or
+// exotic-but-legit uploads are not collateral.
+func sniffedTypeMismatch(ext, sniffed string) bool {
+	if sniffed == "" || sniffed == "application/octet-stream" {
+		return false
+	}
+	expected, known := map[string]string{
+		"jpg": "image/jpeg", "jpeg": "image/jpeg", "png": "image/png",
+		"gif": "image/gif", "webp": "image/webp", "pdf": "application/pdf",
+		"zip": "application/zip",
+	}[ext]
+	if !known {
+		return false
+	}
+	return sniffed != expected
+}
+
 // validateFile enforces nullable|file|image?|mimes| max on an uploaded file.
 func validateFile(key string, file *uploadedFile, image bool, mimes []string, maxKB int64, failures *errorBag) {
 	if file == nil {
@@ -408,6 +428,10 @@ func validateFile(key string, file *uploadedFile, image bool, mimes []string, ma
 
 	for _, mime := range mimes {
 		if file.ext == strings.ToLower(strings.TrimPrefix(mime, ".")) {
+			if sniffedTypeMismatch(file.ext, file.mime) {
+				failures.add(key, fmt.Sprintf("The %s field must be a file of type: %s.", key, strings.Join(mimes, ", ")))
+				return
+			}
 			if maxKB > 0 && file.size > maxKB*1024 {
 				failures.add(key, fmt.Sprintf("The %s field must not be greater than %d kilobytes.", key, maxKB))
 			}
@@ -422,6 +446,10 @@ func validateFile(key string, file *uploadedFile, image bool, mimes []string, ma
 		for _, mime := range mimes {
 			mime = strings.ToLower(strings.TrimPrefix(mime, "."))
 			if (mime == "jpeg" || mime == "jpg") && (file.ext == "jpeg" || file.ext == "jpg") {
+				if sniffedTypeMismatch(file.ext, file.mime) {
+					failures.add(key, fmt.Sprintf("The %s field must be a file of type: %s.", key, strings.Join(mimes, ", ")))
+					return
+				}
 				if maxKB > 0 && file.size > maxKB*1024 {
 					failures.add(key, fmt.Sprintf("The %s field must not be greater than %d kilobytes.", key, maxKB))
 				}

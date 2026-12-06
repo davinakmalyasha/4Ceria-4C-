@@ -1,6 +1,7 @@
 package main
 
 import (
+	"encoding/base64"
 	"os"
 	"strconv"
 	"strings"
@@ -37,18 +38,42 @@ func serverTuning() (readHeaderTimeout, idleTimeout time.Duration, maxHeaderByte
 	return 10 * time.Second, 2 * time.Minute, 1 << 20
 }
 
-// prodSecretsMissing names the required production secrets that are empty.
-// main calls it only when envIsProd is true and refuses to boot, naming the
-// first missing secret exactly as before.
-func prodSecretsMissing(appKey, resendKey string) []string {
+// prodSecretsMissing names the required production secrets that are empty
+// (or, for APP_KEY, too weak to be a secret at all). main calls it only when
+// envIsProd is true and refuses to boot, naming the first missing secret
+// exactly as before.
+func prodSecretsMissing(appKey, resendKey, internalRoutesKey string) []string {
 	var missing []string
-	if appKey == "" {
+	if appKeyWeak(appKey) {
 		missing = append(missing, "APP_KEY")
 	}
 	if resendKey == "" {
 		missing = append(missing, "RESEND_API_KEY")
 	}
+	if internalRoutesKey == "" {
+		missing = append(missing, "INTERNAL_ROUTES_TOKEN")
+	}
 	return missing
+}
+
+// exampleAppKey is the value `.env.example` used to ship. It is a known
+// secret: anyone who has read the repository can forge storage signatures
+// and reset-token HMACs with it, so production must refuse it by name even
+// though it is well-formed.
+const exampleAppKey = "base64:AQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyA="
+
+// appKeyWeak reports whether an APP_KEY cannot function as an HMAC secret:
+// empty, the published example, an undecodable `base64:` value, or decoded
+// (or raw) length under 32 bytes.
+func appKeyWeak(key string) bool {
+	if key == "" || key == exampleAppKey {
+		return true
+	}
+	if encoded, ok := strings.CutPrefix(key, "base64:"); ok {
+		decoded, err := base64.StdEncoding.DecodeString(encoded)
+		return err != nil || len(decoded) < 32
+	}
+	return len(key) < 32
 }
 
 // parsePositiveInt applies the gateway's PGPOOL_* parsing rule to a raw

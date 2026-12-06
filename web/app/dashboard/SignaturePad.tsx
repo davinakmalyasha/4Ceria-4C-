@@ -85,7 +85,7 @@ export function SignaturePad({ name = 'signature' }: { name?: string }) {
                 )}
             </div>
             <div className="mt-1.5 flex items-center justify-between">
-                <span className="text-[10px] font-semibold text-neutral-400">
+                <span className="text-[10px] font-semibold text-neutral-500">
                     {value ? 'Signature captured' : 'Use a finger, stylus or mouse'}
                 </span>
                 <button

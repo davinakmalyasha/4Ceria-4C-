@@ -67,7 +67,7 @@ export function ConsultationsPanel({
                             : 'Your notary consultation bookings.'}
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {consultations.length} {consultations.length === 1 ? 'booking' : 'bookings'}
                 </span>
             </div>
@@ -95,7 +95,7 @@ export function ConsultationsPanel({
                             >
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                             Booking #{consultation.id}
                                         </p>
                                         <h2 className="mt-1 text-sm font-black text-neutral-900">
@@ -164,7 +164,7 @@ export function ConsultationsPanel({
                                                 <input type="hidden" name="id" value={consultation.id} />
                                                 <input type="hidden" name="action" value="reschedule" />
                                                 <label className="block">
-                                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                         Reschedule to
                                                     </span>
                                                     <input

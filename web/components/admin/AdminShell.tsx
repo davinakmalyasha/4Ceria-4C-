@@ -130,7 +130,7 @@ export function AdminShell({
                         {open && (
                             <div className="min-w-0">
                                 <p className="text-xs font-black text-neutral-900 truncate">{user?.name}</p>
-                                <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-400">
+                                <p className="text-[10px] font-semibold uppercase tracking-wider text-neutral-500">
                                     Administrator
                                 </p>
                             </div>

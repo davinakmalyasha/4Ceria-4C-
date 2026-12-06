@@ -150,19 +150,19 @@ func ConsultationsIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			WHERE c.user_id = $1
 			   OR EXISTS (SELECT 1 FROM notaris_profiles p
 			               WHERE p.id = c.notaris_id AND p.user_id = $1)
-			ORDER BY c.schedule_date ASC, c.id ASC`, caller.UserID())
+			ORDER BY c.schedule_date ASC, c.id ASC LIMIT 200`, caller.UserID())
 		if err != nil {
 			slog.Error("consultations: query", "error", err)
 			serverError(w)
 			return
 		}
-		defer rows.Close()
 
-		out := make([]any, 0)
+		list := make([]map[string]any, 0)
 		for rows.Next() {
 			fields := fieldNames(rows)
 			values, err := scanRow(rows, len(fields))
 			if err != nil {
+				rows.Close()
 				slog.Error("consultations: scan", "error", err)
 				serverError(w)
 				return
@@ -171,21 +171,44 @@ func ConsultationsIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			for i, column := range fields {
 				byName[column] = values[i]
 			}
+			list = append(list, byName)
+		}
+		rows.Close()
+
+		// Batch the relations: one user load + one notary load per distinct
+		// id, instead of ~4 queries per row.
+		userIDs := make([]int64, 0, len(list))
+		seenUsers := map[int64]bool{}
+		for _, byName := range list {
+			if id := intPtrDeref(byName["user_id"]); id != 0 && !seenUsers[id] {
+				seenUsers[id] = true
+				userIDs = append(userIDs, id)
+			}
+		}
+		users, err := fullProfileUsersBatch(ctx, pool, userIDs, false, true)
+		if err != nil {
+			slog.Error("consultations: users", "error", err)
+			serverError(w)
+			return
+		}
+
+		notaries := map[int64]any{}
+		out := make([]any, 0, len(list))
+		for _, byName := range list {
 			entry := consultationObject(byName)
-			notary, err := consultationNotary(ctx, pool, intPtrDeref(byName["notaris_id"]))
-			if err != nil {
-				slog.Error("consultations: notary", "error", err)
-				serverError(w)
-				return
+			notarisID := intPtrDeref(byName["notaris_id"])
+			notary, cached := notaries[notarisID]
+			if !cached {
+				notary, err = consultationNotary(ctx, pool, notarisID)
+				if err != nil {
+					slog.Error("consultations: notary", "error", err)
+					serverError(w)
+					return
+				}
+				notaries[notarisID] = notary
 			}
 			entry.Set("notaris", notary)
-			user, err := fullProfileUser(ctx, pool, intPtrDeref(byName["user_id"]), false)
-			if err != nil {
-				slog.Error("consultations: user", "error", err)
-				serverError(w)
-				return
-			}
-			entry.Set("user", user)
+			entry.Set("user", users[intPtrDeref(byName["user_id"])])
 			out = append(out, entry)
 		}
 

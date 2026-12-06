@@ -33,7 +33,7 @@ export function AssistantPanel({
                     Ceria searches live houses, professionals and materials, explains escrow and project flows, and drafts your next step.
                 </p>
                 {typeof usedToday === 'number' && typeof dailyQuota === 'number' && dailyQuota > 0 && (
-                    <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-neutral-400">
+                    <p className="mt-2 text-[10px] font-bold uppercase tracking-widest text-neutral-500">
                         {usedToday} of {dailyQuota} messages used today
                         {quota === 'day' ? ' · daily limit reached' : quota === 'minute' ? ' · slow down for a minute' : ''}
                     </p>

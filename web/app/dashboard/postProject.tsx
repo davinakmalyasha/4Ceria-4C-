@@ -34,8 +34,8 @@ const inputClass =
 function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
     return (
         <label className="block">
-            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">{label}</span>
-            {hint && <span className="ml-2 text-[10px] text-neutral-400">{hint}</span>}
+            <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">{label}</span>
+            {hint && <span className="ml-2 text-[10px] text-neutral-500">{hint}</span>}
             <div className="mt-1.5">{children}</div>
         </label>
     );
@@ -138,7 +138,7 @@ export function PostProjectForm() {
 
             <form onSubmit={handleSubmit} className="space-y-6">
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">Brief</h2>
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">Brief</h2>
 
                     <Field label="Project title">
                         <input name="title" required maxLength={255} className={inputClass} />
@@ -177,7 +177,7 @@ export function PostProjectForm() {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Dimensions &amp; address
                     </h2>
 
@@ -219,7 +219,7 @@ export function PostProjectForm() {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-4">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Roles needed
                     </h2>
 
@@ -268,7 +268,7 @@ export function PostProjectForm() {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5 space-y-3">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                         Project images (optional, max 3)
                     </h2>
                     <input
@@ -283,7 +283,7 @@ export function PostProjectForm() {
                         }}
                         className="block w-full text-xs text-neutral-600 file:mr-3 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-3 file:py-2 file:text-[10px] file:font-black file:uppercase file:tracking-wider file:text-white"
                     />
-                    <p className="text-[10px] text-neutral-400">
+                    <p className="text-[10px] text-neutral-500">
                         JPEG, PNG or WebP, up to 5 MB each. {images.length} selected.
                         {skippedImages > 0 ? ` ${skippedImages} skipped (over 5 MB).` : ''}
                     </p>

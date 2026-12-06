@@ -15,7 +15,7 @@ type LoginResponse = {
 function safeNext(value: FormDataEntryValue | null): string {
     const next = String(value ?? '');
 
-    return next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard';
+    return next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/dashboard';
 }
 
 export async function login(_previous: LoginState, formData: FormData): Promise<LoginState> {

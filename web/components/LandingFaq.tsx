@@ -34,7 +34,7 @@ export function LandingFaq({ faqs }: { faqs: { q: string; a: string }[] }) {
                         >
                             <span className="font-bold text-neutral-800 text-sm sm:text-base">{faq.q}</span>
                             <ChevronDown
-                                className={`w-5 h-5 text-neutral-400 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#FD1D1D]' : ''}`}
+                                className={`w-5 h-5 text-neutral-500 shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180 text-[#FF2D20]' : ''}`}
                             />
                         </button>
 

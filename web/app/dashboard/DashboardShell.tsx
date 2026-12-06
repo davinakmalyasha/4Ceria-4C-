@@ -8,7 +8,6 @@ import { VerificationAlert } from '@/components/header/VerificationAlert';
 import { DataFreshness } from '@/components/feedback/DataFreshness';
 import { useAuth } from '@/context/AuthContext';
 import { ChatLauncher } from './ChatLauncher';
-import { AiLauncher } from '@/components/ai/AiLauncher';
 import type { ConversationRow } from './chat';
 import type { NotificationRow } from '@/components/header/NotificationsDropdown';
 
@@ -61,7 +60,7 @@ export function DashboardShell({
 
     return (
         <div className="flex min-h-dvh overflow-hidden bg-neutral-100 font-sans">
-            <main className="flex h-dvh flex-1 flex-col overflow-hidden">
+            <main id="main-content" className="flex h-dvh flex-1 flex-col overflow-hidden">
                 <DashboardHeader
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
@@ -108,8 +107,6 @@ export function DashboardShell({
                 activeTab={activeTab}
                 storageBase={storageBase}
             />
-
-            <AiLauncher activeTab={activeTab} viewerId={user?.id ?? 0} />
         </div>
     );
 }

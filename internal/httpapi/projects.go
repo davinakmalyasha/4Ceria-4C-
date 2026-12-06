@@ -240,76 +240,10 @@ func ProjectsHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			return
 		}
 
-		conditions := []string{}
-		args := []any{}
-		add := func(condition string, value any) {
-			args = append(args, value)
-			conditions = append(conditions, condition+" $"+strconv.Itoa(len(args)))
-		}
-
-		empty := false
 		feed := r.URL.Query().Get("feed") == "true" || r.URL.Query().Get("discovery") == "true" || r.URL.Query().Get("bidding_board") == "true"
 		withBids := r.URL.Query().Get("with_bids") == "true"
 
-		if feed {
-			feedWhere(&conditions, &args, viewer)
-		} else {
-			switch viewer.role {
-			case "user":
-				add("p.user_id =", viewer.id)
-			case "arsitek", "kontraktor", "notaris":
-				column := map[string]string{
-					"arsitek":    "p.selected_arsitek_id",
-					"kontraktor": "p.selected_kontraktor_id",
-					"notaris":    "p.selected_notaris_id",
-				}[viewer.role]
-				if profile, ok := viewer.profiles[viewer.role]; ok {
-					add(column+" =", profile)
-				} else {
-					empty = true
-				}
-			case "interior", "structural", "mep":
-				column := map[string]string{
-					"interior":   "p.selected_interior_id",
-					"structural": "p.structural_id",
-					"mep":        "p.mep_id",
-				}[viewer.role]
-				profile, ok := viewer.profiles[viewer.role]
-				if ok {
-					conditions = append(conditions, "("+column+" = $"+strconv.Itoa(len(args)+1)+
-						" OR EXISTS (SELECT 1 FROM project_sub_professionals s WHERE s.project_id = p.id AND s.user_id = $"+strconv.Itoa(len(args)+2)+
-						" AND s.status::text IN ('invited','accepted','interviewing','recommended','active')))")
-					args = append(args, profile, viewer.id)
-				} else {
-					conditions = append(conditions, "(1 = 0 OR EXISTS (SELECT 1 FROM project_sub_professionals s WHERE s.project_id = p.id AND s.user_id = $"+strconv.Itoa(len(args)+1)+
-						" AND s.status::text IN ('invited','accepted','interviewing','recommended','active')))")
-					args = append(args, viewer.id)
-				}
-			case "project_manager":
-				if profile, ok := viewer.profiles["project_manager"]; ok {
-					add("p.pm_id =", profile)
-				} else {
-					// No profile: `pm_id = NULL` matches nothing — which is
-					// the right answer, exactly like the controller.
-					conditions = append(conditions, "p.pm_id = NULL")
-				}
-			case "civil", "mechanical", "electrical", "plumbing", "roofing", "finishing", "general":
-				args = append(args, viewer.id)
-				conditions = append(conditions, "EXISTS (SELECT 1 FROM project_sub_professionals s WHERE s.project_id = p.id AND s.user_id = $"+strconv.Itoa(len(args))+
-					" AND s.status::text IN ('invited','accepted','interviewing','recommended','active'))")
-			default:
-				// Admins, suppliers, logistics, unknown roles: "My projects"
-				// shows nothing unless hired — mirrored exactly.
-				empty = true
-			}
-		} // end base (non-feed) scoping
-
-		where := ""
-		if empty {
-			where = " WHERE 1 = 0"
-		} else if len(conditions) > 0 {
-			where = " WHERE " + strings.Join(conditions, " AND ")
-		}
+		where, args := projectListScopeWhere(viewer, feed)
 
 		if r.URL.Query().Get("all") == "true" || feed {
 			rows, err := pool.Query(r.Context(), `SELECT `+projectListColumns+` FROM projects p`+where+` ORDER BY p.created_at DESC, p.id DESC LIMIT `+feedLimit(feed)+``, args...)
@@ -677,6 +611,83 @@ func feedLoad(viewer *projectViewer, withBids bool) projectLoad {
 	}
 
 	return spec
+}
+
+// projectListScopeWhere builds the exact WHERE clause (with its leading
+// " WHERE", possibly empty) and args for a project list in the viewer's
+// scope: the bidding-board feed when feed is true, otherwise the caller's
+// own/hired scope. Extracted so the dashboard counts endpoint can count the
+// same scope without drifting from the list it counts.
+func projectListScopeWhere(viewer *projectViewer, feed bool) (string, []any) {
+	conditions := []string{}
+	args := []any{}
+	add := func(condition string, value any) {
+		args = append(args, value)
+		conditions = append(conditions, condition+" $"+strconv.Itoa(len(args)))
+	}
+
+	empty := false
+
+	if feed {
+		feedWhere(&conditions, &args, viewer)
+	} else {
+		switch viewer.role {
+		case "user":
+			add("p.user_id =", viewer.id)
+		case "arsitek", "kontraktor", "notaris":
+			column := map[string]string{
+				"arsitek":    "p.selected_arsitek_id",
+				"kontraktor": "p.selected_kontraktor_id",
+				"notaris":    "p.selected_notaris_id",
+			}[viewer.role]
+			if profile, ok := viewer.profiles[viewer.role]; ok {
+				add(column+" =", profile)
+			} else {
+				empty = true
+			}
+		case "interior", "structural", "mep":
+			column := map[string]string{
+				"interior":   "p.selected_interior_id",
+				"structural": "p.structural_id",
+				"mep":        "p.mep_id",
+			}[viewer.role]
+			profile, ok := viewer.profiles[viewer.role]
+			if ok {
+				conditions = append(conditions, "("+column+" = $"+strconv.Itoa(len(args)+1)+
+					" OR EXISTS (SELECT 1 FROM project_sub_professionals s WHERE s.project_id = p.id AND s.user_id = $"+strconv.Itoa(len(args)+2)+
+					" AND s.status::text IN ('invited','accepted','interviewing','recommended','active')))")
+				args = append(args, profile, viewer.id)
+			} else {
+				conditions = append(conditions, "(1 = 0 OR EXISTS (SELECT 1 FROM project_sub_professionals s WHERE s.project_id = p.id AND s.user_id = $"+strconv.Itoa(len(args)+1)+
+					" AND s.status::text IN ('invited','accepted','interviewing','recommended','active')))")
+				args = append(args, viewer.id)
+			}
+		case "project_manager":
+			if profile, ok := viewer.profiles["project_manager"]; ok {
+				add("p.pm_id =", profile)
+			} else {
+				// No profile: `pm_id = NULL` matches nothing — which is
+				// the right answer, exactly like the controller.
+				conditions = append(conditions, "p.pm_id = NULL")
+			}
+		case "civil", "mechanical", "electrical", "plumbing", "roofing", "finishing", "general":
+			args = append(args, viewer.id)
+			conditions = append(conditions, "EXISTS (SELECT 1 FROM project_sub_professionals s WHERE s.project_id = p.id AND s.user_id = $"+strconv.Itoa(len(args))+
+				" AND s.status::text IN ('invited','accepted','interviewing','recommended','active'))")
+		default:
+			// Admins, suppliers, logistics, unknown roles: "My projects"
+			// shows nothing unless hired — mirrored exactly.
+			empty = true
+		}
+	} // end base (non-feed) scoping
+
+	if empty {
+		return " WHERE 1 = 0", args
+	}
+	if len(conditions) > 0 {
+		return " WHERE " + strings.Join(conditions, " AND "), args
+	}
+	return "", args
 }
 
 // feedWhere appends the bidding-board scope: everyone else's projects,

@@ -10,16 +10,17 @@ const HireProWidget = dynamic(() => import('./widgets/HireProWidget'), { ssr: fa
 const BuyMaterialWidget = dynamic(() => import('./widgets/BuyMaterialWidget'), { ssr: false });
 const VerificationWidget = dynamic(() => import('./widgets/VerificationWidget'), { ssr: false });
 const ShortlistInterviewWidget = dynamic(() => import('./widgets/ShortlistInterviewWidget'), { ssr: false });
-
-import SellHouseWidget from './widgets/SellHouseWidget';
-import ChatWidget from './widgets/ChatWidget';
-import ContractWidget from './widgets/ContractWidget';
-import PhaseTimelineWidget from './widgets/PhaseTimelineWidget';
-import ProjectBoardWidget from './widgets/ProjectBoardWidget';
-import FirmSquadWidget from './widgets/FirmSquadWidget';
-import CheckoutWidget from './widgets/CheckoutWidget';
-import PMScheduleWidget from './widgets/PMScheduleWidget';
-import NotificationWidget from './widgets/NotificationWidget';
+// Every widget is lazy: an article renders exactly one of them, so shipping
+// all seventeen in the help route's first chunk was pure waste.
+const SellHouseWidget = dynamic(() => import('./widgets/SellHouseWidget'), { ssr: false });
+const ChatWidget = dynamic(() => import('./widgets/ChatWidget'), { ssr: false });
+const ContractWidget = dynamic(() => import('./widgets/ContractWidget'), { ssr: false });
+const PhaseTimelineWidget = dynamic(() => import('./widgets/PhaseTimelineWidget'), { ssr: false });
+const ProjectBoardWidget = dynamic(() => import('./widgets/ProjectBoardWidget'), { ssr: false });
+const FirmSquadWidget = dynamic(() => import('./widgets/FirmSquadWidget'), { ssr: false });
+const CheckoutWidget = dynamic(() => import('./widgets/CheckoutWidget'), { ssr: false });
+const PMScheduleWidget = dynamic(() => import('./widgets/PMScheduleWidget'), { ssr: false });
+const NotificationWidget = dynamic(() => import('./widgets/NotificationWidget'), { ssr: false });
 
 /**
  * The widget switch.

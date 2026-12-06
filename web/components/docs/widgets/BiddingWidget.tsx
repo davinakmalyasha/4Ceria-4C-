@@ -27,12 +27,12 @@ export default function BiddingWidget() {
             </div>
 
             <div className="bg-neutral-50 rounded-xl p-4 mb-4 border border-neutral-100">
-                <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Current Bid Proposal</p>
+                <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider">Current Bid Proposal</p>
                 <div className="flex items-center gap-1 mt-1 text-neutral-800">
                     <DollarSign className="w-4 h-4 text-emerald-500" />
                     <span className="text-lg font-black tracking-tight">{formatRupiah(price)}</span>
                 </div>
-                <p className="text-[10px] text-neutral-400 mt-1">Estimasi Waktu: <span className="text-neutral-700 font-bold">14 Hari</span></p>
+                <p className="text-[10px] text-neutral-500 mt-1">Estimasi Waktu: <span className="text-neutral-700 font-bold">14 Hari</span></p>
             </div>
 
             {!accepted ? (

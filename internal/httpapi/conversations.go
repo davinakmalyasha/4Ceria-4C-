@@ -52,6 +52,21 @@ func chatMessageImageURL(value any) any {
 // chatMessageObject renders a hydrated message; `withSender` adds the full
 // user payload the endpoints load.
 func chatMessageObject(ctx context.Context, pool *pgxpool.Pool, byName map[string]any, withSender bool) (*jsonwire.Object, error) {
+	if !withSender {
+		return chatMessageRender(byName, nil, false)
+	}
+	sender, err := fullProfileUserContact(ctx, pool, intPtrDeref(byName["sender_id"]), false, false)
+	if err != nil {
+		return nil, err
+	}
+	return chatMessageRender(byName, sender, true)
+}
+
+// chatMessageRender renders one message with a preloaded sender block. The
+// thread view preloads every distinct sender once (a DM has at most two)
+// instead of querying per message; hasSender=false omits the key entirely,
+// preserving the inbox wire shape.
+func chatMessageRender(byName map[string]any, sender any, hasSender bool) (*jsonwire.Object, error) {
 	entry := jsonwire.NewObject()
 	for _, column := range chatMessageColumns {
 		switch column {
@@ -68,11 +83,7 @@ func chatMessageObject(ctx context.Context, pool *pgxpool.Pool, byName map[strin
 		}
 	}
 	entry.Set("image_url", chatMessageImageURL(byName["image"]))
-	if withSender {
-		sender, err := fullProfileUserContact(ctx, pool, intPtrDeref(byName["sender_id"]), false, false)
-		if err != nil {
-			return nil, err
-		}
+	if hasSender {
 		entry.Set("sender", sender)
 	}
 	return entry, nil
@@ -574,9 +585,26 @@ func ShowConversationHandler(pool *pgxpool.Pool) http.HandlerFunc {
 		}
 		rows.Close()
 
+		// One sender load for the whole page (≤2 distinct senders in a DM),
+		// not one query per message.
+		senderIDs := make([]int64, 0, 2)
+		seenSenders := map[int64]bool{}
+		for _, message := range messages {
+			if id := intPtrDeref(message["sender_id"]); id != 0 && !seenSenders[id] {
+				seenSenders[id] = true
+				senderIDs = append(senderIDs, id)
+			}
+		}
+		senders, err := fullProfileUsersBatch(ctx, pool, senderIDs, false, false)
+		if err != nil {
+			slog.Error("conversation show: senders", "error", err)
+			serverError(w)
+			return
+		}
+
 		out := make([]any, 0, len(messages))
 		for index := len(messages) - 1; index >= 0; index-- {
-			entry, err := chatMessageObject(ctx, pool, messages[index], true)
+			entry, err := chatMessageRender(messages[index], senders[intPtrDeref(messages[index]["sender_id"])], true)
 			if err != nil {
 				slog.Error("conversation show: render", "error", err)
 				serverError(w)

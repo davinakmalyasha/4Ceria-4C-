@@ -21,11 +21,11 @@ export default function CheckoutWidget() {
                 {STEPS.map((s, i) => (
                     <div key={s.label} className="flex items-center gap-1">
                         <div className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition-all ${
-                            i <= step ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-400'
+                            i <= step ? 'bg-neutral-900 text-white' : 'bg-neutral-100 text-neutral-500'
                         }`}>
                             {i < step ? <Check className="w-3 h-3" /> : <s.icon className="w-3 h-3" />}
                         </div>
-                        <span className={`text-[10px] font-bold ${i <= step ? 'text-neutral-800' : 'text-neutral-400'}`}>{s.label}</span>
+                        <span className={`text-[10px] font-bold ${i <= step ? 'text-neutral-800' : 'text-neutral-500'}`}>{s.label}</span>
                         {i < 2 && <ChevronRight className="w-3 h-3 text-neutral-300 ml-1" />}
                     </div>
                 ))}
@@ -38,7 +38,7 @@ export default function CheckoutWidget() {
                         <div key={item.name} className="flex justify-between items-center p-2.5 bg-neutral-50 rounded-xl border border-neutral-100">
                             <div>
                                 <p className="text-xs font-bold text-neutral-800">{item.name}</p>
-                                <p className="text-[10px] text-neutral-400">Qty: {item.qty}</p>
+                                <p className="text-[10px] text-neutral-500">Qty: {item.qty}</p>
                             </div>
                             <span className="text-xs font-extrabold text-neutral-700">{fmt(item.price)}</span>
                         </div>
@@ -50,7 +50,7 @@ export default function CheckoutWidget() {
             {/* Step 2: Shipping */}
             {step === 1 && (
                 <div className="p-3 bg-neutral-50 rounded-xl border border-neutral-100 mb-4 space-y-1.5">
-                    <p className="text-[10px] text-neutral-400 font-bold uppercase tracking-wider">Shipping Details</p>
+                    <p className="text-[10px] text-neutral-500 font-bold uppercase tracking-wider">Shipping Details</p>
                     {[['Total Weight', '1.350 kg'], ['Distance', '12 km'], ['Carrier', 'Truk Engkel'], ['Shipping Fee', fmt(shipping)]].map(([k, v]) => (
                         <div key={k} className="flex justify-between text-xs">
                             <span className="text-neutral-500">{k}</span>

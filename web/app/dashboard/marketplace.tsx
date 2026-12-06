@@ -131,7 +131,7 @@ export function MarketplacePanel({
                     </p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                         {filteredMaterials.length} items · {filteredSuppliers.length} suppliers
                     </span>
                     <Link
@@ -151,6 +151,7 @@ export function MarketplacePanel({
                 {!fixedType && <input type="hidden" name="type" value={mode} />}
                 <input
                     type="search"
+                    aria-label="Search materials or suppliers"
                     name="q"
                     defaultValue={q ?? ''}
                     placeholder="Search materials or suppliers…"
@@ -165,7 +166,7 @@ export function MarketplacePanel({
                 {search && (
                     <Link
                         href={fixedType ? (mode === 'furniture' ? '/dashboard/marketplace-furniture' : '/dashboard/marketplace-materials') : hrefFor({ mode, typeToggle: true })}
-                        className="text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-900"
+                        className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900"
                     >
                         Clear
                     </Link>
@@ -200,7 +201,7 @@ export function MarketplacePanel({
             </nav>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     {mode === 'furniture' ? 'Furniture' : 'Materials'} · {filteredMaterials.length}
                 </h2>
 
@@ -250,21 +251,21 @@ export function MarketplacePanel({
                                         <p className="mt-3 text-sm font-bold text-neutral-900">
                                             {formatIDR(material.price)}
                                             {material.unit && (
-                                                <span className="text-[10px] font-semibold text-neutral-400">
+                                                <span className="text-[10px] font-semibold text-neutral-500">
                                                     {' '}
                                                     / {material.unit}
                                                 </span>
                                             )}
                                         </p>
                                         {material.stock != null && (
-                                            <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                            <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                                 {material.stock} in stock
                                             </p>
                                         )}
                                         {material.supplier?.id && canQuote ? (
                                             <details className="group mt-3 border-t border-neutral-100 pt-3">
                                                 <summary className="cursor-pointer list-none text-[10px] font-black uppercase tracking-wider text-neutral-600 transition hover:text-neutral-900">
-                                                    Request a quote <span className="font-semibold text-neutral-400">from {material.supplier.store_name ?? 'the supplier'}</span>
+                                                    Request a quote <span className="font-semibold text-neutral-500">from {material.supplier.store_name ?? 'the supplier'}</span>
                                                 </summary>
                                             <form action={requestQuote} className="mt-3">
                                                 <input type="hidden" name="supplier_id" value={material.supplier.id} />
@@ -274,7 +275,7 @@ export function MarketplacePanel({
                                                 <input type="hidden" name="unit" value={material.unit ?? 'pcs'} />
                                                 <div className="flex gap-2">
                                                     <label className="block w-20 shrink-0">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                             Qty
                                                         </span>
                                                         <input
@@ -288,7 +289,7 @@ export function MarketplacePanel({
                                                         />
                                                     </label>
                                                     <label className="block min-w-0 flex-1">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                             Delivery address
                                                         </span>
                                                         <input
@@ -316,7 +317,7 @@ export function MarketplacePanel({
                                                 Sign in to request a quote
                                             </Link>
                                         ) : (
-                                            <p className="mt-3 border-t border-neutral-100 pt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                            <p className="mt-3 border-t border-neutral-100 pt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                                 Supplier unavailable — quoting disabled
                                             </p>
                                         )}
@@ -329,7 +330,7 @@ export function MarketplacePanel({
             </section>
 
             <section>
-                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                     Verified Suppliers · {filteredSuppliers.length}
                 </h2>
 
@@ -357,7 +358,7 @@ export function MarketplacePanel({
                                         {supplier.bio}
                                     </p>
                                 )}
-                                <div className="mt-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                <div className="mt-3 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                     <span>{supplier.materials_count ?? 0} materials</span>
                                     <span>
                                         {supplier.reviews_avg_rating ? `★ ${supplier.reviews_avg_rating}` : 'No reviews'}

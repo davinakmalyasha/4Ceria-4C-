@@ -701,7 +701,11 @@ func validateDisputeReply(fields map[string]any, r *http.Request, failures *erro
 	if len(files) > 0 {
 		evidence = files[0]
 		allowed := map[string]bool{"jpg": true, "jpeg": true, "png": true, "webp": true, "pdf": true}
-		if !allowed[evidence.ext] {
+		head := evidence.data
+		if len(head) > 512 {
+			head = head[:512]
+		}
+		if !allowed[evidence.ext] || sniffedTypeMismatch(evidence.ext, detectContentType(head)) {
 			failures.add("evidence", "The evidence field must be a file of type: jpg, jpeg, png, webp, pdf.")
 			evidence = nil
 		} else if evidence.sizeBytes() > 10240*1024 {

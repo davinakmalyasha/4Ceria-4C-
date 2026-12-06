@@ -36,7 +36,8 @@ func TestRequestIDEchoedAndMinted(t *testing.T) {
 	}
 }
 
-// /readyz reports pool observability without changing the readiness verdict.
+// /readyz reports pool observability to loopback callers without changing
+// the readiness verdict; a non-loopback caller sees the verdict only.
 func TestReadyzReportsPoolStats(t *testing.T) {
 	manifest := loadManifest(t)
 	router := NewRouter(manifest, Gates{
@@ -46,8 +47,10 @@ func TestReadyzReportsPoolStats(t *testing.T) {
 		DBStats: func() (int32, int32, int32) { return 20, 17, 3 },
 	})
 
+	loopback := httptest.NewRequest(http.MethodGet, "/readyz", nil)
+	loopback.RemoteAddr = "127.0.0.1:1234"
 	recorder := httptest.NewRecorder()
-	router.ServeHTTP(recorder, httptest.NewRequest(http.MethodGet, "/readyz", nil))
+	router.ServeHTTP(recorder, loopback)
 	if recorder.Code != http.StatusOK {
 		t.Fatalf("GET /readyz answered %d, want 200 when every gate is enforced", recorder.Code)
 	}
@@ -56,6 +59,17 @@ func TestReadyzReportsPoolStats(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Errorf("readyz body missing %s: %s", want, body)
 		}
+	}
+
+	remote := httptest.NewRequest(http.MethodGet, "/readyz", nil)
+	remote.RemoteAddr = "203.0.113.9:1234"
+	recorder = httptest.NewRecorder()
+	router.ServeHTTP(recorder, remote)
+	if recorder.Code != http.StatusOK {
+		t.Fatalf("GET /readyz (remote) answered %d, want 200", recorder.Code)
+	}
+	if strings.Contains(recorder.Body.String(), "pool") {
+		t.Errorf("non-loopback readyz leaked pool stats: %s", recorder.Body.String())
 	}
 }
 

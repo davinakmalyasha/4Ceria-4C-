@@ -23,7 +23,7 @@ export default function SellHouseWidget() {
         <div className="p-4 bg-white rounded-2xl border border-neutral-200 shadow-sm max-w-sm mx-auto my-3 flex flex-col gap-4">
             {/* Input Controllers */}
             <div className="space-y-3.5 bg-neutral-50 p-4 rounded-xl border border-neutral-100">
-                <div className="flex justify-between items-center text-[10px] font-bold text-neutral-400 uppercase">
+                <div className="flex justify-between items-center text-[10px] font-bold text-neutral-500 uppercase">
                     <span>Land Dimensions</span>
                     <span className="text-neutral-700">{width}m × {length}m ({area}m²)</span>
                 </div>
@@ -33,7 +33,7 @@ export default function SellHouseWidget() {
                 </div>
 
                 <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-bold text-neutral-400 uppercase">Ownership Cert</span>
+                    <span className="text-[10px] font-bold text-neutral-500 uppercase">Ownership Cert</span>
                     <select value={cert} onChange={e => setCert(e.target.value)} className="px-2 py-1 bg-white border border-neutral-200 rounded-lg text-xs font-bold focus:outline-none">
                         <option>SHM</option>
                         <option>HGB</option>
@@ -41,7 +41,7 @@ export default function SellHouseWidget() {
                 </div>
 
                 <div className="flex justify-between items-center">
-                    <span className="text-[10px] font-bold text-neutral-400 uppercase">Bedrooms</span>
+                    <span className="text-[10px] font-bold text-neutral-500 uppercase">Bedrooms</span>
                     <div className="flex items-center gap-2">
                         <button onClick={() => setBedrooms(b => Math.max(1, b - 1))} className="p-1 bg-white border border-neutral-200 rounded-lg"><Minus className="w-3 h-3 text-neutral-500" /></button>
                         <span className="text-xs font-extrabold text-neutral-800">{bedrooms}</span>
@@ -59,10 +59,10 @@ export default function SellHouseWidget() {
                     <Home className="w-4 h-4 text-red-500" />
                 </div>
                 <h5 className="font-extrabold text-neutral-800 text-xs mt-2">Modern House {area}m²</h5>
-                <p className="text-[9px] text-neutral-400">{bedrooms} Bedrooms • Fully Furnished • Gated Community</p>
+                <p className="text-[9px] text-neutral-500">{bedrooms} Bedrooms • Fully Furnished • Gated Community</p>
                 <div className="h-px bg-neutral-100 my-2" />
                 <div className="flex justify-between items-end">
-                    <span className="text-[9px] text-neutral-400 font-bold uppercase">Marketplace Price</span>
+                    <span className="text-[9px] text-neutral-500 font-bold uppercase">Marketplace Price</span>
                     <span className="text-sm font-black text-red-500">{formatRupiah(computedPrice)}</span>
                 </div>
             </div>

@@ -34,7 +34,7 @@ export function HireHistoryPanel({ rows }: { rows: HireRow[] }) {
                         The professionals you have hired, and the project each one worked on.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {rows.length} {rows.length === 1 ? 'professional' : 'professionals'}
                 </span>
             </div>
@@ -66,7 +66,7 @@ export function HireHistoryPanel({ rows }: { rows: HireRow[] }) {
                                     <h2 className="text-sm font-black text-neutral-900 truncate">
                                         {row.name ?? 'Professional'}
                                     </h2>
-                                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400 mt-0.5">
+                                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500 mt-0.5">
                                         {titleCase(row.role)}
                                     </p>
                                 </div>
@@ -76,7 +76,7 @@ export function HireHistoryPanel({ rows }: { rows: HireRow[] }) {
                                 {row.project_title ?? 'Project not recorded'}
                             </p>
 
-                            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                 <span>{row.phone ?? 'Phone unlocks after hire'}</span>
                                 <span>{row.hired_at ? row.hired_at.slice(0, 10) : ''}</span>
                             </div>

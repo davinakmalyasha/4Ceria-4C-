@@ -64,18 +64,18 @@ export function ProRegisterForm() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
-                    <label className="block text-sm font-semibold text-neutral-700 mb-2">Company / Full Name</label>
-                    <input type="text" name="name" required className="block w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-[#FF2D20]/20 focus:border-[#FF2D20] sm:text-sm focus:bg-white transition-all shadow-sm" />
+                    <label htmlFor="pro-name" className="block text-sm font-semibold text-neutral-700 mb-2">Company / Full Name</label>
+                    <input id="pro-name" type="text" name="name" required autoComplete="organization" className="block w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-[#FF2D20]/20 focus:border-[#FF2D20] sm:text-sm focus:bg-white transition-all shadow-sm" />
                 </div>
                 <div>
-                    <label className="block text-sm font-semibold text-neutral-700 mb-2">Username</label>
-                    <input type="text" name="username" required className="block w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-[#FF2D20]/20 focus:border-[#FF2D20] sm:text-sm focus:bg-white transition-all shadow-sm" />
+                    <label htmlFor="pro-username" className="block text-sm font-semibold text-neutral-700 mb-2">Username</label>
+                    <input id="pro-username" type="text" name="username" required autoComplete="username" className="block w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-[#FF2D20]/20 focus:border-[#FF2D20] sm:text-sm focus:bg-white transition-all shadow-sm" />
                 </div>
             </div>
 
             <div>
-                <label className="block text-sm font-semibold text-neutral-700 mb-2">Work Email Address</label>
-                <input type="email" name="email" required className="block w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-[#FF2D20]/20 focus:border-[#FF2D20] sm:text-sm focus:bg-white transition-all shadow-sm" />
+                <label htmlFor="pro-email" className="block text-sm font-semibold text-neutral-700 mb-2">Work Email Address</label>
+                <input id="pro-email" type="email" name="email" required autoComplete="email" className="block w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-[#FF2D20]/20 focus:border-[#FF2D20] sm:text-sm focus:bg-white transition-all shadow-sm" />
             </div>
 
             <div>
@@ -88,7 +88,7 @@ export function ProRegisterForm() {
                         return (
                             <label
                                 key={role.id}
-                                className={`relative cursor-pointer rounded-xl border-2 p-2 flex items-center gap-2.5 transition-all ${
+                                className={`relative cursor-pointer rounded-xl border-2 p-2 flex items-center gap-2.5 transition-all focus-within:outline-none focus-within:ring-2 focus-within:ring-[#FF2D20]/60 focus-within:ring-offset-1 ${
                                     isSelected
                                         ? 'border-[#FF2D20] bg-red-50/50 shadow-sm font-medium'
                                         : 'border-neutral-200 bg-white hover:border-neutral-300 hover:bg-neutral-50'
@@ -99,7 +99,7 @@ export function ProRegisterForm() {
                                 </div>
                                 <div className="text-left min-w-0 flex-1">
                                     <div className={`font-bold text-xs truncate ${isSelected ? 'text-[#FF2D20]' : 'text-neutral-700'}`}>{role.label}</div>
-                                    <div className="text-[9px] text-neutral-400 truncate leading-none mt-0.5" title={role.desc}>{role.desc}</div>
+                                    <div className="text-[9px] text-neutral-500 truncate leading-none mt-0.5" title={role.desc}>{role.desc}</div>
                                 </div>
                                 <input
                                     type="radio"
@@ -117,10 +117,11 @@ export function ProRegisterForm() {
 
             {isSubcontractorRole && (
                 <div className="p-4 rounded-xl border-2 border-[#FF2D20]/30 bg-red-50/30">
-                    <label className="block text-xs font-black text-neutral-500 uppercase tracking-wider mb-2">
+                    <label htmlFor="pro-trade" className="block text-xs font-black text-neutral-500 uppercase tracking-wider mb-2">
                         Select Your Specialized Trade Option
                     </label>
                     <select
+                        id="pro-trade"
                         value={roleType}
                         onChange={(e) => {
                             const value = e.target.value as SubcontractorRole;

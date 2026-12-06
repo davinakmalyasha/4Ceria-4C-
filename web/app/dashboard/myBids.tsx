@@ -96,7 +96,7 @@ function BidCard({ bid, user }: { bid: MyBidRow; user: { name?: string; bank_nam
                             (bid.project?.title ?? 'Unknown project')
                         )}
                     </h3>
-                    <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                    <p className="mt-1 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                         {[titleCase(bid.role_type), bid.project?.status ? titleCase(bid.project.status) : null]
                             .filter(Boolean)
                             .join(' · ')}
@@ -111,7 +111,7 @@ function BidCard({ bid, user }: { bid: MyBidRow; user: { name?: string; bank_nam
 
             {bid.proposal && (
                 <div className="mt-4 rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Your proposal</p>
+                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Your proposal</p>
                     <p className="mt-1 text-xs leading-relaxed text-neutral-600 line-clamp-3 italic">
                         &ldquo;{bid.proposal}&rdquo;
                     </p>
@@ -120,12 +120,12 @@ function BidCard({ bid, user }: { bid: MyBidRow; user: { name?: string; bank_nam
 
             <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                         {bid.fee_type === 'percentage' ? 'Estimated fee' : 'Offered price'}
                     </p>
                     <p className="mt-0.5 text-lg font-black text-neutral-900">{priceLabel(bid)}</p>
                 </div>
-                <div className="text-right text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                <div className="text-right text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                     {bid.is_recommended && (
                         <span className="mr-2 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-600">
                             Recommended
@@ -158,16 +158,16 @@ function BidCard({ bid, user }: { bid: MyBidRow; user: { name?: string; bank_nam
                                 </p>
                                 <div className="grid gap-2 sm:grid-cols-2">
                                     <label className="block">
-                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Bank</span>
+                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Bank</span>
                                         <input name="bank_type" required defaultValue={user.bank_name ?? ''} className="mt-1 w-full rounded-lg border border-neutral-200 px-2.5 py-2 text-xs" />
                                     </label>
                                     <label className="block">
-                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Account number</span>
+                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Account number</span>
                                         <input name="bank_account_no" required inputMode="numeric" defaultValue={user.bank_account_number ?? ''} className="mt-1 w-full rounded-lg border border-neutral-200 px-2.5 py-2 text-xs" />
                                     </label>
                                 </div>
                                 <label className="block">
-                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Account holder</span>
+                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Account holder</span>
                                     <input name="bank_account_name" required defaultValue={user.bank_account_name ?? user.name ?? ''} className="mt-1 w-full rounded-lg border border-neutral-200 px-2.5 py-2 text-xs" />
                                 </label>
                                 <SignaturePad />
@@ -207,7 +207,7 @@ function BidCard({ bid, user }: { bid: MyBidRow; user: { name?: string; bank_nam
                     </form>
                     <Link
                         href={`/projects/${projectId}/interviews`}
-                        className="text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-700"
+                        className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-700"
                     >
                         View project →
                     </Link>
@@ -232,7 +232,7 @@ function BidSection({
 }) {
     return (
         <section data-native-section={title}>
-            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                 {title} ({rows.length})
             </h2>
 

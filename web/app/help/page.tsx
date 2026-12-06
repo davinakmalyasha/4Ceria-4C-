@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { sessionToken } from '@/lib/session';
 import { HelpShell } from '@/components/docs/HelpShell';
 
@@ -16,6 +17,8 @@ import { HelpShell } from '@/components/docs/HelpShell';
  * the tab, counts and inbox) and the help centre is not a dashboard tab. The
  * content is identical either way, and `Navbar authed` keeps the account menu.
  */
+export const metadata: Metadata = { title: 'Help centre' };
+
 export default async function HelpPage({
     searchParams,
 }: {

@@ -37,7 +37,7 @@ export function BidForm({
         return (
             <section className="rounded-2xl border border-neutral-200 bg-white p-6">
                 <div className="flex items-center justify-between gap-3">
-                    <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-neutral-400">
+                    <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-neutral-500">
                         <FileText className="h-4 w-4" /> Your proposal
                     </h2>
                     <span className="rounded-full bg-neutral-100 px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-neutral-600">
@@ -66,8 +66,8 @@ export function BidForm({
 
     return (
         <section className="rounded-2xl border border-neutral-200 bg-white p-6">
-            <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-neutral-400">
-                <BadgeCheck className="h-4 w-4 text-[#FD1D1D]" /> Submit a proposal
+            <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-neutral-500">
+                <BadgeCheck className="h-4 w-4 text-[#FF2D20]" /> Submit a proposal
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-neutral-500">
                 State the price, the time you need and what you will deliver. The owner sees this
@@ -90,7 +90,7 @@ export function BidForm({
 
                 <div className="grid gap-3 sm:grid-cols-3">
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                             Price (Rp)
                         </span>
                         <input
@@ -98,11 +98,11 @@ export function BidForm({
                             inputMode="decimal"
                             required
                             placeholder="25000000"
-                            className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#FD1D1D]"
+                            className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#FF2D20]"
                         />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                             Duration
                         </span>
                         <input
@@ -111,17 +111,17 @@ export function BidForm({
                             min={1}
                             defaultValue={4}
                             required
-                            className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#FD1D1D]"
+                            className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm outline-none transition focus:border-[#FF2D20]"
                         />
                     </label>
                     <label className="block">
-                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                             Unit
                         </span>
                         <select
                             name="duration_unit"
                             defaultValue="weeks"
-                            className="mt-1 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-[#FD1D1D]"
+                            className="mt-1 w-full rounded-xl border border-neutral-200 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-[#FF2D20]"
                         >
                             <option value="days">days</option>
                             <option value="weeks">weeks</option>
@@ -133,7 +133,7 @@ export function BidForm({
                 <input type="hidden" name="fee_type" value="fixed" />
 
                 <label className="block">
-                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                         Proposal
                     </span>
                     <textarea
@@ -142,7 +142,7 @@ export function BidForm({
                         rows={5}
                         maxLength={2000}
                         placeholder="Scope, deliverables, assumptions and what you need from the owner…"
-                        className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm leading-relaxed outline-none transition focus:border-[#FD1D1D]"
+                        className="mt-1 w-full rounded-xl border border-neutral-200 px-3 py-2.5 text-sm leading-relaxed outline-none transition focus:border-[#FF2D20]"
                     />
                 </label>
 

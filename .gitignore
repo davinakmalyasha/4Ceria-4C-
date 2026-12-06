@@ -19,6 +19,10 @@ dist/
 .env.*
 !.env.example
 auth.json
+*.pem
+*.key
+*.p12
+*.pfx
 
 # ---------------------------------------------------------------------------
 # OS and editor noise

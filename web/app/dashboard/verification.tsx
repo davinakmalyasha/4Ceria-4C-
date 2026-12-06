@@ -134,7 +134,7 @@ export function VerificationPanel({ user }: { user: User }) {
                 <>
                     <div className="grid gap-5 lg:grid-cols-2">
                         <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                                 Submitted details
                             </h2>
                             {metadata.length === 0 ? (
@@ -157,7 +157,7 @@ export function VerificationPanel({ user }: { user: User }) {
                         </section>
 
                         <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                                 Uploaded documents
                             </h2>
                             {documents.length === 0 ? (
@@ -214,7 +214,7 @@ export function VerificationPanel({ user }: { user: User }) {
 
             <div className="grid gap-5 lg:grid-cols-2">
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                         Why verify your profile?
                     </h2>
                     <ul className="space-y-2 text-xs text-neutral-600 leading-relaxed">
@@ -225,7 +225,7 @@ export function VerificationPanel({ user }: { user: User }) {
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                         Verification checklist
                     </h2>
                     <ul className="space-y-2 text-xs text-neutral-600 leading-relaxed">

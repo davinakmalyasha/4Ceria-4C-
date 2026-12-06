@@ -77,7 +77,7 @@ export function QuotesPanel({
                             : 'Requests for quotation you sent to marketplace suppliers.'}
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {quotes.length} {quotes.length === 1 ? 'quote' : 'quotes'}
                 </span>
             </div>
@@ -103,7 +103,7 @@ export function QuotesPanel({
                             >
                                 <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                        <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                             Quote #{quote.id}
                                         </p>
                                         <h2 className="mt-1 text-sm font-black text-neutral-900">
@@ -125,7 +125,7 @@ export function QuotesPanel({
                                 </div>
 
                                 <div className="mt-4 rounded-xl bg-neutral-50 border border-neutral-100 px-4 py-3">
-                                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                    <p className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                         Items
                                     </p>
                                     <ul className="mt-1 space-y-1 text-xs text-neutral-700">
@@ -135,7 +135,7 @@ export function QuotesPanel({
                                                 {item.qty ?? 0}× {item.name ?? 'Material'}
                                                 {item.unit ? ` ${item.unit}` : ''}
                                                 {item.price_at_quote != null && (
-                                                    <span className="text-neutral-400">
+                                                    <span className="text-neutral-500">
                                                         {' '}
                                                         · {formatIDR(item.price_at_quote)}
                                                     </span>
@@ -147,7 +147,7 @@ export function QuotesPanel({
 
                                 <dl className="mt-4 grid gap-3 text-xs sm:grid-cols-2">
                                     <div>
-                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                             Delivery site
                                         </dt>
                                         <dd className="mt-0.5 text-neutral-700">
@@ -156,13 +156,13 @@ export function QuotesPanel({
                                         </dd>
                                     </div>
                                     <div>
-                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                        <dt className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                             Total
                                         </dt>
                                         <dd className="mt-0.5 font-bold text-neutral-900">
                                             {formatIDR(quote.total_amount)}
                                             {quote.shipping_cost && Number(quote.shipping_cost) > 0 && (
-                                                <span className="text-[10px] font-semibold text-neutral-400">
+                                                <span className="text-[10px] font-semibold text-neutral-500">
                                                     {' '}+ {formatIDR(quote.shipping_cost)} shipping
                                                 </span>
                                             )}
@@ -170,7 +170,7 @@ export function QuotesPanel({
                                     </div>
                                 </dl>
 
-                                <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                <p className="mt-3 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                     {quote.delivery_method ?? 'Supplier Fleet'}
                                     {quote.created_at ? ` · ${quote.created_at.slice(0, 10)}` : ''}
                                 </p>
@@ -188,15 +188,15 @@ export function QuotesPanel({
                                                 <form action={requestQuotePayment} className="grid gap-2 sm:grid-cols-4 items-end">
                                                     <input type="hidden" name="quote_id" value={quote.id} />
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Shipping</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Shipping</span>
                                                         <input name="shipping_cost" required defaultValue={quote.shipping_cost ?? '0'} inputMode="decimal" className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Method</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Method</span>
                                                         <input name="delivery_method" required defaultValue={quote.delivery_method ?? 'Supplier Fleet'} className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Weight</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Weight</span>
                                                         <input name="total_weight" defaultValue={quote.total_weight ?? ''} className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <button type="submit" className="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[10px] font-black uppercase tracking-wider hover:bg-neutral-700">
@@ -224,19 +224,19 @@ export function QuotesPanel({
                                                 <form action={approveQuote} className="grid gap-2 sm:grid-cols-5 items-end">
                                                     <input type="hidden" name="quote_id" value={quote.id} />
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Shipping</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Shipping</span>
                                                         <input name="shipping_cost" defaultValue={quote.shipping_cost ?? '0'} inputMode="decimal" className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Method</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Method</span>
                                                         <input name="delivery_method" defaultValue={quote.delivery_method ?? 'Supplier Fleet'} className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Weight</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Weight</span>
                                                         <input name="total_weight" defaultValue={quote.total_weight ?? ''} className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <label className="block">
-                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Notes</span>
+                                                        <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Notes</span>
                                                         <input name="notes" className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                     </label>
                                                     <button type="submit" className="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[10px] font-black uppercase tracking-wider hover:bg-neutral-700">
@@ -253,15 +253,15 @@ export function QuotesPanel({
                                                     <form action={postQuoteDeliveryJob} className="mt-2 grid gap-2 sm:grid-cols-4 items-end">
                                                         <input type="hidden" name="quote_id" value={quote.id} />
                                                         <label className="block">
-                                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Courier fee</span>
+                                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Courier fee</span>
                                                             <input name="shipping_cost" required defaultValue={quote.shipping_cost ?? '0'} inputMode="decimal" className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                         </label>
                                                         <label className="block">
-                                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Total weight</span>
+                                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Total weight</span>
                                                             <input name="total_weight" defaultValue={quote.total_weight ?? ''} className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                         </label>
                                                         <label className="block">
-                                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Internal notes</span>
+                                                            <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Internal notes</span>
                                                             <input name="internal_notes" className="mt-1 w-full rounded-lg border border-neutral-200 px-2 py-1.5 text-xs" />
                                                         </label>
                                                         <button type="submit" className="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[10px] font-black uppercase tracking-wider hover:bg-neutral-700">
@@ -276,7 +276,7 @@ export function QuotesPanel({
                                             <form action={uploadQuoteProof} className="flex flex-wrap items-end gap-2">
                                                 <input type="hidden" name="quote_id" value={quote.id} />
                                                 <label className="block">
-                                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">Transfer receipt</span>
+                                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">Transfer receipt</span>
                                                     <UploadInput name="payment_proof" required accept=".jpg,.jpeg,.png,.webp,.pdf" maxMB={5} className="mt-1 block text-xs text-neutral-600 file:mr-2 file:rounded-lg file:border-0 file:bg-neutral-900 file:px-2 file:py-1.5 file:text-[9px] file:font-black file:uppercase file:tracking-wider file:text-white" />
                                                 </label>
                                                 <button type="submit" className="px-3 py-1.5 rounded-lg bg-neutral-900 text-white text-[10px] font-black uppercase tracking-wider hover:bg-neutral-700">

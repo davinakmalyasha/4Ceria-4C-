@@ -43,7 +43,7 @@ export default async function AdminVerificationLogsPage({
             <div className="overflow-hidden rounded-2xl border border-neutral-200 bg-white">
                 <table className="w-full border-collapse text-left">
                     <thead>
-                        <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                        <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                             <th className="px-6 py-3.5">Professional / store</th>
                             <th className="px-6 py-3.5">Role</th>
                             <th className="px-6 py-3.5">Status</th>
@@ -89,7 +89,7 @@ export default async function AdminVerificationLogsPage({
                                                     &ldquo;{row.rejection_reason || 'No reason provided.'}&rdquo;
                                                 </span>
                                             ) : (
-                                                <span className="text-xs font-medium text-neutral-400">
+                                                <span className="text-xs font-medium text-neutral-500">
                                                     Account verified successfully
                                                 </span>
                                             )}

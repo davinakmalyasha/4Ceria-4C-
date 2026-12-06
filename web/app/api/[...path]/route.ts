@@ -37,6 +37,26 @@ export const dynamic = 'force-dynamic';
 const METHODS_WITHOUT_BODY = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 async function forward(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
+    // CSRF: the session cookie is SameSite=Lax, which stops cross-site POSTs
+    // from compliant browsers but not same-site (subdomain) ones. A mutating
+    // request that carries an Origin header from another host is refused
+    // here, before any token is attached. Requests without Origin (curl,
+    // server-to-server) hold no ambient credential to abuse.
+    if (!METHODS_WITHOUT_BODY.has(request.method)) {
+        const origin = request.headers.get('origin');
+        if (origin) {
+            let originHost = '';
+            try {
+                originHost = new URL(origin).host;
+            } catch {
+                originHost = '';
+            }
+            if (originHost !== (request.headers.get('host') ?? '')) {
+                return NextResponse.json({ message: 'Forbidden.' }, { status: 403 });
+            }
+        }
+    }
+
     const { path } = await context.params;
 
     const declared = Number.parseInt(request.headers.get('content-length') ?? '0', 10);
@@ -105,6 +125,14 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
 
     if (responseType) {
         outgoing.set('Content-Type', responseType);
+    }
+
+    // Conditional requests survive the proxy: a stale ETag is worse than none.
+    for (const name of ['ETag', 'Cache-Control']) {
+        const value = response.headers.get(name);
+        if (value) {
+            outgoing.set(name, value);
+        }
     }
 
     return new Response(response.body, {

@@ -23,7 +23,7 @@ export default function ShortlistInterviewWidget() {
                 <span className="text-[10px] bg-indigo-50 text-indigo-600 font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider">
                     Interactive Tutorial
                 </span>
-                <span className="text-xs text-neutral-400 font-bold">
+                <span className="text-xs text-neutral-500 font-bold">
                     Step {step} of 3
                 </span>
             </div>
@@ -46,7 +46,7 @@ export default function ShortlistInterviewWidget() {
                         <div className="p-4 bg-neutral-50 rounded-2xl border border-neutral-100 flex items-center justify-between">
                             <div>
                                 <h5 className="font-extrabold text-neutral-800 text-xs">Aisha Project Management</h5>
-                                <p className="text-[10px] text-neutral-400 mt-0.5">Initial Bid: {formatCurrency(10000000)}</p>
+                                <p className="text-[10px] text-neutral-500 mt-0.5">Initial Bid: {formatCurrency(10000000)}</p>
                             </div>
                             <span className="text-[9px] font-black uppercase bg-neutral-200 text-neutral-600 px-2 py-0.5 rounded">
                                 Pending
@@ -78,8 +78,8 @@ export default function ShortlistInterviewWidget() {
 
                         {/* Workspace Sidebar Mock */}
                         <div className="p-3 bg-neutral-50 rounded-2xl border border-neutral-100 space-y-1.5 text-[10px] font-bold text-neutral-500">
-                            <p className="text-[8px] text-neutral-400 uppercase tracking-widest px-1">Workspace Mock Menu</p>
-                            <div className="flex items-center justify-between px-2 py-1 bg-neutral-100 rounded text-neutral-400">
+                            <p className="text-[8px] text-neutral-500 uppercase tracking-widest px-1">Workspace Mock Menu</p>
+                            <div className="flex items-center justify-between px-2 py-1 bg-neutral-100 rounded text-neutral-500">
                                 <span>Overview</span>
                                 <Lock size={10} />
                             </div>
@@ -87,7 +87,7 @@ export default function ShortlistInterviewWidget() {
                                 <span>Tendering Hub</span>
                                 <Unlock size={10} className="text-emerald-450" />
                             </div>
-                            <div className="flex items-center justify-between px-2 py-1 bg-neutral-100 rounded text-neutral-400">
+                            <div className="flex items-center justify-between px-2 py-1 bg-neutral-100 rounded text-neutral-500">
                                 <span>Process</span>
                                 <Lock size={10} />
                             </div>
@@ -178,7 +178,7 @@ export default function ShortlistInterviewWidget() {
 
                         {/* Unlocked Workspace Mock */}
                         <div className="p-3 bg-neutral-50 rounded-2xl border border-neutral-100 space-y-1.5 text-[10px] font-bold text-neutral-800">
-                            <p className="text-[8px] text-neutral-400 uppercase tracking-widest px-1">Workspace Mock Menu</p>
+                            <p className="text-[8px] text-neutral-500 uppercase tracking-widest px-1">Workspace Mock Menu</p>
                             <div className="flex items-center justify-between px-2 py-1 bg-white border border-neutral-100 rounded text-neutral-700">
                                 <span>Overview</span>
                                 <Check size={10} className="text-emerald-500" />

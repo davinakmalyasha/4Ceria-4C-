@@ -51,13 +51,13 @@ export default function NotificationWidget() {
                     }`}>
                         <n.icon className={`w-4 h-4 ${n.iconColor} mt-0.5 shrink-0`} />
                         <div className="flex-1 min-w-0">
-                            <p className={`text-xs leading-snug ${n.read ? 'text-neutral-400' : 'text-neutral-800 font-bold'}`}>
+                            <p className={`text-xs leading-snug ${n.read ? 'text-neutral-500' : 'text-neutral-800 font-bold'}`}>
                                 {n.msg}
                             </p>
-                            <p className="text-[10px] text-neutral-400 mt-0.5">{n.time}</p>
+                            <p className="text-[10px] text-neutral-500 mt-0.5">{n.time}</p>
                         </div>
                         {!n.read && (
-                            <button onClick={() => markRead(n.id)} className="text-[9px] text-neutral-400 hover:text-neutral-600 font-bold shrink-0 mt-0.5">
+                            <button onClick={() => markRead(n.id)} className="text-[9px] text-neutral-500 hover:text-neutral-600 font-bold shrink-0 mt-0.5">
                                 Read
                             </button>
                         )}

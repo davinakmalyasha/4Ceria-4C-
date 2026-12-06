@@ -251,6 +251,8 @@ export async function DashboardView({
     let user: User;
     let projects: unknown[] = [];
     let projectFeed: unknown[] = [];
+    /** Badge counts from /me/counts for tabs that do not fetch the lists. */
+    let dashboardCounts: { active_projects?: number; feed_count?: number; my_bids_pending?: number } | null = null;
     let myBids: unknown[] = [];
     let hiredProfessionals: unknown[] = [];
     let collection: unknown[] = [];
@@ -275,6 +277,7 @@ export async function DashboardView({
     let unreadNotifications = 0;
     /** Marketplace order/quote history. */
     let materialOrders: MaterialOrderRow[] = [];
+    let materialOrdersMeta: { total: number; current_page: number; last_page: number } | null = null;
     let materialQuotes: MaterialQuoteRow[] = [];
     /** Find Engineers stacks the two specialist directories. */
     let findEngineersStructural: DirectoryRow[] = [];
@@ -328,31 +331,60 @@ export async function DashboardView({
     };
 
     try {
-        const me = await apiFetch<{ data: User }>('/me');
-        user = me.data;
-
         // The header renders on every authenticated dashboard route, so its
         // inbox and the shell's conversation list are page-wide calls rather
         // than post-hydration fetches. Everything the shell needs starts at
-        // once; only tab-specific data waits behind this batch.
+        // once — /me included; only the bids-vs-hire-history slot actually
+        // depends on the role /me returns, and only tab-specific data waits
+        // behind this batch.
+        const mePromise = apiFetch<{ data: User }>('/me');
+        const notificationsPromise = Promise.all([
+            apiFetch<{ data: NotificationRow[] }>('/notifications'),
+            apiFetch<{ unread_notifications?: number }>('/me/unread-summary'),
+        ]).catch(() => null);
+        const inboxPromise = apiFetch<{ data: ConversationRow[] }>('/conversations').catch(() => null);
+        // Badge counts are three COUNT queries server-side; the full project
+        // and bid lists are only fetched on the tabs that actually render
+        // them (overview, management, my-projects/projects, my-bids,
+        // hire-history). Every other tab pays counts, not payloads.
+        const countsPromise = apiFetch<{
+            active_projects?: number;
+            feed_count?: number;
+            my_bids_pending?: number;
+        }>('/me/counts').catch(() => null);
+
+        const me = await mePromise;
+        user = me.data;
+
         const isPlainUser = user.role_type === 'user';
         // `my-bids` is a professional screen, but a plain user who opens it must
         // still get the pipeline call rather than the hire-history one.
         const wantsBids = !isPlainUser || activeTab === 'my-bids';
 
-        const [notificationResult, projectsResponse, feedResponse, third, inboxResult] =
-            await Promise.all([
-                Promise.all([
-                    apiFetch<{ data: NotificationRow[] }>('/notifications'),
-                    apiFetch<{ unread_notifications?: number }>('/me/unread-summary'),
-                ]).catch(() => null),
-                apiFetch<{ data: unknown[] }>('/projects?all=true'),
-                apiFetch<{ data: unknown[] }>('/projects?feed=true'),
-                wantsBids
+        const needsProjects = activeTab === 'overview' || activeTab === 'management' || (activeTab === 'projects' && isPlainUser);
+        const needsFeed = activeTab === 'overview' || (activeTab === 'projects' && !isPlainUser);
+        const projectsPromise = needsProjects ? apiFetch<{ data: unknown[] }>('/projects?all=true') : Promise.resolve(null);
+        const feedPromise = needsFeed ? apiFetch<{ data: unknown[] }>('/projects?feed=true') : Promise.resolve(null);
+        // The overview's own stats (hire records / my bids) read the same
+        // arrays as their dedicated tabs, so those three tabs fetch lists;
+        // every other tab's badges come from /me/counts above.
+        const thirdPromise =
+            activeTab === 'my-bids' || activeTab === 'hire-history' || activeTab === 'overview'
+                ? wantsBids
                     ? apiFetch<{ data: unknown[] }>('/my-bids')
-                    : apiFetch<{ data: unknown[] }>('/hire-history'),
-                apiFetch<{ data: ConversationRow[] }>('/conversations').catch(() => null),
+                    : apiFetch<{ data: unknown[] }>('/hire-history')
+                : Promise.resolve(null);
+
+        const [notificationResult, projectsResponse, feedResponse, third, inboxResult, countsResult] =
+            await Promise.all([
+                notificationsPromise,
+                projectsPromise,
+                feedPromise,
+                thirdPromise,
+                inboxPromise,
+                countsPromise,
             ]);
+        dashboardCounts = countsResult;
 
         if (notificationResult) {
             headerNotifications = notificationResult[0].data ?? [];
@@ -362,13 +394,19 @@ export async function DashboardView({
             chatConversations = inboxResult.data ?? [];
         }
 
-        projects = projectsResponse.data ?? [];
-        projectFeed = feedResponse.data ?? [];
+        if (projectsResponse) {
+            projects = projectsResponse.data ?? [];
+        }
+        if (feedResponse) {
+            projectFeed = feedResponse.data ?? [];
+        }
 
-        if (wantsBids) {
-            myBids = third.data ?? [];
-        } else {
-            hiredProfessionals = third.data ?? [];
+        if (third) {
+            if (wantsBids) {
+                myBids = third.data ?? [];
+            } else {
+                hiredProfessionals = third.data ?? [];
+            }
         }
 
         const collectionUrl = collectionForTab[activeTab];
@@ -558,8 +596,19 @@ export async function DashboardView({
 
         if (activeTab === 'orders' || activeTab === 'material-orders') {
             try {
-                const response = await apiFetch<{ data: MaterialOrderRow[] }>('/material-orders');
+                const wanted = Math.max(1, Number.parseInt(page ?? '1', 10) || 1);
+                const response = await apiFetch<{
+                    data: MaterialOrderRow[];
+                    meta?: { total?: number; current_page?: number; last_page?: number };
+                }>(`/material-orders?page=${wanted}&per_page=20`);
                 materialOrders = response.data ?? [];
+                if (response.meta && typeof response.meta.total === 'number') {
+                    materialOrdersMeta = {
+                        total: response.meta.total,
+                        current_page: response.meta.current_page ?? 1,
+                        last_page: response.meta.last_page ?? 1,
+                    };
+                }
             } catch {
                 // The panel renders its empty state if the list fails.
             }
@@ -862,7 +911,7 @@ export async function DashboardView({
             />
         );
     } else if (activeTab === 'orders' || activeTab === 'material-orders') {
-        nativeTab = <OrdersPanel orders={materialOrders} viewerRole={user.role_type} error={error} />;
+        nativeTab = <OrdersPanel orders={materialOrders} viewerRole={user.role_type} error={error} pageMeta={materialOrdersMeta} />;
     } else if (activeTab === 'quotes') {
         nativeTab = <QuotesPanel quotes={materialQuotes} viewerRole={user.role_type} error={error} />;
     } else if (activeTab === 'find-engineers') {
@@ -947,16 +996,24 @@ export async function DashboardView({
         nativeTab = <DirectoryPanel rows={collection as never[]} title={titleCase(activeTab)} />;
     }
 
-    const activeProjectCount = (projects as { status?: string }[]).filter(
+    const isPlainUser = user.role_type === 'user';
+    const fetchedActiveCount = (projects as { status?: string }[]).filter(
         (project) => project.status !== 'completed' && project.status !== 'cancelled',
     ).length;
-    const isPlainUser = user.role_type === 'user';
+    const needsProjectList = activeTab === 'overview' || activeTab === 'management' || (activeTab === 'projects' && isPlainUser);
+    const needsFeedList = activeTab === 'overview' || (activeTab === 'projects' && !isPlainUser);
+    const activeProjectCount = needsProjectList ? fetchedActiveCount : (dashboardCounts?.active_projects ?? fetchedActiveCount);
     const navCounts: Record<string, number> = {
-        projects: isPlainUser ? activeProjectCount : projectFeed.length,
+        projects: isPlainUser
+            ? activeProjectCount
+            : needsFeedList
+              ? projectFeed.length
+              : (dashboardCounts?.feed_count ?? projectFeed.length),
         management: activeProjectCount,
-        'my-bids': (myBids as { status?: string }[]).filter(
-            (bid) => bid.status === 'pending' || bid.status === 'invited',
-        ).length,
+        'my-bids':
+            activeTab === 'my-bids'
+                ? (myBids as { status?: string }[]).filter((bid) => bid.status === 'pending' || bid.status === 'invited').length
+                : (dashboardCounts?.my_bids_pending ?? 0),
         'my-houses': activeTab === 'my-houses' ? collection.length : 0,
     };
 

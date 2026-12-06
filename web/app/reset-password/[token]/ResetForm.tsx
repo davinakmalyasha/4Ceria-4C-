@@ -39,7 +39,7 @@ export function ResetForm({ token, email }: { token: string; email: string }) {
                     id="password"
                     name="password"
                     showStrength
-                    inputClassName="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm transition-all placeholder:text-neutral-400 focus:border-[#FD1D1D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
+                    inputClassName="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm transition-all placeholder:text-neutral-500 focus:border-[#FF2D20] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
                 />
             </div>
 
@@ -51,7 +51,7 @@ export function ResetForm({ token, email }: { token: string; email: string }) {
                     id="password_confirmation"
                     name="password_confirmation"
                     placeholder="Repeat the password"
-                    inputClassName="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm transition-all placeholder:text-neutral-400 focus:border-[#FD1D1D] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
+                    inputClassName="block w-full rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3 pr-11 text-sm transition-all placeholder:text-neutral-500 focus:border-[#FF2D20] focus:bg-white focus:outline-none focus:ring-2 focus:ring-red-500/15"
                 />
             </div>
 
@@ -64,7 +64,7 @@ export function ResetForm({ token, email }: { token: string; email: string }) {
                 {pending ? 'Updating…' : 'Set new password'}
             </button>
 
-            <p className="text-center text-xs text-neutral-400">
+            <p className="text-center text-xs text-neutral-500">
                 This also signs out every other device using the old password.
             </p>
         </form>

@@ -5,8 +5,9 @@ import { apiOrigin, sessionToken } from '@/lib/session';
  * Same-origin storage proxy.
  *
  * The API origin stays server-side; the browser only ever sees `/storage/...`.
- * Public files pass through, private files carry either a signed query string
- * or the session cookie, which this handler turns into a bearer token.
+ * Public files pass through. Private files carry a short-lived signed query
+ * string (the API signs every private URL it emits); the session token is
+ * still attached for continuity, but the signature is the authorization.
  */
 export const dynamic = 'force-dynamic';
 

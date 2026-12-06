@@ -32,7 +32,7 @@ export default function HireProWidget() {
                 </div>
                 <div className="grow">
                     <h4 className="font-extrabold text-neutral-800 text-xs">Budi Santoso, S.Ars</h4>
-                    <p className="text-[9px] text-neutral-400 font-bold">Principal Architect • Jakarta</p>
+                    <p className="text-[9px] text-neutral-500 font-bold">Principal Architect • Jakarta</p>
                 </div>
                 <div className="flex items-center gap-0.5 bg-amber-50 text-amber-500 px-2 py-0.5 rounded-full text-[9px] font-black shrink-0">
                     <Star className="w-3 h-3 fill-amber-400" /> 4.9
@@ -52,7 +52,7 @@ export default function HireProWidget() {
                         exit={{ height: 0, opacity: 0 }}
                         className="mt-4 border-t border-neutral-100 pt-3 space-y-2 bg-neutral-50 p-2.5 rounded-xl border"
                     >
-                        <p className="text-[8px] font-extrabold uppercase text-neutral-400 tracking-wider">Live Chat Simulation</p>
+                        <p className="text-[8px] font-extrabold uppercase text-neutral-500 tracking-wider">Live Chat Simulation</p>
                         <div className="max-h-[100px] overflow-y-auto space-y-1.5 scrollbar-none pr-1">
                             {messages.map((m, idx) => (
                                 <div key={idx} className={`flex ${m.sender === 'client' ? 'justify-end' : 'justify-start'}`}>

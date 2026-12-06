@@ -14,7 +14,9 @@ import (
 // MATERIAL ORDERS — the supplier-side fulfilment record.
 //
 //   - GET material-orders: the buyer's own orders, plus (for a supplier
-//     account) the orders addressed to their store. Newest first, no limit.
+//     account) the orders addressed to their store. Newest first, paginated
+//     (?page=&per_page=, default 20/max 100) with links+meta like the
+//     project lists.
 //     Each row carries supplier / user / project / items.material / review /
 //     deliveryJob.logistics.phoneNumber.
 //   - GET material-orders/{order}: buyer or the order's supplier only (403
@@ -377,22 +379,44 @@ func MaterialOrdersIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			return
 		}
 
-		query := `SELECT ` + materialOrderSelectList() + ` FROM material_orders`
+		where := " WHERE user_id = $1"
 		args := []any{viewer.id}
 		if viewer.role == "supplier" {
 			var supplierID int64
 			if err := pool.QueryRow(ctx, `SELECT id FROM suppliers WHERE user_id = $1`, viewer.id).Scan(&supplierID); err == nil && supplierID != 0 {
 				args = append(args, supplierID)
-				query += ` WHERE user_id = $1 OR supplier_id = $2`
-			} else {
-				query += ` WHERE user_id = $1`
+				where = " WHERE user_id = $1 OR supplier_id = $2"
 			}
-		} else {
-			query += ` WHERE user_id = $1`
 		}
-		query += ` ORDER BY created_at DESC, id ASC`
 
-		rows, err := pool.Query(ctx, query, args...)
+		// Paginated like the project lists: every row carries supplier/
+		// user/project/item relations, so the page size bounds the payload
+		// (default 20, max 100) instead of an unbounded history list.
+		currentPage := pageParam(r)
+		perPage := 20
+		if raw := r.URL.Query().Get("per_page"); raw != "" {
+			if parsed, perr := strconv.Atoi(raw); perr == nil && parsed > 0 {
+				perPage = parsed
+				if perPage > 100 {
+					perPage = 100
+				}
+			}
+		}
+		offset := (currentPage - 1) * perPage
+
+		var total int64
+		if err := pool.QueryRow(ctx, `SELECT count(*) FROM material_orders`+where, args...).Scan(&total); err != nil {
+			slog.Error("orders: count", "error", err)
+			gateError(w, err)
+			return
+		}
+
+		pageArgs := append(append([]any{}, args...), perPage, offset)
+		query := `SELECT ` + materialOrderSelectList() + ` FROM material_orders` + where +
+			` ORDER BY created_at DESC, id ASC LIMIT $` + strconv.Itoa(len(pageArgs)-1) +
+			` OFFSET $` + strconv.Itoa(len(pageArgs))
+
+		rows, err := pool.Query(ctx, query, pageArgs...)
 		if err != nil {
 			slog.Error("orders: query", "error", err)
 			gateError(w, err)
@@ -430,9 +454,13 @@ func MaterialOrdersIndexHandler(pool *pgxpool.Pool) http.HandlerFunc {
 			out = append(out, entry)
 		}
 
+		baseURL := requestBaseURL(r)
+
 		payload := jsonwire.NewObject()
 		payload.Set("success", true)
 		payload.Set("data", out)
+		payload.Set("links", pageLinksSummary(baseURL, "", currentPage, lastPage(int(total), perPage)))
+		payload.Set("meta", directoryMeta(int(total), perPage, currentPage, basePathOf(baseURL), "", out))
 		writeJSON(w, http.StatusOK, payload)
 	}
 }

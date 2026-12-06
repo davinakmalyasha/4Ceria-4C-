@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { Briefcase, CheckCircle2 } from 'lucide-react';
@@ -57,6 +58,8 @@ async function currentUser(token: string): Promise<Me | null> {
     return body.data;
 }
 
+export const metadata: Metadata = { title: 'Register as a professional' };
+
 export default async function ProfessionalRegisterPage() {
     const token = await sessionToken();
     const user = token ? await currentUser(token) : null;
@@ -72,15 +75,14 @@ export default async function ProfessionalRegisterPage() {
                 <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FF2D20]/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
 
                 <div className="relative z-10 w-full max-w-sm">
-                    <Link href="/" className="text-2xl font-black tracking-tighter text-white inline-flex items-center gap-2">
-                        <div className="w-8 h-8 bg-[#FF2D20] rounded-lg flex items-center justify-center">
-                            <Briefcase className="w-4 h-4 text-white" />
-                        </div>
+                    <Link href="/" aria-label="4CPro home" className="text-2xl font-black tracking-tighter text-white inline-flex items-center gap-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src="/assets/Logo4C.png" alt="" className="h-9 w-9" width={36} height={36} />
                         4C<span className="text-[#FF2D20]">Pro</span>
                     </Link>
 
                     <div className="mt-20">
-                        <h2 className="text-3xl font-bold leading-snug">Become a verified professional.</h2>
+                        <p className="text-3xl font-bold leading-snug">Become a verified professional.</p>
                         <ul className="mt-8 space-y-6">
                             {BENEFITS.map((text, i) => (
                                 <li key={i} className="flex items-start gap-4">
@@ -101,10 +103,9 @@ export default async function ProfessionalRegisterPage() {
             <div className="w-full lg:w-2/3 flex flex-col justify-center items-center p-6 sm:p-12 relative">
                 <div className="w-full max-w-xl">
                     <div className="mb-10 lg:hidden">
-                        <Link href="/" className="text-2xl font-black tracking-tighter text-neutral-900 inline-flex items-center gap-2">
-                            <div className="w-8 h-8 bg-[#FF2D20] rounded-lg">
-                                <Briefcase className="w-full h-full text-white p-1.5" />
-                            </div>
+                        <Link href="/" aria-label="4CPro home" className="text-2xl font-black tracking-tighter text-neutral-900 inline-flex items-center gap-2">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img src="/assets/Logo4C.png" alt="" className="h-9 w-9" width={36} height={36} />
                             4C<span className="text-[#FF2D20]">Pro</span>
                         </Link>
                     </div>
@@ -114,7 +115,7 @@ export default async function ProfessionalRegisterPage() {
                             <div className="w-16 h-16 bg-red-100 text-[#FF2D20] rounded-full flex items-center justify-center mx-auto mb-6">
                                 <Briefcase size={32} />
                             </div>
-                            <h2 className="text-2xl font-bold text-gray-900 mb-2">Partner Portal</h2>
+                            <h1 className="text-2xl font-bold text-gray-900 mb-2">Partner Portal</h1>
                             <p className="text-gray-600 mb-8 leading-relaxed">
                                 You are currently logged in as a standard user (<span className="font-medium text-gray-900">{user.email}</span>). To register a partner account, please sign out of your personal account first.
                             </p>

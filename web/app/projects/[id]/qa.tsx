@@ -94,7 +94,7 @@ export function QaPanel({
                         Project questions and answers, visible to the project team.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {threads.length} {threads.length === 1 ? 'thread' : 'threads'} · {replies.length}{' '}
                     {replies.length === 1 ? 'reply' : 'replies'} · {participants.size} participants
                 </span>
@@ -111,7 +111,7 @@ export function QaPanel({
                 className="bg-white rounded-2xl border border-neutral-200 p-5 mb-8"
             >
                 <input type="hidden" name="project_id" value={projectId} />
-                <label htmlFor="qa-message" className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <label htmlFor="qa-message" className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     Ask the project team
                 </label>
                 <textarea
@@ -151,7 +151,7 @@ export function QaPanel({
                                             <p className="text-sm font-black text-neutral-900">
                                                 {thread.user?.name ?? 'User'}
                                             </p>
-                                            <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                            <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                                 {formatDate(thread.created_at)}
                                             </p>
                                         </div>
@@ -171,7 +171,7 @@ export function QaPanel({
                                                         <p className="text-xs font-black text-neutral-800">
                                                             {reply.user?.name ?? 'User'}
                                                         </p>
-                                                        <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                                        <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                                             {formatDate(reply.created_at)}
                                                         </p>
                                                     </div>

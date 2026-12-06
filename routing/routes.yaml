@@ -9,7 +9,7 @@
 
 'meta':
   'updated_at': '2026-11-23T00:00:00+00:00'
-  'api_route_count': 325
+  'api_route_count': 326
   'public_route_count': 20
   'admin_route_count': 18
 'routes':
@@ -1163,6 +1163,17 @@
     'methods':
       - 'POST'
     'uri': 'api/me/professional'
+    'auth': 'authenticated'
+    'throttle': null
+    'gates':
+      'middleware':
+        - 'api'
+        - 'auth'
+        - 'freeze_pending_termination'
+  - 'id': 'get.api.me.counts'
+    'methods':
+      - 'GET'
+    'uri': 'api/me/counts'
     'auth': 'authenticated'
     'throttle': null
     'gates':

@@ -157,26 +157,26 @@ export function OverviewPanel({ project, bidSlot }: { project: ProjectPayload; b
     return (
         <div className="grid gap-5 lg:grid-cols-3">
             <section className="lg:col-span-2 bg-white rounded-2xl border border-neutral-200 p-6">
-                <h2 className="text-sm font-black uppercase tracking-wider text-neutral-400">Brief</h2>
+                <h2 className="text-sm font-black uppercase tracking-wider text-neutral-500">Brief</h2>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-700 whitespace-pre-line">
                     {project.description || 'No brief has been written yet.'}
                 </p>
 
                 <dl className="mt-6 grid grid-cols-2 gap-4 text-sm">
                     <div>
-                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Owner</dt>
+                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Owner</dt>
                         <dd className="mt-1 font-semibold text-neutral-800">{project.owner?.name ?? '—'}</dd>
                     </div>
                     <div>
-                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Project manager</dt>
+                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Project manager</dt>
                         <dd className="mt-1 font-semibold text-neutral-800">{project.project_manager?.nama ?? 'Not assigned'}</dd>
                     </div>
                     <div>
-                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Deadline</dt>
+                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Deadline</dt>
                         <dd className="mt-1 font-semibold text-neutral-800">{project.deadline ? project.deadline.slice(0, 10) : '—'}</dd>
                     </div>
                     <div>
-                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Phases</dt>
+                        <dt className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Phases</dt>
                         <dd className="mt-1 font-semibold text-neutral-800">
                             {(project.needed_phases ?? []).map(titleCase).join(' · ') || '—'}
                         </dd>
@@ -186,7 +186,7 @@ export function OverviewPanel({ project, bidSlot }: { project: ProjectPayload; b
 
             <aside className="space-y-5">
                 <section className="bg-white rounded-2xl border border-neutral-200 p-6">
-                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-400">Escrow</h2>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-500">Escrow</h2>
                     {summary ? (
                         <dl className="mt-3 space-y-2 text-sm">
                             <div className="flex justify-between"><dt className="text-neutral-500">Total</dt><dd className="font-bold">{formatIDR(summary.total)}</dd></div>
@@ -200,7 +200,7 @@ export function OverviewPanel({ project, bidSlot }: { project: ProjectPayload; b
                 </section>
 
                 <section className="bg-white rounded-2xl border border-neutral-200 p-6">
-                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-400">Milestones</h2>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-500">Milestones</h2>
                     {(project.milestones ?? []).length === 0 ? (
                         <EmptyState
                             title="No milestones yet."
@@ -211,7 +211,7 @@ export function OverviewPanel({ project, bidSlot }: { project: ProjectPayload; b
                             {(project.milestones ?? []).map((milestone) => (
                                 <li key={milestone.id} className="flex items-start justify-between gap-3">
                                     <span className="font-semibold text-neutral-800">{milestone.title}</span>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {milestone.is_completed ? 'Done' : milestone.approval_status ?? 'Open'}
                                     </span>
                                 </li>
@@ -232,22 +232,22 @@ export function BudgetPanel({ project, budget }: { project: ProjectPayload; budg
         <div className="space-y-5">
             <section className="grid gap-4 sm:grid-cols-3">
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Project budget</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Project budget</p>
                     <p className="mt-2 text-2xl font-black text-neutral-900">{formatIDR(budget.project_budget ?? project.budget)}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Committed</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Committed</p>
                     <p className="mt-2 text-2xl font-black text-neutral-900">{formatIDR(project.budget_summary?.committed)}</p>
                 </div>
                 <div className="bg-white rounded-2xl border border-neutral-200 p-5">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Available</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Available</p>
                     <p className="mt-2 text-2xl font-black text-emerald-600">{formatIDR(project.budget_summary?.available)}</p>
                 </div>
             </section>
 
             <section className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-neutral-100">
-                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-400">Payment stages</h2>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-500">Payment stages</h2>
                 </div>
                 {termins.length === 0 ? (
                     <div className="px-6 py-6">
@@ -259,7 +259,7 @@ export function BudgetPanel({ project, budget }: { project: ProjectPayload; budg
                 ) : (
                     <table className="w-full text-sm">
                         <thead>
-                            <tr className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <tr className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 <th className="text-left px-6 py-3">Stage</th>
                                 <th className="text-left px-6 py-3">Role</th>
                                 <th className="text-right px-6 py-3">Share</th>
@@ -274,7 +274,7 @@ export function BudgetPanel({ project, budget }: { project: ProjectPayload; budg
                                     <td className="px-6 py-3 text-neutral-500">{titleCase(termin.role_type)}</td>
                                     <td className="px-6 py-3 text-right">{termin.percentage}%</td>
                                     <td className="px-6 py-3 text-right font-bold">{formatIDR(termin.amount)}</td>
-                                    <td className="px-6 py-3 text-right text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <td className="px-6 py-3 text-right text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {titleCase(termin.status)}
                                     </td>
                                 </tr>
@@ -286,7 +286,7 @@ export function BudgetPanel({ project, budget }: { project: ProjectPayload; budg
 
             <section className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
                 <div className="px-6 py-4 border-b border-neutral-100">
-                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-400">Ledger</h2>
+                    <h2 className="text-sm font-black uppercase tracking-wider text-neutral-500">Ledger</h2>
                 </div>
                 {(budget.transactions ?? []).length === 0 ? (
                     <div className="px-6 py-6">
@@ -412,7 +412,7 @@ function BidCard({ bid, projectId, bidType }: { bid: BidRow; projectId: number; 
 
             <div className="mt-4 flex items-baseline justify-between gap-3">
                 <p className="text-lg font-black text-neutral-900">{bidPriceLabel(bid)}</p>
-                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {titleCase(bid.fee_type ?? 'fixed')}
                 </p>
             </div>
@@ -421,7 +421,7 @@ function BidCard({ bid, projectId, bidType }: { bid: BidRow; projectId: number; 
                 <p className="mt-3 text-xs leading-relaxed text-neutral-600 line-clamp-4">{bid.proposal}</p>
             )}
 
-            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 <span>
                     {bid.estimated_duration ? `${bid.estimated_duration} ${bid.duration_unit ?? ''}`.trim() : 'Duration not stated'}
                 </span>
@@ -479,7 +479,7 @@ export function ProposalsPanel({ bids, projectId, error, updated }: { bids: Bids
                         Every bid submitted to this project, grouped by the role it is for.
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">{total} bids</span>
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">{total} bids</span>
             </div>
 
             {error && (
@@ -502,7 +502,7 @@ export function ProposalsPanel({ bids, projectId, error, updated }: { bids: Bids
                 <div className="space-y-8">
                     {groups.map((group) => (
                         <div key={group.label}>
-                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400 mb-3">
+                            <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500 mb-3">
                                 {group.label} · {group.rows.length}
                             </h2>
                             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -595,9 +595,9 @@ export function ProcessPanel({
                     </p>
                 </div>
                 <div className="text-right">
-                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">Progress</p>
+                    <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">Progress</p>
                     <p className="text-xl font-black text-neutral-900">
-                        {progress}% <span className="text-xs font-bold text-neutral-400">({completed}/{ordered.length})</span>
+                        {progress}% <span className="text-xs font-bold text-neutral-500">({completed}/{ordered.length})</span>
                     </p>
                 </div>
             </div>
@@ -667,10 +667,10 @@ export function ProcessPanel({
                         return (
                             <div key={phase}>
                                 <div className="flex items-center justify-between gap-3 mb-3">
-                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                                    <h2 className="text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                         {titleCase(phase)} · {rows.length}
                                     </h2>
-                                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                    <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                         {done}/{rows.length} done
                                     </span>
                                 </div>
@@ -698,7 +698,7 @@ export function ProcessPanel({
                                                     {milestone.description}
                                                 </p>
                                             )}
-                                            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                                 <span>{titleCase(milestone.type ?? 'Milestone')}</span>
                                                 <span>
                                                     {milestone.due_date

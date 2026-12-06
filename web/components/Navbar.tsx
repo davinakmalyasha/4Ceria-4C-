@@ -74,12 +74,21 @@ export default function Navbar({ authed }: { authed: boolean }) {
             }
         };
 
+        const handleEscape = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setOpenMenu(null);
+                setMobileOpen(false);
+            }
+        };
+
         window.addEventListener('scroll', handleScroll, { passive: true });
         document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleEscape);
 
         return () => {
             window.removeEventListener('scroll', handleScroll);
             document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleEscape);
         };
     }, []);
 
@@ -95,15 +104,15 @@ export default function Navbar({ authed }: { authed: boolean }) {
     }, [mobileOpen]);
 
     const trigger = (key: MenuKey) =>
-        `flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition-all focus:outline-none ${
+        `flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D20]/60 ${
             openMenu === key
-                ? 'bg-red-50/60 text-[#FD1D1D]'
+                ? 'bg-red-50/60 text-[#FF2D20]'
                 : 'text-neutral-500 hover:bg-neutral-50 hover:text-neutral-800'
         }`;
 
     return (
         <>
-            <div
+            <header
                 className={`fixed inset-x-0 top-0 z-100 flex h-[calc(3.5rem+env(safe-area-inset-top))] items-center justify-between border-b border-neutral-100 bg-white/85 px-5 pt-[env(safe-area-inset-top)] backdrop-blur-md transition-transform duration-300 sm:px-6 ${
                     hidden ? '-translate-y-full' : ''
                 }`}
@@ -112,10 +121,9 @@ export default function Navbar({ authed }: { authed: boolean }) {
                     <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="4Ceria home">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img className="h-8 w-8 object-contain" src="/assets/Logo4C.png" alt="" width={32} height={32} />
-                        <span className="text-sm font-extrabold tracking-tight text-neutral-800">4Ceria</span>
                     </Link>
 
-                    <div ref={dropdownRef} className="hidden items-center gap-1 md:flex">
+                    <nav ref={dropdownRef} aria-label="Primary" className="hidden items-center gap-1 md:flex">
                         {MENUS.map((menu) => (
                             <div key={menu.key} className="relative">
                                 <button
@@ -130,8 +138,8 @@ export default function Navbar({ authed }: { authed: boolean }) {
                                     <ChevronDown
                                         className={`h-3.5 w-3.5 transition-transform duration-200 ${
                                             openMenu === menu.key
-                                                ? 'rotate-180 text-[#FD1D1D]'
-                                                : 'text-neutral-400'
+                                                ? 'rotate-180 text-[#FF2D20]'
+                                                : 'text-neutral-500'
                                         }`}
                                     />
                                 </button>
@@ -147,7 +155,7 @@ export default function Navbar({ authed }: { authed: boolean }) {
                                                 href={item.href}
                                                 role="menuitem"
                                                 onClick={() => setOpenMenu(null)}
-                                                className="block px-4 py-2 text-xs font-bold text-neutral-600 transition-colors hover:bg-red-50 hover:text-[#FD1D1D]"
+                                                className="block px-4 py-2 text-xs font-bold text-neutral-600 transition-colors hover:bg-red-50 hover:text-[#FF2D20]"
                                             >
                                                 {item.label}
                                             </Link>
@@ -169,10 +177,10 @@ export default function Navbar({ authed }: { authed: boolean }) {
                             href="/dashboard/assistant"
                             className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13px] font-bold text-neutral-500 transition-all hover:bg-neutral-50 hover:text-neutral-800"
                         >
-                            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FD1D1D]" />
+                            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#FF2D20]" />
                             Ceria AI
                         </Link>
-                    </div>
+                    </nav>
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
@@ -187,15 +195,17 @@ export default function Navbar({ authed }: { authed: boolean }) {
                         type="button"
                         onClick={() => setMobileOpen(true)}
                         aria-label="Open navigation"
+                        aria-expanded={mobileOpen}
+                        aria-controls="mobile-nav"
                         className="rounded-lg p-2 text-neutral-600 transition hover:bg-neutral-100 md:hidden"
                     >
                         <Menu className="h-5 w-5" />
                     </button>
                 </div>
-            </div>
+            </header>
 
             {mobileOpen && (
-                <div className="fixed inset-0 z-[250] md:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
+                <div id="mobile-nav" className="fixed inset-0 z-[250] md:hidden" role="dialog" aria-modal="true" aria-label="Navigation">
                     <button
                         type="button"
                         aria-label="Close navigation"
@@ -218,7 +228,7 @@ export default function Navbar({ authed }: { authed: boolean }) {
                         <nav className="flex-1 overflow-y-auto px-4 py-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
                             {MENUS.map((menu) => (
                                 <div key={menu.key} className="mb-5">
-                                    <p className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-400">
+                                    <p className="mb-2 flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-neutral-500">
                                         <menu.icon className="h-3.5 w-3.5" />
                                         {menu.label}
                                     </p>
@@ -228,7 +238,7 @@ export default function Navbar({ authed }: { authed: boolean }) {
                                                 key={item.href}
                                                 href={item.href}
                                                 onClick={() => setMobileOpen(false)}
-                                                className="block rounded-xl px-3 py-2.5 text-sm font-bold text-neutral-700 transition hover:bg-neutral-50 hover:text-[#FD1D1D]"
+                                                className="block rounded-xl px-3 py-2.5 text-sm font-bold text-neutral-700 transition hover:bg-neutral-50 hover:text-[#FF2D20]"
                                             >
                                                 {item.label}
                                             </Link>
@@ -243,7 +253,7 @@ export default function Navbar({ authed }: { authed: boolean }) {
                                     onClick={() => setMobileOpen(false)}
                                     className="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-bold text-neutral-700 transition hover:bg-neutral-50"
                                 >
-                                    <Sparkles className="h-4 w-4 text-[#FD1D1D]" />
+                                    <Sparkles className="h-4 w-4 text-[#FF2D20]" />
                                     Ceria AI
                                 </Link>
                                 <Link
@@ -267,7 +277,7 @@ export default function Navbar({ authed }: { authed: boolean }) {
                                 <Link
                                     href="/pro/register"
                                     onClick={() => setMobileOpen(false)}
-                                    className="rounded-xl border border-neutral-200 px-4 py-3 text-center text-sm font-bold text-neutral-800 transition hover:border-[#FD1D1D] hover:text-[#FD1D1D]"
+                                    className="rounded-xl border border-neutral-200 px-4 py-3 text-center text-sm font-bold text-neutral-800 transition hover:border-[#FF2D20] hover:text-[#FF2D20]"
                                 >
                                     Join as a professional
                                 </Link>

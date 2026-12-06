@@ -53,7 +53,7 @@ export default async function AdminProjectsPage({
                     </a>
                     <Link
                         href="/admin/projects"
-                        className="text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-900"
+                        className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900"
                     >
                         Reset
                     </Link>
@@ -66,7 +66,7 @@ export default async function AdminProjectsPage({
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 <th className="px-6 py-3.5">Project</th>
                                 <th className="px-6 py-3.5">Owner</th>
                                 <th className="px-6 py-3.5">Participants</th>
@@ -95,7 +95,7 @@ export default async function AdminProjectsPage({
                                             >
                                                 {project.title ?? `Project #${project.id}`}
                                             </Link>
-                                            <div className="mt-0.5 text-[10px] font-semibold text-neutral-400">
+                                            <div className="mt-0.5 text-[10px] font-semibold text-neutral-500">
                                                 #{project.id}
                                                 {project.created_at ? ` · ${project.created_at.slice(0, 10)}` : ''}
                                             </div>
@@ -107,7 +107,7 @@ export default async function AdminProjectsPage({
                                         </td>
                                         <td className="px-6 py-4 text-neutral-700">
                                             <p className="font-bold text-neutral-900">{project.bid_count ?? 0} total</p>
-                                            <p className="mt-0.5 text-[10px] font-semibold text-neutral-400">
+                                            <p className="mt-0.5 text-[10px] font-semibold text-neutral-500">
                                                 {(project.pending_bid_count ?? 0) > 0 ? (
                                                     <span className="text-amber-600">
                                                         {project.pending_bid_count} awaiting triage
@@ -132,7 +132,7 @@ export default async function AdminProjectsPage({
                                             <p className="font-bold text-neutral-900">
                                                 {formatIDR(project.paid_total)}
                                             </p>
-                                            <p className="mt-0.5 text-[10px] font-semibold text-neutral-400">
+                                            <p className="mt-0.5 text-[10px] font-semibold text-neutral-500">
                                                 paid out
                                                 {(project.refunded_total != null && String(project.refunded_total) !== '0' && String(project.refunded_total) !== '0.00') && (
                                                     <> · refunded {formatIDR(project.refunded_total)}</>

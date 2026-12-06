@@ -182,7 +182,7 @@ export function InterviewsPanel({
                         )}
                     </p>
                 </div>
-                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <span className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     {rows.length} {rows.length === 1 ? 'candidate' : 'candidates'}
                     {hiredCount > 0 && ` · ${hiredCount} hired`}
                 </span>
@@ -262,7 +262,7 @@ export function InterviewsPanel({
                                         </span>
                                     )}
                                 </div>
-                                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                                <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                     {titleCase(bid.fee_type ?? 'fixed')}
                                 </p>
 
@@ -281,14 +281,14 @@ export function InterviewsPanel({
 
                                 {bid.interview_notes && (
                                     <p className="mt-3 text-[11px] text-neutral-500 bg-neutral-50 rounded-lg px-3 py-2">
-                                        <span className="font-black uppercase tracking-wider text-[9px] text-neutral-400">
+                                        <span className="font-black uppercase tracking-wider text-[9px] text-neutral-500">
                                             Interview:
                                         </span>{' '}
                                         {bid.interview_notes}
                                     </p>
                                 )}
 
-                                <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                                <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                                     <span>
                                         {bid.estimated_duration
                                             ? `${bid.estimated_duration} ${bid.duration_unit ?? ''}`.trim()
@@ -366,7 +366,7 @@ export function InterviewsPanel({
                                                 <input type="hidden" name="project_id" value={projectId} />
                                                 <input type="hidden" name="sub_id" value={sub.id} />
                                                 <label className="block">
-                                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-400">
+                                                    <span className="text-[9px] font-black uppercase tracking-wider text-neutral-500">
                                                         Fee
                                                     </span>
                                                     <input

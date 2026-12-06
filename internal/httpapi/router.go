@@ -45,9 +45,14 @@ func NewRouter(manifest *Manifest, gates Gates) *Router {
 	mux.HandleFunc("GET /healthz", router.healthz)
 	mux.HandleFunc("GET /readyz", router.readyz)
 
-	// Uploaded bytes. Public folders are cacheable; private folders require a
-	// signed URL or a signed-in caller.
-	mux.HandleFunc("GET /storage/{path...}", router.storage)
+	// Uploaded bytes. Public folders are cacheable; private folders require
+	// a valid signature. The coarse API-wide ceiling applies here too, so the
+	// public prefixes cannot be scraped at unbounded rate.
+	var storageHandler http.Handler = http.HandlerFunc(router.storage)
+	if gates.Limiter != nil {
+		storageHandler = gates.requireRate(300, time.Minute)(storageHandler)
+	}
+	mux.Handle("GET /storage/{path...}", storageHandler)
 
 	// The API routes.
 	//
@@ -264,9 +269,15 @@ func (r *Router) healthz(w http.ResponseWriter, req *http.Request) {
 func (r *Router) readyz(w http.ResponseWriter, req *http.Request) {
 	missing := r.gates.Unimplemented()
 
+	// Detail (pool counts, missing-gate names) is reconnaissance for whoever
+	// can reach the probe port directly. A public /readyz answers with the
+	// verdict only; loopback callers (local dev, same-host monitoring) keep
+	// the full body.
+	detail := isLoopbackIP(remoteIP(req.RemoteAddr))
+
 	body := jsonwire.NewObject()
 
-	if r.gates.DBStats != nil {
+	if detail && r.gates.DBStats != nil {
 		total, idle, acquired := r.gates.DBStats()
 		pool := jsonwire.NewObject()
 		pool.Set("total_conns", int64(total))
@@ -283,11 +294,13 @@ func (r *Router) readyz(w http.ResponseWriter, req *http.Request) {
 
 	body.Set("status", "not_ready")
 
-	gates := jsonwire.NewObject()
-	for _, name := range missing {
-		gates.Set(name, true)
+	if detail {
+		gates := jsonwire.NewObject()
+		for _, name := range missing {
+			gates.Set(name, true)
+		}
+		body.Set("missing_gates", gates)
 	}
-	body.Set("missing_gates", gates)
 
 	writeJSON(w, http.StatusServiceUnavailable, body)
 }

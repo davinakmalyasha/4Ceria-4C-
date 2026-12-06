@@ -79,7 +79,7 @@ export default async function AdminPage({
                         className="flex items-center justify-between rounded-2xl border border-neutral-200 bg-white p-6"
                     >
                         <div className="space-y-1">
-                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <p className="text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 {card.title}
                             </p>
                             <div className="flex items-center gap-2">
@@ -95,13 +95,13 @@ export default async function AdminPage({
             </div>
 
             <div className="rounded-2xl border border-neutral-200 bg-white p-6">
-                <h4 className="mb-4 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                <h4 className="mb-4 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                     Platform role breakdown
                 </h4>
                 <div className="grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-7">
                     {Object.entries(stats.role_distribution ?? {}).map(([key, count]) => (
                         <div key={key} className="rounded-xl border border-neutral-100 bg-neutral-50 p-4 text-center">
-                            <p className="truncate text-[9px] font-bold uppercase tracking-widest text-neutral-400">
+                            <p className="truncate text-[9px] font-bold uppercase tracking-widest text-neutral-500">
                                 {key.replace('_', ' ')}
                             </p>
                             <p className="mt-1 text-xl font-extrabold text-neutral-900">{count}</p>
@@ -116,7 +116,7 @@ export default async function AdminPage({
                         <h3 className="text-sm font-bold uppercase tracking-widest text-neutral-900">
                             Platform user directory
                         </h3>
-                        <p className="mt-0.5 text-[11px] font-semibold text-neutral-400">
+                        <p className="mt-0.5 text-[11px] font-semibold text-neutral-500">
                             Audit, suspend or change the role of any account.
                         </p>
                     </div>
@@ -154,7 +154,7 @@ export default async function AdminPage({
                         </button>
                         <Link
                             href="/admin"
-                            className="text-[10px] font-black uppercase tracking-wider text-neutral-400 hover:text-neutral-900"
+                            className="text-[10px] font-black uppercase tracking-wider text-neutral-500 hover:text-neutral-900"
                         >
                             Reset
                         </Link>
@@ -164,7 +164,7 @@ export default async function AdminPage({
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left">
                         <thead>
-                            <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-400">
+                            <tr className="border-b border-neutral-100 bg-neutral-50 text-[10px] font-black uppercase tracking-wider text-neutral-500">
                                 <th className="px-6 py-3.5">Account info</th>
                                 <th className="px-6 py-3.5">Assigned role</th>
                                 <th className="px-6 py-3.5">Status</th>
@@ -183,7 +183,7 @@ export default async function AdminPage({
                                     <tr key={row.id} className="hover:bg-neutral-50/50">
                                         <td className="px-6 py-4">
                                             <div className="font-extrabold text-neutral-900">{row.name}</div>
-                                            <div className="mt-0.5 text-[10px] font-semibold text-neutral-400">
+                                            <div className="mt-0.5 text-[10px] font-semibold text-neutral-500">
                                                 @{row.username} · {row.email}
                                             </div>
                                         </td>

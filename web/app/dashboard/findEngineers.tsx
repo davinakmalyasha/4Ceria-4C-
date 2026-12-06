@@ -41,7 +41,7 @@ function EngineerCard({
                 </p>
             )}
 
-            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+            <div className="mt-4 flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-neutral-500">
                 <span>{engineer.pengalaman_tahun ?? 0} yrs experience</span>
                 <span className="text-neutral-900">{formatIDR(engineer.rate_harga)}</span>
             </div>
@@ -69,7 +69,7 @@ function EngineerSection({
         <section data-native-section={title}>
             <div className="flex items-baseline justify-between gap-3 mb-3">
                 <h2 className="text-sm font-black text-neutral-900">
-                    {title} <span className="text-neutral-400">· {rows.length}</span>
+                    {title} <span className="text-neutral-500">· {rows.length}</span>
                 </h2>
                 <Link
                     href={directoryHref}

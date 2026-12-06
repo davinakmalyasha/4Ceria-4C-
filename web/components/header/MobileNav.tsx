@@ -70,14 +70,14 @@ export function MobileNav({
                     depth === 0 ? 'py-2.5' : 'py-2'
                 } ${
                     active
-                        ? 'bg-red-50 font-black text-[#FD1D1D]'
+                        ? 'bg-red-50 font-black text-[#FF2D20]'
                         : 'font-semibold text-neutral-600 hover:bg-neutral-50 hover:text-neutral-900'
                 } ${item.children ? 'cursor-default' : ''}`}
             >
                 <Icon className={`${depth === 0 ? 'h-4.5 w-4.5' : 'h-4 w-4'} shrink-0`} />
                 <span className={`flex-1 ${depth === 0 ? 'text-sm' : 'text-[13px]'}`}>{item.label}</span>
                 {count !== undefined && count > 0 && (
-                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-50 px-1.5 text-[10px] font-black text-[#FD1D1D]">
+                    <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-50 px-1.5 text-[10px] font-black text-[#FF2D20]">
                         {count}
                     </span>
                 )}
@@ -96,10 +96,9 @@ export function MobileNav({
 
             <aside className="absolute inset-y-0 left-0 flex w-[min(86vw,20rem)] flex-col bg-white pt-[env(safe-area-inset-top)] shadow-2xl">
                 <div className="flex items-center justify-between border-b border-neutral-100 px-4 py-3">
-                    <Link href="/dashboard" onClick={onClose} className="flex items-center gap-2">
+                    <Link href="/dashboard" onClick={onClose} aria-label="4Ceria home" className="flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF2D20]/60">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src="/assets/Logo4C.png" alt="" width={32} height={32} className="h-8 w-8" />
-                        <span className="text-sm font-extrabold tracking-tight text-neutral-900">4Ceria</span>
                     </Link>
                     <button
                         type="button"
@@ -146,13 +145,13 @@ export function MobileNav({
                                     className="h-9 w-9 rounded-lg object-cover"
                                 />
                             ) : (
-                                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-linear-to-tr from-[#FD1D1D] to-[#FD1D1D]/85 text-xs font-black text-white">
+                                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-linear-to-tr from-[#FF2D20] to-[#FF2D20]/85 text-xs font-black text-white">
                                     {user.name?.charAt(0).toUpperCase()}
                                 </span>
                             )}
                             <div className="min-w-0 flex-1">
                                 <p className="truncate text-xs font-black text-neutral-900">{user.name}</p>
-                                <p className="truncate text-[10px] font-semibold capitalize text-neutral-400">
+                                <p className="truncate text-[10px] font-semibold capitalize text-neutral-500">
                                     {user.role_type}
                                 </p>
                             </div>

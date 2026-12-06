@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { DashboardView } from './DashboardView';
+import DashboardLoading from './loading';
 
 /**
  * `/dashboard` — the overview.
@@ -39,7 +40,7 @@ export default async function DashboardPage({
     }
 
     return (
-        <Suspense fallback={<div className="p-6 text-sm text-neutral-500">Loading dashboard…</div>}>
+        <Suspense fallback={<DashboardLoading />}>
             <DashboardView
                 activeTab="overview"
                 error={error}

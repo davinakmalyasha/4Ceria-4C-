@@ -10,6 +10,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -197,8 +198,10 @@ func TestHLStorageServePrivate(t *testing.T) {
 	t.Setenv("EVIDENCE_DIR", evDir)
 	t.Setenv("APP_KEY", "hL-test-key")
 
-	// Private file, authenticated caller: attachment disposition + private
-	// cache (the rejection twin of the signed public-cache path).
+	// Private file with a valid signature: serves with the signed public-cache
+	// headers. An authenticated caller WITHOUT a signature no longer suffices
+	// — the path is plaintext, so any account could otherwise replay it
+	// forever past the 15-minute link expiry.
 	rel := "disputes/1032/hL-private.pdf"
 	full, err := safeStorageJoin(evDir, rel)
 	if err != nil {
@@ -211,22 +214,24 @@ func TestHLStorageServePrivate(t *testing.T) {
 	if err := os.WriteFile(full, want, 0o644); err != nil {
 		t.Fatalf("write: %v", err)
 	}
-	okAuth := hLStaticAuth{caller: &roadmapCaller{id: 1030001, role: "user"}}
-	r := httptest.NewRequest(http.MethodGet, "/storage/"+rel, nil)
+	signedExpiry := int64(9999999999)
+	signedURL := "/storage/" + rel + "?expires=" + strconv.FormatInt(signedExpiry, 10) +
+		"&sig=" + signStorageURL(rel, signedExpiry)
+	r := httptest.NewRequest(http.MethodGet, signedURL, nil)
 	r.SetPathValue("path", rel)
 	rec := httptest.NewRecorder()
-	(&Router{gates: Gates{Auth: okAuth}}).storage(rec, r)
+	(&Router{gates: Gates{Auth: hLStaticAuth{caller: &roadmapCaller{id: 1030001, role: "user"}}}}).storage(rec, r)
 	if rec.Code != http.StatusOK {
-		t.Fatalf("private authed = %d %s", rec.Code, rec.Body.String())
+		t.Fatalf("private signed = %d %s", rec.Code, rec.Body.String())
 	}
 	if rec.Body.String() != string(want) {
 		t.Fatalf("private bytes mismatch")
 	}
-	if cc := rec.Header().Get("Cache-Control"); cc != "private, no-store" {
-		t.Fatalf("private cache = %q", cc)
+	if cc := rec.Header().Get("Cache-Control"); cc != "public, max-age=3600" {
+		t.Fatalf("private signed cache = %q", cc)
 	}
-	if cd := rec.Header().Get("Content-Disposition"); !strings.HasPrefix(cd, "attachment;") {
-		t.Fatalf("private disposition = %q", cd)
+	if cd := rec.Header().Get("Content-Disposition"); cd != "" {
+		t.Fatalf("private signed disposition = %q", cd)
 	}
 
 	// No auth configured on a private path: 401 pin.
@@ -246,14 +251,15 @@ func TestHLStorageServePrivate(t *testing.T) {
 	if rec3.Code != http.StatusUnauthorized {
 		t.Fatalf("private failauth = %d", rec3.Code)
 	}
-	// Directory path (not a file): 404 pin.
+	// Directory path (not a file): unsigned it stops at the signature gate
+	// (401); the 404 pins live in the signed/public legs.
 	dirRel := "disputes/1032"
 	r4 := httptest.NewRequest(http.MethodGet, "/storage/"+dirRel, nil)
 	r4.SetPathValue("path", dirRel)
 	rec4 := httptest.NewRecorder()
-	(&Router{gates: Gates{Auth: okAuth}}).storage(rec4, r4)
-	if rec4.Code != http.StatusNotFound {
-		t.Fatalf("private dir = %d", rec4.Code)
+	(&Router{gates: Gates{Auth: hLStaticAuth{caller: &roadmapCaller{id: 1030001, role: "user"}}}}).storage(rec4, r4)
+	if rec4.Code != http.StatusUnauthorized {
+		t.Fatalf("private dir unsigned = %d", rec4.Code)
 	}
 
 	// resolveStorageURL: an absolute URL embedding /storage/ strips to the
